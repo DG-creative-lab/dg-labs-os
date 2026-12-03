@@ -12,6 +12,7 @@ The executable catalogue is `architecture/state-machines/catalog.ts`.
 | Machine                     | Current maturity  | Deterministic boundary                                              |
 | --------------------------- | ----------------- | ------------------------------------------------------------------- |
 | Desktop shell               | Explicit reducer  | Open windows and focused application                                |
+| Programmatic exhibit        | Explicit reducer  | One fixed fictional preview and its exact approval; no effects      |
 | Profile activation          | Boundary-enforced | Published projection, handle-preserving route, or rejection         |
 | Profile module registration | Boundary-enforced | Matching profile, Network, Writing, and Resume modules or rejection |
 | Profile CV resolution       | Boundary-enforced | Approved Resume view, matching CV variant, or rejection             |
@@ -53,6 +54,36 @@ Every new stateful workflow defines:
 - Narrative answers label question matches as context. Retrieval and question matching do not
   verify the generated reply. Inline context opens the evidence saved with that reply, even
   after a later request changes the latest evidence.
+
+## Programmatic exhibit
+
+The OneSuite case exhibit is a local educational state machine, separate from the Profile Agent
+and every real provider boundary. It describes a fictional decision, not employer runtime code.
+
+`locked --PREVIEW(exact fictional change)--> previewed --APPROVE(same change)--> approved`
+
+- The initial state has no preview and no approval. PREVIEW accepts only the fixed fictional
+  target, field, currency, before/after values, and rule version. APPROVE must match that exact
+  preview. Invalid or out-of-order events leave state unchanged.
+- Repeated PREVIEW/APPROVE inputs are idempotent. RESET from any state clears the preview and
+  approval. Reload starts locked. There is no persistence, asynchronous operation, model output,
+  provider invocation, or external effect to cancel, retry, or recover.
+- Approval controls are disabled until hydration. The server-rendered story, three exhibit
+  steps, chart/table, rule, and exact before/after change remain available without JavaScript.
+- Focus follows an accepted preview to Approve in demo, an approval to its simulated result,
+  and a reset back to the first beat heading. Beat navigation focuses its heading; initial
+  hydration never takes focus from the reader. The approval control describes its exact target,
+  before/after values, and rule for assistive technology.
+- Reader-controlled beats select the presentation only. Jumping directly to the final beat
+  uses a visibly named step control; all three names remain visible at narrow phone widths.
+  The active step is marked visually and with aria-pressed. Selecting a beat
+  does not prepare or approve a change. Preparing the exact preview is an explicit reader action.
+  Returning to an earlier beat retains the same immutable proposal; reset clears its approval.
+  Motion reveals the signal, playbook constraint, and preview within one canvas. Reduced motion
+  shows those same states immediately. Static reading contains all three beats and the data table.
+- Approval updates a clearly labelled simulated result. It grants no real permission and does
+  not represent a campaign outcome. Report observations, fictional policy, and a candidate
+  response remain distinct. The exhibit does not infer a cause from a pacing gap.
 
 ## Publication machine gate
 

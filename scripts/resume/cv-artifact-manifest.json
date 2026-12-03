@@ -6,7 +6,7 @@
       "variantId": "general",
       "publicStem": "Dessi_Georgieva_CV",
       "sourceKind": "profile-resume",
-      "sourceSha256": "cc55ce7d08ba8f0b243e887c3f32395fd3d1949d0f4303cc1f2e578378ee2518",
+      "sourceSha256": "cda5800e01bbca41c9943d4c4eda4e297c1da535eebd93a937ee7bec9b7b2c23",
       "approval": {
         "projectionVersion": 6,
         "resumeVersion": 10,
@@ -17,9 +17,9 @@
         "sourcePolicy": "Resume v10 includes only owner-reviewed public Profile, Workbench, and Evidence records selected in this module. Private and employer-confidential source material is excluded."
       },
       "files": {
-        "markdown": "cc55ce7d08ba8f0b243e887c3f32395fd3d1949d0f4303cc1f2e578378ee2518",
-        "docx": "5cdf310bad4bfe5d21e397213a29f27fe23f396be0b353242d0a41d18f1458b0",
-        "pdf": "839fdf3c3acf3e76bbd5f0210adedc17f71684c87e754a3c708a1312090c6150"
+        "markdown": "cda5800e01bbca41c9943d4c4eda4e297c1da535eebd93a937ee7bec9b7b2c23",
+        "docx": "ca61be713f1126ec6c2d7459bfb4dcf1b228c59ef988aea6ddabf39841297fbd",
+        "pdf": "8a52bfb70c38b9531e3def4d071370e80f84e75905d7ab75e4a995cb02a934be"
       }
     },
     {
@@ -27,12 +27,12 @@
       "variantId": "openai-codex",
       "publicStem": "Dessi_Georgieva_OpenAI_Codex_CV",
       "sourceKind": "markdown",
-      "sourceSha256": "c78753c8abcdb00ccf3458cc82c6c6e05aa1d79b01aaafc04135e09bae1b0190",
+      "sourceSha256": "fd731b81068f5cf3519f596f0ed954f7b6229a54e022085c96000e4939bb0519",
       "approval": null,
       "files": {
-        "markdown": "c78753c8abcdb00ccf3458cc82c6c6e05aa1d79b01aaafc04135e09bae1b0190",
-        "docx": "5132d2cfac5bbb980c24b5ccea42702fd52681b12a493d5bdb892db214c05bac",
-        "pdf": "96f2f6c305b73688ee67d462df9db07f3bf70ae6ff35f6a19740fac05f001d1b"
+        "markdown": "fd731b81068f5cf3519f596f0ed954f7b6229a54e022085c96000e4939bb0519",
+        "docx": "8a3e6082c36265da4f21803cb054f562908540c2114207ce9d3fa38547a8d8f1",
+        "pdf": "7144e9d4219051655d7f392327e04a5ab3caba121c5409fcb065337b34dcec52"
       }
     }
   ]

@@ -14,6 +14,7 @@ import DockGlyph from './DockGlyph';
 interface DesktopDockProps {
   profile: ActiveProfileRuntime;
   platformMode?: boolean;
+  browserPath?: string;
   activeApps: {
     terminal: boolean;
     notes: boolean;
@@ -32,7 +33,12 @@ type DockItem = {
   utility?: boolean;
 };
 
-const DesktopDock = ({ profile, platformMode = false, activeApps }: DesktopDockProps) => {
+const DesktopDock = ({
+  profile,
+  platformMode = false,
+  activeApps,
+  browserPath,
+}: DesktopDockProps) => {
   const [showConnectMenu, setShowConnectMenu] = useState(false);
   const [homeBrowserOpen, setHomeBrowserOpen] = useState(true);
   const [normalizedPath, setNormalizedPath] = useState('');
@@ -208,7 +214,11 @@ const DesktopDock = ({ profile, platformMode = false, activeApps }: DesktopDockP
       label: 'Browser',
       shortLabel: 'Browser',
       onClick: () => {
-        if (normalizedPath === '/' || normalizedPath === profilePath) {
+        if (
+          normalizedPath === '/' ||
+          normalizedPath === profilePath ||
+          normalizedPath === browserPath
+        ) {
           dispatchHomeBrowserToggle(window);
           return;
         }
@@ -219,7 +229,7 @@ const DesktopDock = ({ profile, platformMode = false, activeApps }: DesktopDockP
         window.location.href = '/';
       },
       glyph: 'browser',
-      active: isPathActive('/', profilePath) && homeBrowserOpen,
+      active: isPathActive('/', profilePath, browserPath ?? '') && homeBrowserOpen,
     },
     {
       id: 'workbench',

@@ -2,12 +2,17 @@ import CreativeMachineMonitor from './CreativeMachineMonitor';
 import DraggableWindow from './DraggableWindow';
 import type { ActiveProfileRuntime } from '../../profiles';
 import PlatformHome from './PlatformHome';
+import type { ReactNode } from 'react';
+
+export type BrowserPage = { title: string; address: string; backHref: string };
 
 type CreativeBrowserWindowProps = {
   profile: ActiveProfileRuntime;
   profiles: readonly ActiveProfileRuntime[];
   surface: 'platform' | 'profile';
   onClose: () => void;
+  page?: BrowserPage;
+  children?: ReactNode;
 };
 
 export default function CreativeBrowserWindow({
@@ -15,10 +20,15 @@ export default function CreativeBrowserWindow({
   profiles,
   surface,
   onClose,
+  page,
+  children,
 }: CreativeBrowserWindowProps) {
   const isPlatform = surface === 'platform';
-  const tabTitle = isPlatform ? 'DG-OS / Public Profiles' : 'Creative Machine Monitor';
-  const address = isPlatform ? 'dg-os.com / profiles' : `dg-os.com / @${profile.handle} / cortex`;
+  const tabTitle =
+    page?.title ?? (isPlatform ? 'DG-OS / Public Profiles' : 'Creative Machine Monitor');
+  const address =
+    page?.address ??
+    (isPlatform ? 'dg-os.com / profiles' : `dg-os.com / @${profile.handle} / cortex`);
 
   return (
     <DraggableWindow
@@ -79,10 +89,22 @@ export default function CreativeBrowserWindow({
                 type="button"
                 disabled={isPlatform}
                 onClick={() => {
-                  window.location.href = '/';
+                  window.location.href = page?.backHref ?? '/';
                 }}
-                aria-label={isPlatform ? 'Back unavailable' : 'Back to DG-OS home'}
-                title={isPlatform ? 'Already at DG-OS home' : 'Back to DG-OS home'}
+                aria-label={
+                  page
+                    ? 'Back to Workbench'
+                    : isPlatform
+                      ? 'Back unavailable'
+                      : 'Back to DG-OS home'
+                }
+                title={
+                  page
+                    ? 'Back to Workbench'
+                    : isPlatform
+                      ? 'Already at DG-OS home'
+                      : 'Back to DG-OS home'
+                }
                 className="grid h-7 w-7 place-items-center rounded-md text-white/48 transition hover:bg-white/[0.05] hover:text-white/80 focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-sky-300 disabled:cursor-default disabled:text-white/18 disabled:hover:bg-transparent"
               >
                 ←
@@ -116,7 +138,9 @@ export default function CreativeBrowserWindow({
         </div>
 
         <div className="min-h-0 flex-1 overflow-hidden bg-[#070b12]">
-          {isPlatform ? (
+          {page ? (
+            children
+          ) : isPlatform ? (
             <PlatformHome profiles={profiles} embedded />
           ) : (
             <CreativeMachineMonitor
