@@ -21,6 +21,6 @@ const profile = (Astro.props.profile as ActiveProfileRuntime | undefined) ?? act
 
   <body class="overflow-x-hidden bg-gray-900">
     <slot />
-    <Analytics />
+    {Astro.props.analytics !== false ? <Analytics /> : null}
   </body>
 </html>

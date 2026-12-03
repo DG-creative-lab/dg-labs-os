@@ -283,6 +283,24 @@ Suggested sequence in this repo:
 
 ---
 
+## Profile opening navigation invariants
+
+- A profile case can supply a Browser page descriptor and authored content to HomeDesktop.
+  The same CreativeBrowserWindow and DraggableWindow own its visible frame and close behavior.
+  On that page, DesktopDock receives the exact Browser path and toggles the existing Browser
+  instead of navigating to the platform home. No Dock item or profile module is added.
+- The OneSuite direct route opens Dessi's Work with the shared menubar and Dock. Closing and
+  reopening the Browser retains the route and creates a fresh, locked demonstration. The
+  mobile route uses compact reading; desktop without JavaScript has a static reading fallback.
+  The default profile Browser, other profiles, menus, and CV destinations retain their behavior.
+
+- Dessi's opening profile actions use the existing profile-scoped Workbench route and the
+  selected profile's approved primary CV PDF. The PDF downloads directly rather than opening
+  the Resume app. Both actions remain visible before scrolling on desktop and phone.
+- The Browser's Explore desktop action invokes its existing close handler. Browser open state
+  remains owned by HomeDesktop, and the Dock can reopen it. The platform home and other
+  profiles retain their existing presentation; the phone profile retains its mobile navigation.
+
 ## Mobile presentation invariants
 
 - The mobile profile reuses Creative Machine Monitor modes and artwork. Selecting Understand,

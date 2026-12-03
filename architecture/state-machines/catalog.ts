@@ -14,6 +14,24 @@ export type StateMachineDefinition = {
 
 export const stateMachineCatalog = [
   {
+    id: 'programmatic-exhibit',
+    purpose: 'Explain exact-change approval using one fixed fictional proposal without effects.',
+    maturity: 'explicit-reducer',
+    implementation: ['src/services/programmaticExhibit.ts'],
+    states: ['locked', 'previewed', 'approved'],
+    inputs: ['PREVIEW', 'APPROVE', 'RESET'],
+    outputs: ['fictional preview snapshot', 'fictional approved snapshot', 'simulated status'],
+    invariants: [
+      'Approval is rejected until the exact fixed fictional change has been previewed.',
+      'Target, field, currency, before, after, and rule version must match the preview.',
+      'Reset clears both preview and approval; repeated transitions are idempotent.',
+      'State is local, deterministic, ephemeral, and cannot invoke a provider or account action.',
+      'The complete story and example remain readable without JavaScript; approval stays disabled.',
+      'Reader beat navigation alone cannot prepare or approve a change.',
+    ],
+    nonDeterministicEffects: [],
+  },
+  {
     id: 'desktop-shell',
     purpose: 'Keep window visibility and focus deterministic across desktop events.',
     maturity: 'explicit-reducer',

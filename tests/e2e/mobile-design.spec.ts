@@ -1,4 +1,5 @@
 import { expect, test } from '@playwright/test';
+import { readFile } from 'node:fs/promises';
 
 const mobileUserAgent =
   'Mozilla/5.0 (iPhone; CPU iPhone OS 17_0 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/17.0 Mobile/15E148 Safari/604.1';
@@ -65,8 +66,8 @@ test('mobile monitor keeps primary destinations visible and changes its process'
 
   const start = page.getByRole('navigation', { name: 'Start exploring' });
   for (const [name, href] of [
-    ['Explore work', '/@dessi/workbench'],
-    ['View experience and CV', '/@dessi/resume'],
+    ['Selected work', '/@dessi/workbench'],
+    ['Download CV', '/cv/Dessi_Georgieva_CV.pdf'],
     ['Ask Profile Agent', '/mobile/apps/terminal'],
   ]) {
     const link = start.getByRole('link', { name });
@@ -128,12 +129,42 @@ test('mobile diagrams and opening actions fit narrow screens', async ({ page }) 
     }
 
     await page.goto('/@dessi');
-    await expect(page.getByRole('link', { name: 'Explore work', exact: false })).toBeInViewport();
+    await expect(page.getByRole('link', { name: 'Selected work', exact: false })).toBeInViewport();
+    await expect(page.getByRole('link', { name: 'Download CV' })).toBeInViewport({ ratio: 1 });
     await expect(
       page.getByRole('link', { name: 'Ask Profile Agent', exact: true })
     ).toBeInViewport();
     expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBe(width);
   }
+});
+
+test('phone opening actions download the approved PDF and open curated work without scrolling', async ({
+  page,
+}) => {
+  await page.setViewportSize({ width: 360, height: 640 });
+  await page.goto('/@dessi');
+  const start = page.getByRole('navigation', { name: 'Start exploring' });
+  const cv = start.getByRole('link', { name: 'Download CV' });
+  const work = start.getByRole('link', { name: 'Selected work' });
+  await expect(cv).toBeInViewport({ ratio: 1 });
+  await expect(work).toBeInViewport({ ratio: 1 });
+  await expect(start.getByRole('button', { name: 'Explore desktop' })).toHaveCount(0);
+  expect(await page.evaluate(() => window.scrollY)).toBe(0);
+  await expect(cv).toHaveAttribute('download', '');
+  const downloading = page.waitForEvent('download');
+  await cv.tap();
+  const download = await downloading;
+  expect(download.suggestedFilename()).toBe('Dessi_Georgieva_CV.pdf');
+  expect(await download.failure()).toBeNull();
+  const downloaded = await readFile((await download.path())!);
+  expect(downloaded.subarray(0, 5).toString()).toBe('%PDF-');
+  expect(downloaded).toEqual(await readFile('public/cv/Dessi_Georgieva_CV.pdf'));
+  await expect(page).toHaveURL(/\/@dessi$/);
+  await work.tap();
+  await expect(page).toHaveURL(/\/@dessi\/workbench$/);
+  await expect(
+    page.getByRole('heading', { name: 'Production Programmatic Agent Platform', exact: true })
+  ).toBeVisible();
 });
 
 test('project evidence remains accessible without JavaScript', async ({ browser, baseURL }) => {

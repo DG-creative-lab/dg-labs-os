@@ -61,7 +61,11 @@ describe('terminalKnowledge', () => {
     const architecture = entries.find((entry) => entry.id === 'capability-agent-architecture');
     const skills = entries.find((entry) => entry.id === 'project-ai-skills-framework');
 
-    expect(entries).toHaveLength(20);
+    expect(entries).toHaveLength(21);
+    expect(entries.find((entry) => entry.id === 'project-onesuite-programmatic')).toMatchObject({
+      confidence: 'self-reported',
+      sources: ['https://dg-os.com/@dessi/onesuite-programmatic'],
+    });
     expect(architecture).toMatchObject({
       tags: ['capability', 'agents', 'orchestration', 'bayesian', 'multi-agent', 'architecture'],
       sources: ['https://github.com/DG-creative-lab', 'https://github.com/ai-knowledge-hub'],

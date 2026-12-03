@@ -34,7 +34,7 @@ Dessi's technical capability is best understood through the environments she des
 ## Data Engineering and Serving
 
 - Built ingestion connectors and Databricks or AWS Glue ELT pipelines for large marketing datasets across consulting, BI, and applied AI roles.
-- At Publicis Media, built bronze, silver, and gold Databricks transformations and Databricks-backed serving APIs. The typed CLI routed agent reads between warehouse reports and live ad-platform APIs.
+- At Publicis Media, built bronze, silver, and gold Databricks transformations and serving APIs for historical DV360 reporting. The typed CLI routed agent reads between that warehouse and live DV360 and The Trade Desk APIs.
 - Checked schema, freshness, completeness, and reconciliation to source totals. Evaluated Databricks SQL latency for interactive reporting.
 
 ## Context and Capability Design

@@ -38,8 +38,10 @@ pnpm test:e2e:smoke
 `pnpm test:harness` is the focused development loop. `pnpm check` is the full handoff and CI gate.
 
 `pnpm test:e2e:smoke` runs both `tests/e2e/smoke.spec.ts` and
-`tests/e2e/mobile-design.spec.ts`. The existing E2E Smoke CI job uses this same command, covering
+`tests/e2e/mobile-design.spec.ts`, plus `tests/e2e/onesuite-case.spec.ts`. The existing E2E Smoke CI job uses this same command, covering
 desktop flows as well as mobile navigation, layouts, native disclosures and delayed hydration.
+The OneSuite case checks add the recruiter journey, direct route, exact fictional approval,
+reset, reduced motion, and complete no-JavaScript reading without account or tracking requests.
 
 ## Contract compatibility
 

@@ -25,6 +25,9 @@ interface Props {
     resume: boolean;
   };
   activeAppId?: ToolbarAppId;
+  browserPath?: string;
+  className?: string;
+  analytics?: boolean;
 }
 
 const {
@@ -46,6 +49,9 @@ const {
     resume: false,
   },
   activeAppId = 'home',
+  browserPath,
+  className,
+  analytics,
 } = Astro.props;
 ---
 
@@ -56,9 +62,10 @@ const {
   description={description}
   canonical={canonical}
   openGraph={openGraph}
+  analytics={analytics}
 >
-  <div class="relative h-[100dvh] w-screen overflow-hidden bg-gray-900">
-    <div class="absolute inset-0 opacity-70">
+  <div class:list={['relative h-[100dvh] w-screen overflow-hidden bg-gray-900', className]}>
+    <div class="absolute inset-0 opacity-70" data-desktop-background>
       <RippleGrid
         client:load
         enableRainbow={false}
@@ -92,6 +99,8 @@ const {
       profile={profile}
       platformMode={pageKind === 'platform'}
       activeApps={activeApps}
+      browserPath={browserPath}
     />
   </div>
+  <slot name="staticFallback" />
 </Layout>

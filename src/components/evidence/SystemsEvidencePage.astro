@@ -1,4 +1,5 @@
 ---
+import { onesuiteProgrammaticCase } from '../../data/portfolioCases';
 import {
   activeProfile,
   activeProfileModules,
@@ -282,6 +283,11 @@ const confidenceLabel = {
                   <strong>Boundary</strong> {claim.boundary}
                 </p>
               )}
+              {mode === 'general' &&
+                profile.handle === onesuiteProgrammaticCase.handle &&
+                claim.id === onesuiteProgrammaticCase.primaryClaimId && (
+                  <a href={onesuiteProgrammaticCase.path}>Read case study →</a>
+                )}
               <div>
                 {claim.evidence.map((link) => (
                   <a href={link.url} target="_blank" rel="noreferrer">

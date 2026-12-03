@@ -1,4 +1,5 @@
 import { useEffect } from 'react';
+import { onesuiteProgrammaticCase } from '../../data/portfolioCases';
 import type { ActiveProfileRuntime, PublicProfileModules } from '../../profiles';
 import {
   handleWorkbenchMenuAction,
@@ -126,6 +127,15 @@ export default function WorkbenchApp({
                           {item.subtitle}
                         </p>
                         <p className="mt-4 text-sm leading-relaxed text-white/75">{item.summary}</p>
+                        {profile.handle === onesuiteProgrammaticCase.handle &&
+                        item.id === onesuiteProgrammaticCase.workbenchItemId ? (
+                          <a
+                            href={onesuiteProgrammaticCase.path}
+                            className="mt-4 inline-flex min-h-11 items-center gap-3 border-b border-sky-300/60 text-sm font-semibold text-sky-100 transition hover:text-white focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-sky-300"
+                          >
+                            Read case study <span aria-hidden="true">→</span>
+                          </a>
+                        ) : null}
                         <div className="mt-4 flex flex-wrap gap-x-3 gap-y-1">
                           {item.stack.slice(0, 6).map((technology) => (
                             <span className="text-[11px] text-white/50" key={technology}>
