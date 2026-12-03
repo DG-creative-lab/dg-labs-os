@@ -91,7 +91,8 @@ jobs:
 
   e2e-smoke:
     name: E2E Smoke
-    runs-on: ubuntu-latest
+    # Match the Linux dependency images supported by the pinned Playwright version.
+    runs-on: ubuntu-24.04
     timeout-minutes: 20
     needs: quality
 
