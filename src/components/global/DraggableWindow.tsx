@@ -124,6 +124,7 @@ interface DraggableWindowProps {
   centerOnMount?: boolean;
   isFocused?: boolean;
   viewportFit?: ViewportFit;
+  ssrViewportFit?: boolean;
 }
 
 export default function DraggableWindow({
@@ -139,6 +140,7 @@ export default function DraggableWindow({
   centerOnMount = false,
   isFocused = true,
   viewportFit,
+  ssrViewportFit = false,
 }: DraggableWindowProps) {
   const titleId = useId();
   // Keep the server and first client render identical. Viewport-aware centring is
@@ -162,6 +164,16 @@ export default function DraggableWindow({
   const initialHeight = initialSize.height;
   const viewportWidthRatio = viewportFit?.widthRatio;
   const viewportHeightRatio = viewportFit?.heightRatio;
+  // Portfolio reading must be visible before its React bundle arrives. CSS fits
+  // the initial frame; the existing layout effect then takes over its geometry.
+  const initialViewportFit =
+    !hasResolvedInitialBounds && ssrViewportFit && centerOnMount && viewportFit;
+  const initialFitStyle = initialViewportFit
+    ? ({
+        '--dg-initial-window-width': `clamp(${MIN_WIDTH}px, calc((100dvw - ${SIDE_INSET * 2}px) * ${clamp(initialViewportFit.widthRatio, 0.1, 1)}), calc(100dvw - ${SIDE_INSET * 2}px))`,
+        '--dg-initial-window-height': `max(${MIN_HEIGHT}px, calc((100dvh - ${TOP_INSET}px - var(--dg-dock-safe-bottom, ${DEFAULT_BOTTOM_INSET}px)) * ${clamp(initialViewportFit.heightRatio, 0.1, 1)}))`,
+      } as React.CSSProperties)
+    : undefined;
 
   useIsomorphicLayoutEffect(() => {
     if (typeof window === 'undefined') return;
@@ -392,6 +404,7 @@ export default function DraggableWindow({
       aria-modal="true"
       aria-label={title}
       data-desktop-surface="window"
+      data-initial-viewport-fit={initialViewportFit ? '' : undefined}
       className={`${
         isMobile ? 'fixed inset-0 m-4 rounded-xl' : 'fixed rounded-xl'
       } overflow-hidden border p-0 ${
@@ -402,17 +415,18 @@ export default function DraggableWindow({
         isDragging ? 'cursor-grabbing' : 'cursor-default'
       } outline-none focus:outline-none focus-visible:outline-none focus-visible:ring-0 ${className}`}
       style={{
-        ...(isMobile
-          ? {}
-          : {
-              left: position.x,
-              top: position.y,
-              width: size.width,
-              height: size.height,
-            }),
-        // Astro renders these islands on the server before React can read the
-        // viewport. Do not expose the fallback coordinates during hydration.
-        visibility: hasResolvedInitialBounds ? 'visible' : 'hidden',
+        ...(initialViewportFit
+          ? initialFitStyle
+          : isMobile
+            ? {}
+            : {
+                left: position.x,
+                top: position.y,
+                width: size.width,
+                height: size.height,
+              }),
+        // Other windows retain the existing wait-for-position behavior.
+        visibility: hasResolvedInitialBounds || initialViewportFit ? 'visible' : 'hidden',
         zIndex,
       }}
       onMouseDown={handleMouseDown}

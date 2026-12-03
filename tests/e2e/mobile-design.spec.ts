@@ -66,7 +66,7 @@ test('mobile monitor keeps primary destinations visible and changes its process'
 
   const start = page.getByRole('navigation', { name: 'Start exploring' });
   for (const [name, href] of [
-    ['Selected work', '/@dessi/workbench'],
+    ['Selected work', '/@dessi/work'],
     ['Download CV', '/cv/Dessi_Georgieva_CV.pdf'],
     ['Ask Profile Agent', '/mobile/apps/terminal'],
   ]) {
@@ -161,10 +161,9 @@ test('phone opening actions download the approved PDF and open curated work with
   expect(downloaded).toEqual(await readFile('public/cv/Dessi_Georgieva_CV.pdf'));
   await expect(page).toHaveURL(/\/@dessi$/);
   await work.tap();
-  await expect(page).toHaveURL(/\/@dessi\/workbench$/);
-  await expect(
-    page.getByRole('heading', { name: 'Production Programmatic Agent Platform', exact: true })
-  ).toBeVisible();
+  await expect(page).toHaveURL(/\/@dessi\/work$/);
+  await expect(page.getByRole('heading', { name: 'Selected work', exact: true })).toBeVisible();
+  await expect(page.getByRole('link', { name: 'Read case study' })).toBeInViewport({ ratio: 1 });
 });
 
 test('project evidence remains accessible without JavaScript', async ({ browser, baseURL }) => {

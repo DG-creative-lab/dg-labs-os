@@ -28,6 +28,7 @@ export const stateMachineCatalog = [
       'State is local, deterministic, ephemeral, and cannot invoke a provider or account action.',
       'The complete story and example remain readable without JavaScript; approval stays disabled.',
       'Reader beat navigation alone cannot prepare or approve a change.',
+      'The Browser first paint shows the first scene with controls locked until hydration.',
     ],
     nonDeterministicEffects: [],
   },

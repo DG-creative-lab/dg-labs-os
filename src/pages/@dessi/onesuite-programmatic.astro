@@ -1,67 +1,29 @@
 ---
-import Layout from '../../layouts/Layout.astro';
+import BrowserReadingLayout from '../../layouts/BrowserReadingLayout.astro';
 import OneSuiteCase from '../../components/cases/OneSuiteCase';
 import OneSuiteCaseDesktop from '../../components/cases/OneSuiteCaseDesktop';
 import OneSuiteCaseBody from '../../components/cases/OneSuiteCaseBody.astro';
-import DesktopLayout from '../../layouts/DesktopLayout.astro';
-import { isMobileUserAgent } from '../../utils/deviceDetection';
-import { onesuiteProgrammaticCase as study } from '../../data/portfolioCases';
-import { resolveActiveProfile } from '../../profiles/runtime';
-import { resolvePublicProfileModules } from '../../profiles/modules/runtime';
+import {
+  onesuiteProgrammaticCase as study,
+  resolveDessiPortfolio,
+} from '../../data/portfolioCases';
 import '../../styles/onesuite-case.css';
 
-const profile = resolveActiveProfile(study.handle);
-const modules = resolvePublicProfileModules(study.handle);
-const work = modules.workbench.items.find((item) => item.id === study.workbenchItemId);
-if (!work) throw new Error('The OneSuite case requires its published Workbench record.');
-const claims = study.claimIds.map((id) => {
-  const claim = modules.evidenceEvolution.claims.find((candidate) => candidate.id === id);
-  if (!claim || claim.confidence !== 'self-reported') {
-    throw new Error(`The OneSuite case requires its owner-reported public claim: ${id}`);
-  }
-  return claim;
-});
-const isMobile = isMobileUserAgent(Astro.request.headers.get('user-agent'));
-const canonical = new URL(study.path, profile.contact.website).toString();
-const metadata = {
-  profile,
-  title: `OneSuite Programmatic — ${study.title} — Dessi Georgieva`,
-  description: study.description,
-  canonical,
-  openGraph: {
-    url: canonical,
-    title: study.title,
-    description: study.description,
-    site_name: 'Dessi Georgieva / DG-OS',
-  },
-};
+const { profile, work, claims } = resolveDessiPortfolio();
 ---
 
-{
-  isMobile ? (
-    <Layout {...metadata} analytics={false}>
-      <OneSuiteCase client:load>
-        <OneSuiteCaseBody claims={claims} workTitle={work.title} />
-      </OneSuiteCase>
-    </Layout>
-  ) : (
-    <DesktopLayout
-      {...metadata}
-      analytics={false}
-      browserPath={study.path}
-      className="case-desktop-shell"
-    >
-      <OneSuiteCaseDesktop client:load profile={profile}>
-        <OneSuiteCaseBody claims={claims} workTitle={work.title} />
-      </OneSuiteCaseDesktop>
-      <Fragment slot="staticFallback">
-        <noscript>
-          <style is:inline set:html={'.case-desktop-shell { display: none; }'} />
-          <OneSuiteCase>
-            <OneSuiteCaseBody claims={claims} workTitle={work.title} />
-          </OneSuiteCase>
-        </noscript>
-      </Fragment>
-    </DesktopLayout>
-  )
-}
+<BrowserReadingLayout
+  profile={profile}
+  title={`OneSuite Programmatic — ${study.title} — Dessi Georgieva`}
+  description={study.description}
+  path={study.path}
+  openGraphTitle={study.title}
+  shellClass="case-desktop-shell"
+>
+  <OneSuiteCaseDesktop slot="desktop" client:load profile={profile}>
+    <OneSuiteCaseBody claims={claims} workTitle={work.title} />
+  </OneSuiteCaseDesktop>
+  <OneSuiteCase slot="reading" client:load>
+    <OneSuiteCaseBody claims={claims} workTitle={work.title} />
+  </OneSuiteCase>
+</BrowserReadingLayout>

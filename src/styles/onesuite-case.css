@@ -491,7 +491,8 @@
   color: var(--case-muted);
   margin-top: 1px;
 }
-.is-live.beat-1 .pacing-lines {
+.is-live.beat-1 .pacing-lines,
+.is-pending.beat-1 .pacing-lines {
   animation: case-trace 950ms cubic-bezier(0.2, 0.7, 0.2, 1) both;
 }
 .is-live.beat-2 .scene-plot {

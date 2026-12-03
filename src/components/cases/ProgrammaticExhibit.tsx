@@ -27,10 +27,15 @@ const beats = [
   },
 ] as const;
 
-export default function ProgrammaticExhibit() {
+export default function ProgrammaticExhibit({
+  initialLayout = 'reading',
+}: {
+  initialLayout?: 'reading' | 'scene';
+}) {
   const [state, dispatch] = useReducer(programmaticExhibitReducer, initialExhibitState);
   const [beat, setBeat] = useState(0);
   const [ready, setReady] = useState(false);
+  const sceneLayout = ready || initialLayout === 'scene';
   const change = state.preview ?? fictionalChange;
   const exactSummary = `${change.target}, ${change.field}, ${change.currency} £${change.before} to £${change.after}, under ${change.ruleVersion}. Total campaign budget unchanged.`;
   const heading = useRef<HTMLHeadingElement>(null);
@@ -59,7 +64,7 @@ export default function ProgrammaticExhibit() {
 
   return (
     <section
-      className={`programmatic-exhibit ${ready ? 'is-live' : 'is-static'} beat-${beat + 1} phase-${state.phase}`}
+      className={`programmatic-exhibit ${ready ? 'is-live' : sceneLayout ? 'is-pending' : 'is-static'} beat-${beat + 1} phase-${state.phase}`}
       data-phase={state.phase}
       data-beat={beat + 1}
       aria-label="One campaign decision"
@@ -71,7 +76,7 @@ export default function ProgrammaticExhibit() {
         </h2>
       </div>
       <div className="case-canvas">
-        <div className="scene-plot" aria-hidden={ready && beat !== 0 ? true : undefined}>
+        <div className="scene-plot" aria-hidden={sceneLayout && beat !== 0 ? true : undefined}>
           <ProgrammaticPacingChart id="case-pacing" />
           <p className="scene-gap">
             <strong>28 percentage points behind plan</strong>
@@ -81,8 +86,8 @@ export default function ProgrammaticExhibit() {
         <section
           className="scene-playbook"
           aria-label="Fictional client playbook"
-          aria-hidden={ready && beat === 0 ? true : undefined}
-          inert={ready && beat === 0 ? true : undefined}
+          aria-hidden={sceneLayout && beat === 0 ? true : undefined}
+          inert={sceneLayout && beat === 0 ? true : undefined}
         >
           <p className="case-kicker">02 / Client playbook · fictional v1</p>
           <h3>Permission narrows the response.</h3>
@@ -110,8 +115,8 @@ export default function ProgrammaticExhibit() {
         <section
           className="scene-change"
           aria-label="Exact illustrative change"
-          aria-hidden={ready && beat !== 2 ? true : undefined}
-          inert={ready && beat !== 2 ? true : undefined}
+          aria-hidden={sceneLayout && beat !== 2 ? true : undefined}
+          inert={sceneLayout && beat !== 2 ? true : undefined}
         >
           <p className="case-kicker">03 / Exact preview · {change.target}</p>
           <p className="change-field">
@@ -224,7 +229,7 @@ export default function ProgrammaticExhibit() {
       <p className="scene-disclaimer">
         Original DG-OS illustration · Fictional data and rules · No account connected
       </p>
-      {!ready ? (
+      {!sceneLayout ? (
         <div className="scene-static-reading">
           <h3>Read the three beats</h3>
           <p>

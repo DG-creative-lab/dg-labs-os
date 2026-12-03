@@ -1,6 +1,7 @@
 ---
 import { fictionalPacing } from '../../services/programmaticExhibit';
 import type { ApplicationClaim } from '../../profiles/modules/contracts';
+import { dessiSelectedWork } from '../../data/portfolioCases';
 interface Props {
   claims: readonly ApplicationClaim[];
   workTitle: string;
@@ -190,7 +191,7 @@ const { claims, workTitle } = Astro.props;
 
 <footer class="case-footer">
   <p class="case-kicker">Dessi Georgieva / AI Systems Engineer</p>
-  <a href="/@dessi/workbench">Back to selected work <span aria-hidden="true">↗</span></a>
+  <a href={dessiSelectedWork.path}>Back to Selected work <span aria-hidden="true">↗</span></a>
   <a class="case-text-link" href="/@dessi">Return to Dessi’s OS <span aria-hidden="true">→</span></a
   >
 </footer>

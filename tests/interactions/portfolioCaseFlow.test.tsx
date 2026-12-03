@@ -2,10 +2,19 @@ import { renderToStaticMarkup } from 'react-dom/server';
 import { describe, expect, it } from 'vitest';
 import WorkbenchApp from '../../src/components/global/WorkbenchApp';
 import ProgrammaticExhibit from '../../src/components/cases/ProgrammaticExhibit';
+import OneSuiteCase from '../../src/components/cases/OneSuiteCase';
 import { onesuiteProgrammaticCase as study } from '../../src/data/portfolioCases';
 import { activeProfile, activeProfileModules } from '../../src/profiles';
 
 describe('OneSuite case and published profile interaction', () => {
+  it('initially renders one Browser scene without granting interactive approval', () => {
+    const html = renderToStaticMarkup(<OneSuiteCase embedded />);
+    expect(html).toContain('is-pending');
+    expect(html).toContain('data-phase="locked"');
+    expect(html).not.toContain('Read the three beats');
+    expect(html).toMatch(/<button[^>]*disabled=""[^>]*>Approve in demo<\/button>/);
+    expect(html).toContain('aria-label="Exact illustrative change" aria-hidden="true" inert=""');
+  });
   it('links one existing Workbench item without changing its approved source or other profiles', () => {
     const render = (handle: string) =>
       renderToStaticMarkup(
