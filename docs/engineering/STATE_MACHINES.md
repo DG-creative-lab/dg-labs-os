@@ -70,6 +70,9 @@ and every real provider boundary. It describes a fictional decision, not employe
   provider invocation, or external effect to cancel, retry, or recover.
 - Approval controls are disabled until hydration. The server-rendered story, three exhibit
   steps, chart/table, rule, and exact before/after change remain available without JavaScript.
+- The Browser's initial HTML presents the first scene at its interactive size while keeping
+  every demo control disabled. Hydration enables interaction without first showing all three
+  scenes or a bare desktop. The separate no-JavaScript reading fallback retains all three beats.
 - Focus follows an accepted preview to Approve in demo, an approval to its simulated result,
   and a reset back to the first beat heading. Beat navigation focuses its heading; initial
   hydration never takes focus from the reader. The approval control describes its exact target,

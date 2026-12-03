@@ -285,8 +285,14 @@ Suggested sequence in this repo:
 
 ## Profile opening navigation invariants
 
-- A profile case can supply a Browser page descriptor and authored content to HomeDesktop.
+- Browser portfolio pages share BrowserReadingLayout for metadata, mobile reading and the
+  no-JavaScript fallback. They resolve the same reviewed public records through the portfolio
+  presentation selector; Workbench data and approved CV inputs are unchanged.
+- A portfolio page can supply a Browser page descriptor and authored content to HomeDesktop.
   The same CreativeBrowserWindow and DraggableWindow own its visible frame and close behavior.
+  These pages opt into a CSS-fitted initial frame, so authored content is visible before the
+  Browser island hydrates. React then takes over the measured geometry. Other windows keep
+  their existing position-before-reveal behavior.
   On that page, DesktopDock receives the exact Browser path and toggles the existing Browser
   instead of navigating to the platform home. No Dock item or profile module is added.
 - The OneSuite direct route opens Dessi's Work with the shared menubar and Dock. Closing and
@@ -294,7 +300,12 @@ Suggested sequence in this repo:
   mobile route uses compact reading; desktop without JavaScript has a static reading fallback.
   The default profile Browser, other profiles, menus, and CV destinations retain their behavior.
 
-- Dessi's opening profile actions use the existing profile-scoped Workbench route and the
+- Dessi's opening Selected work action uses the Browser portfolio route `/@dessi/work`.
+  It leads to the OneSuite case inside the same Browser shell; both the Browser back control
+  and case back links return to Selected work. The portfolio uses ordinary document links,
+  preserving native history and no-JavaScript reading. Workbench remains an independent OS
+  app at `/@dessi/workbench`, reachable from the Dock and existing app links.
+- Dessi's opening Download CV action uses the
   selected profile's approved primary CV PDF. The PDF downloads directly rather than opening
   the Resume app. Both actions remain visible before scrolling on desktop and phone.
 - The Browser's Explore desktop action invokes its existing close handler. Browser open state

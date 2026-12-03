@@ -3,7 +3,7 @@
  */
 
 import type { SEOConfig, ThemeConfig } from '../types';
-import { dessiProfileProjection } from '../profiles';
+import { dessiProfileProjection } from '../profiles/dessi';
 
 export const seo: SEOConfig = dessiProfileProjection.seo;
 

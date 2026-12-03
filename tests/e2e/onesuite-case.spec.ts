@@ -20,7 +20,56 @@ const expectNamedSteps = async (page: import('@playwright/test').Page) => {
   }
 };
 
-test('fresh profile to Workbench to case stays in Dessi’s OS and preserves the CV shortcut', async ({
+test('case content is visible before hydration while its demo remains locked', async ({ page }) => {
+  for (const viewport of [
+    { width: 1280, height: 720 },
+    { width: 531, height: 693 },
+  ]) {
+    await page.setViewportSize(viewport);
+    await page.goto('/@dessi/work');
+    await expect(page.getByRole('link', { name: 'Read case study' })).toBeVisible();
+    let release!: () => void;
+    let held = false;
+    const hydration = new Promise<void>((resolve) => {
+      release = resolve;
+    });
+    const routePattern = /OneSuiteCaseDesktop/;
+    await page.route(routePattern, async (route) => {
+      held = true;
+      await hydration;
+      await route.continue();
+    });
+    const clicking = page.getByRole('link', { name: 'Read case study' }).click();
+    try {
+      await page.waitForURL(casePath, { waitUntil: 'domcontentloaded' });
+      await expect.poll(() => held).toBe(true);
+      const browser = page.getByRole('dialog', { name: 'DG-OS Browser' });
+      await expect(browser).toBeVisible();
+      await expect(page.getByRole('heading', { level: 1 })).toBeVisible();
+      await expect(page.locator('.programmatic-exhibit')).toHaveClass(/is-pending/);
+      await expect(
+        page.getByRole('button', { name: 'Check the playbook', exact: true })
+      ).toBeDisabled();
+      await expect(page.locator('.scene-change')).toBeHidden();
+      const before = await browser.boundingBox();
+      expect(before!.x).toBeGreaterThanOrEqual(0);
+      expect(before!.x + before!.width).toBeLessThanOrEqual(viewport.width);
+      release();
+      await clicking;
+      await ready(page);
+      const after = await browser.boundingBox();
+      expect(Math.abs(after!.x - before!.x)).toBeLessThan(2);
+      expect(Math.abs(after!.y - before!.y)).toBeLessThan(2);
+      expect(Math.abs(after!.width - before!.width)).toBeLessThan(2);
+    } finally {
+      release();
+      await clicking;
+      await page.unroute(routePattern);
+    }
+  }
+});
+
+test('fresh profile to Selected work to case stays in Browser and preserves the CV shortcut', async ({
   page,
 }) => {
   await page.setViewportSize({ width: 1280, height: 720 });
@@ -30,15 +79,19 @@ test('fresh profile to Workbench to case stays in Dessi’s OS and preserves the
     'href',
     '/cv/Dessi_Georgieva_CV.pdf'
   );
-  await start.getByRole('link', { name: 'Selected work' }).click();
-  const record = page.locator('article').filter({
-    has: page.getByRole('heading', {
-      name: 'Production Programmatic Agent Platform',
-      exact: true,
-    }),
-  });
+  await start.getByRole('link', { name: 'Selected work' }).focus();
+  await page.keyboard.press('Enter');
+  await expect(page).toHaveURL('/@dessi/work');
+  await expect(page.getByRole('dialog', { name: 'DG-OS Browser' })).toBeVisible();
+  await expect(page.getByRole('dialog', { name: 'Workbench', exact: true })).toHaveCount(0);
+  await expect(page.getByRole('heading', { name: 'Selected work', exact: true })).toBeVisible();
   await expect(page.getByRole('link', { name: 'Read case study' })).toHaveCount(1);
-  await record.getByRole('link', { name: 'Read case study' }).click();
+  const readCase = page.getByRole('link', { name: 'Read case study' });
+  await expect(readCase).toBeInViewport({ ratio: 1 });
+  await readCase.focus();
+  await expect(readCase).toBeFocused();
+  expect(await readCase.evaluate((el) => getComputedStyle(el).outlineStyle)).toBe('solid');
+  await page.keyboard.press('Enter');
   await ready(page);
   await expect(page).toHaveURL(casePath);
   await expect(page.getByRole('dialog', { name: 'DG-OS Browser' })).toBeVisible();
@@ -50,8 +103,38 @@ test('fresh profile to Workbench to case stays in Dessi’s OS and preserves the
   await expect(page.locator('.case-ownership')).toBeInViewport({ ratio: 1 });
   await expect(page.locator('.case-proof')).toBeInViewport({ ratio: 1 });
   await expectNamedSteps(page);
-  await page.getByRole('button', { name: 'Back to Workbench', exact: true }).click();
+  await expect(page.getByRole('dialog', { name: 'Workbench', exact: true })).toHaveCount(0);
+  await page.goBack();
+  await expect(page).toHaveURL('/@dessi/work');
+  await expect(page.getByRole('heading', { name: 'Selected work', exact: true })).toBeVisible();
+  await page.goForward();
+  await ready(page);
+  await page.getByRole('button', { name: 'Back to Selected work', exact: true }).click();
+  await expect(page).toHaveURL('/@dessi/work');
+  await expect(page.getByRole('dialog', { name: 'DG-OS Browser' })).toBeVisible();
+});
+
+test('direct Selected work keeps its Browser lifecycle and Workbench remains a separate app', async ({
+  page,
+}) => {
+  await page.setViewportSize({ width: 1024, height: 640 });
+  await page.goto('/@dessi/work');
+  await expect(page.locator('link[rel="canonical"]')).toHaveAttribute(
+    'href',
+    'https://dg-os.com/@dessi/work'
+  );
+  await expect(page.getByRole('dialog', { name: 'DG-OS Browser' })).toBeVisible();
+  await expect(page.getByRole('heading', { name: 'Selected work', exact: true })).toBeVisible();
+  await expect(page.getByRole('link', { name: 'Read case study' })).toBeInViewport({ ratio: 1 });
+  await page.getByRole('button', { name: 'Close browser', exact: true }).click();
+  await expect(page.getByRole('dialog', { name: 'DG-OS Browser' })).toHaveCount(0);
+  await expect(page).toHaveURL('/@dessi/work');
+  await page.getByRole('button', { name: 'Browser', exact: true }).click();
+  await expect(page.getByRole('heading', { name: 'Selected work', exact: true })).toBeVisible();
+  await page.getByRole('button', { name: 'Workbench', exact: true }).click();
   await expect(page).toHaveURL('/@dessi/workbench');
+  await expect(page.getByRole('dialog', { name: 'Workbench', exact: true })).toBeVisible();
+  await expect(page.getByRole('dialog', { name: 'DG-OS Browser' })).toHaveCount(0);
 });
 
 test('direct case entry opens the real Browser; closing and reopening retains the case route', async ({
@@ -227,6 +310,12 @@ test('narrow mobile keeps compact reading, three beats, and reduced-motion equiv
     await page.getByRole('button', { name: 'Approve in demo' }).tap();
     await expect(page.getByRole('status')).toContainText('Simulated outcome');
     expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBe(360);
+    await page
+      .locator('.case-local-nav')
+      .getByRole('link', { name: 'Back to Selected work' })
+      .tap();
+    await expect(page).toHaveURL('/@dessi/work');
+    await expect(page.getByRole('heading', { name: 'Selected work', exact: true })).toBeVisible();
   } finally {
     await context.close();
   }
@@ -245,7 +334,9 @@ test('no-JavaScript desktop and phone readers retain every beat and the full evi
     });
     try {
       const page = await context.newPage();
-      await page.goto(casePath);
+      await page.goto('/@dessi/work');
+      await expect(page.getByRole('heading', { name: 'Selected work', exact: true })).toBeVisible();
+      await page.getByRole('link', { name: 'Read case study' }).click();
       const reading = page.locator('.programmatic-case:visible');
       await expect(reading).toHaveCount(1);
       await expect(reading.getByRole('heading', { level: 1 })).toBeVisible();
@@ -275,6 +366,12 @@ test('no-JavaScript desktop and phone readers retain every beat and the full evi
       expect(staticChange!.y + staticChange!.height).toBeLessThanOrEqual(
         staticCanvas!.y + staticCanvas!.height
       );
+      await reading
+        .locator('.case-local-nav')
+        .getByRole('link', { name: 'Back to Selected work' })
+        .click();
+      await expect(page).toHaveURL('/@dessi/work');
+      await expect(page.getByRole('heading', { name: 'Selected work', exact: true })).toBeVisible();
     } finally {
       await context.close();
     }
@@ -301,6 +398,7 @@ test('case metadata, scoped public wording, and existing dossier link remain int
   expect(
     (await request.get('/@another-profile/onesuite-programmatic', { maxRedirects: 0 })).status()
   ).toBe(404);
+  expect((await request.get('/@another-profile/work', { maxRedirects: 0 })).status()).toBe(404);
   await page.goto('/systems');
   const claim = page
     .locator('.claims-list details')

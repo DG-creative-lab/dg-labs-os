@@ -1,0 +1,53 @@
+---
+import Layout from './Layout.astro';
+import DesktopLayout from './DesktopLayout.astro';
+import type { ActiveProfileRuntime } from '../profiles';
+import { isMobileUserAgent } from '../utils/deviceDetection';
+
+interface Props {
+  profile: ActiveProfileRuntime;
+  title: string;
+  description: string;
+  path: string;
+  openGraphTitle: string;
+  shellClass: 'case-desktop-shell' | 'work-desktop-shell';
+}
+const { profile, title, description, path, openGraphTitle, shellClass } = Astro.props;
+const isMobile = isMobileUserAgent(Astro.request.headers.get('user-agent'));
+const canonical = new URL(path, profile.contact.website).toString();
+const metadata = {
+  profile,
+  title,
+  description,
+  canonical,
+  openGraph: {
+    url: canonical,
+    title: openGraphTitle,
+    description,
+    site_name: `${profile.identity.displayName} / DG-OS`,
+  },
+};
+---
+
+{
+  isMobile ? (
+    <Layout {...metadata} analytics={false}>
+      <slot name="reading" />
+    </Layout>
+  ) : (
+    <DesktopLayout
+      {...metadata}
+      analytics={false}
+      browserPath={path}
+      className={`browser-reading-shell ${shellClass}`}
+    >
+      <slot name="desktop" />
+      <Fragment slot="staticFallback">
+        <noscript>
+          <style is:inline set:html={'.browser-reading-shell { display: none; }'} />
+          <slot name="reading" />
+        </noscript>
+      </Fragment>
+    </DesktopLayout>
+  )
+}

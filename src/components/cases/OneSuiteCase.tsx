@@ -1,5 +1,5 @@
 import type { ReactNode } from 'react';
-import { onesuiteProgrammaticCase as study } from '../../data/portfolioCases';
+import { dessiSelectedWork, onesuiteProgrammaticCase as study } from '../../data/portfolioCases';
 import ProgrammaticExhibit from './ProgrammaticExhibit';
 
 export default function OneSuiteCase({
@@ -13,7 +13,7 @@ export default function OneSuiteCase({
   return (
     <Surface className={`programmatic-case ${embedded ? 'is-in-browser' : 'is-compact-reading'}`}>
       <header className="case-local-nav">
-        <a href="/@dessi/workbench">← Back to Workbench</a>
+        <a href={dessiSelectedWork.path}>← Back to Selected work</a>
         <span>Dessi’s Work / OneSuite Programmatic</span>
       </header>
       <section className="case-opening" aria-labelledby="case-title">
@@ -33,7 +33,7 @@ export default function OneSuiteCase({
             </p>
           </div>
         </div>
-        <ProgrammaticExhibit />
+        <ProgrammaticExhibit initialLayout={embedded ? 'scene' : 'reading'} />
         <div className="case-proof" aria-label="Owner-reported outcomes">
           <p className="case-kicker">
             Owner-reported

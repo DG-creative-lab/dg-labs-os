@@ -4,7 +4,7 @@ import type { ActiveProfileRuntime } from '../../profiles';
 import PlatformHome from './PlatformHome';
 import type { ReactNode } from 'react';
 
-export type BrowserPage = { title: string; address: string; backHref: string };
+export type BrowserPage = { title: string; address: string; backHref: string; backLabel: string };
 
 type CreativeBrowserWindowProps = {
   profile: ActiveProfileRuntime;
@@ -39,6 +39,7 @@ export default function CreativeBrowserWindow({
       centerOnMount
       hideHeader
       viewportFit={{ widthRatio: 0.94, heightRatio: 0.96 }}
+      ssrViewportFit={Boolean(page)}
       className="bg-[#090b0f]"
     >
       <div className="flex h-full min-h-0 flex-col bg-[#090b0f]">
@@ -92,18 +93,10 @@ export default function CreativeBrowserWindow({
                   window.location.href = page?.backHref ?? '/';
                 }}
                 aria-label={
-                  page
-                    ? 'Back to Workbench'
-                    : isPlatform
-                      ? 'Back unavailable'
-                      : 'Back to DG-OS home'
+                  page?.backLabel ?? (isPlatform ? 'Back unavailable' : 'Back to DG-OS home')
                 }
                 title={
-                  page
-                    ? 'Back to Workbench'
-                    : isPlatform
-                      ? 'Already at DG-OS home'
-                      : 'Back to DG-OS home'
+                  page?.backLabel ?? (isPlatform ? 'Already at DG-OS home' : 'Back to DG-OS home')
                 }
                 className="grid h-7 w-7 place-items-center rounded-md text-white/48 transition hover:bg-white/[0.05] hover:text-white/80 focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-sky-300 disabled:cursor-default disabled:text-white/18 disabled:hover:bg-transparent"
               >
