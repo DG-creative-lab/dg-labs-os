@@ -105,6 +105,7 @@ type CreativeMachineMonitorProps = {
   embedded?: boolean;
   compact?: boolean;
   agentHref?: string;
+  onExploreDesktop?: () => void;
 };
 
 export default function CreativeMachineMonitor({
@@ -112,6 +113,7 @@ export default function CreativeMachineMonitor({
   embedded = false,
   compact = false,
   agentHref,
+  onExploreDesktop,
 }: CreativeMachineMonitorProps) {
   const [mode, setMode] = useState<MonitorMode>('understand');
   const [controlsReady, setControlsReady] = useState(false);
@@ -156,6 +158,45 @@ export default function CreativeMachineMonitor({
   }, []);
 
   const activeNodeIds = new Set(activeMode.activeNodes);
+  const showLandingActions = profile.handle === 'dessi' && (compact || onExploreDesktop);
+  const actionFocus =
+    'focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-sky-300';
+  const landingActions = showLandingActions ? (
+    <nav
+      aria-label="Start exploring"
+      className="mt-5 flex flex-wrap items-center gap-x-4 gap-y-2 text-xs"
+    >
+      <a
+        href={`/@${profile.handle}/workbench`}
+        className={`inline-flex min-h-11 items-center gap-2 rounded-sm bg-sky-100 px-3 font-semibold text-[#070b12] transition hover:bg-white ${actionFocus}`}
+      >
+        Selected work <span aria-hidden="true">→</span>
+      </a>
+      <a
+        href={profile.cv.primary.files.pdf}
+        download
+        className={`inline-flex min-h-11 items-center gap-2 border-b border-sky-300/60 font-semibold text-sky-100 transition hover:text-white ${actionFocus}`}
+      >
+        Download CV <span className="font-mono text-[9px] text-white/55">PDF</span>
+      </a>
+      {onExploreDesktop ? (
+        <button
+          type="button"
+          onClick={onExploreDesktop}
+          className={`inline-flex min-h-11 items-center text-white/60 transition hover:text-white ${actionFocus}`}
+        >
+          Explore desktop
+        </button>
+      ) : agentHref ? (
+        <a
+          href={agentHref}
+          className={`inline-flex min-h-11 items-center text-white/75 ${actionFocus}`}
+        >
+          Ask Profile Agent
+        </a>
+      ) : null}
+    </nav>
+  ) : null;
 
   const modeSelector = (
     <div className="monitor-processes mt-8 border-t border-white/14">
@@ -574,31 +615,34 @@ export default function CreativeMachineMonitor({
         >
           {profile.identity.headline}
         </h2>
+        {landingActions}
         <p className="mt-4 max-w-lg text-sm leading-6 text-white/65">
           {profile.identity.introduction}
         </p>
-        <nav
-          aria-label="Start exploring"
-          className="mt-5 flex flex-wrap items-center gap-x-5 gap-y-1 text-xs"
-        >
-          <a
-            href={`/@${profile.handle}/resume`}
-            className="inline-flex min-h-11 items-center gap-2 border-b border-sky-300/60 font-semibold text-sky-100"
+        {!showLandingActions ? (
+          <nav
+            aria-label="Start exploring"
+            className="mt-5 flex flex-wrap items-center gap-x-5 gap-y-1 text-xs"
           >
-            View experience and CV <span aria-hidden="true">→</span>
-          </a>
-          <a
-            href={`/@${profile.handle}/workbench`}
-            className="inline-flex min-h-11 items-center text-white/75"
-          >
-            Explore work
-          </a>
-          {agentHref ? (
-            <a href={agentHref} className="inline-flex min-h-11 items-center text-white/75">
-              Ask Profile Agent
+            <a
+              href={`/@${profile.handle}/resume`}
+              className="inline-flex min-h-11 items-center gap-2 border-b border-sky-300/60 font-semibold text-sky-100"
+            >
+              View experience and CV <span aria-hidden="true">→</span>
             </a>
-          ) : null}
-        </nav>
+            <a
+              href={`/@${profile.handle}/workbench`}
+              className="inline-flex min-h-11 items-center text-white/75"
+            >
+              Explore work
+            </a>
+            {agentHref ? (
+              <a href={agentHref} className="inline-flex min-h-11 items-center text-white/75">
+                Ask Profile Agent
+              </a>
+            ) : null}
+          </nav>
+        ) : null}
         <p className="mt-4 text-xs text-white/55">A human becoming a machine that can imagine.</p>
         {figure}
         {modeSelector}
@@ -657,15 +701,18 @@ export default function CreativeMachineMonitor({
             >
               {profile.identity.headline}
             </h1>
+            {landingActions}
             <p className="mt-6 max-w-xl text-sm leading-6 text-white/62 sm:text-base sm:leading-7">
               {profile.identity.introduction}
             </p>
-            <a
-              className="monitor-link mt-4 inline-flex min-h-11 items-center text-sm font-semibold text-sky-100"
-              href={`/@${profile.handle}/resume`}
-            >
-              View experience and CV <span aria-hidden="true">→</span>
-            </a>
+            {!showLandingActions ? (
+              <a
+                className="monitor-link mt-4 inline-flex min-h-11 items-center text-sm font-semibold text-sky-100"
+                href={`/@${profile.handle}/resume`}
+              >
+                View experience and CV <span aria-hidden="true">→</span>
+              </a>
+            ) : null}
             <p className="mt-3 text-xs text-white/55">
               A human becoming a machine that can imagine.
             </p>

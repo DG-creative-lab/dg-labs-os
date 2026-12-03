@@ -283,6 +283,15 @@ Suggested sequence in this repo:
 
 ---
 
+## Profile opening navigation invariants
+
+- Dessi's opening profile actions use the existing profile-scoped Workbench route and the
+  selected profile's approved primary CV PDF. The PDF downloads directly rather than opening
+  the Resume app. Both actions remain visible before scrolling on desktop and phone.
+- The Browser's Explore desktop action invokes its existing close handler. Browser open state
+  remains owned by HomeDesktop, and the Dock can reopen it. The platform home and other
+  profiles retain their existing presentation; the phone profile retains its mobile navigation.
+
 ## Mobile presentation invariants
 
 - The mobile profile reuses Creative Machine Monitor modes and artwork. Selecting Understand,

@@ -119,7 +119,11 @@ export default function CreativeBrowserWindow({
           {isPlatform ? (
             <PlatformHome profiles={profiles} embedded />
           ) : (
-            <CreativeMachineMonitor profile={profile} embedded />
+            <CreativeMachineMonitor
+              profile={profile}
+              embedded
+              onExploreDesktop={profile.handle === 'dessi' ? onClose : undefined}
+            />
           )}
         </div>
       </div>
