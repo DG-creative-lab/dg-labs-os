@@ -167,7 +167,7 @@ export default function CreativeMachineMonitor({
       className="mt-5 flex flex-wrap items-center gap-x-4 gap-y-2 text-xs"
     >
       <a
-        href={`/@${profile.handle}/workbench`}
+        href={`/@${profile.handle}/work`}
         className={`inline-flex min-h-11 items-center gap-2 rounded-sm bg-sky-100 px-3 font-semibold text-[#070b12] transition hover:bg-white ${actionFocus}`}
       >
         Selected work <span aria-hidden="true">→</span>

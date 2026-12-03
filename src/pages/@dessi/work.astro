@@ -1,0 +1,29 @@
+---
+import BrowserReadingLayout from '../../layouts/BrowserReadingLayout.astro';
+import HomeDesktop from '../../components/global/HomeDesktop';
+import SelectedWork from '../../components/cases/SelectedWork.astro';
+import { dessiSelectedWork as page, resolveDessiPortfolio } from '../../data/portfolioCases';
+import '../../styles/selected-work.css';
+
+const { profile, work } = resolveDessiPortfolio();
+const browserPage = {
+  title: 'Dessi’s Work',
+  address: 'dg-os.com / @dessi / work',
+  backHref: '/@dessi',
+  backLabel: 'Back to profile',
+};
+---
+
+<BrowserReadingLayout
+  profile={profile}
+  title="Selected work — Dessi Georgieva"
+  description={page.description}
+  path={page.path}
+  openGraphTitle={page.title}
+  shellClass="work-desktop-shell"
+>
+  <HomeDesktop slot="desktop" client:load profile={profile} page={browserPage}>
+    <SelectedWork profile={profile} work={work} embedded />
+  </HomeDesktop>
+  <SelectedWork slot="reading" profile={profile} work={work} />
+</BrowserReadingLayout>

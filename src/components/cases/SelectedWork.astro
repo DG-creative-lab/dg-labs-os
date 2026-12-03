@@ -1,0 +1,56 @@
+---
+import { onesuiteProgrammaticCase as study, type DessiPortfolio } from '../../data/portfolioCases';
+
+interface Props {
+  profile: DessiPortfolio['profile'];
+  work: DessiPortfolio['work'];
+  embedded?: boolean;
+}
+const { profile, work, embedded = false } = Astro.props;
+const Surface = embedded ? 'article' : 'main';
+const featureTitleId = embedded ? 'browser-onesuite-work-title' : 'onesuite-work-title';
+---
+
+<Surface class:list={['selected-work', { 'is-in-browser': embedded }]}>
+  <header>
+    <nav class="work-nav" aria-label="Portfolio">
+      <a href={`/@${profile.handle}`}>← Back to profile</a>
+      <a href={profile.cv.primary.files.pdf} download>Download CV <span>PDF</span></a>
+    </nav>
+    <div class="work-heading">
+      <h1>Selected work</h1>
+      <p>{profile.identity.displayName} / AI Systems Engineer</p>
+    </div>
+  </header>
+
+  <section class="work-feature" aria-labelledby={featureTitleId}>
+    <div class="work-feature-copy">
+      <p class="work-eyebrow">OneSuite / Publicis Media</p>
+      <h2 id={featureTitleId}>{study.title}</h2>
+      <p class="work-summary">{work.summary}</p>
+      <a class="work-case-link" href={study.path}
+        >Read case study <span aria-hidden="true">→</span></a
+      >
+    </div>
+    <figure class="work-flow">
+      <figcaption>From campaign evidence to an approved change</figcaption>
+      <ol>
+        <li>
+          <span aria-hidden="true">01</span><div>
+            <strong>Read the evidence</strong><p>Campaign reports and their limits</p>
+          </div>
+        </li>
+        <li>
+          <span aria-hidden="true">02</span><div>
+            <strong>Prepare the change</strong><p>Client policies and team playbooks</p>
+          </div>
+        </li>
+        <li>
+          <span aria-hidden="true">03</span><div>
+            <strong>The trader approves</strong><p>The exact target and change shown</p>
+          </div>
+        </li>
+      </ol>
+    </figure>
+  </section>
+</Surface>

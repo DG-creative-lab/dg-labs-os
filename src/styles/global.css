@@ -2,9 +2,9 @@
 
 @layer base {
   body {
-    font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Roboto',
-      'Oxygen', 'Ubuntu', 'Cantarell', 'Fira Sans', 'Droid Sans',
-      'Helvetica Neue', sans-serif;
+    font-family:
+      -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Roboto', 'Oxygen', 'Ubuntu', 'Cantarell',
+      'Fira Sans', 'Droid Sans', 'Helvetica Neue', sans-serif;
     -webkit-font-smoothing: antialiased;
     -moz-osx-font-smoothing: grayscale;
   }
@@ -41,5 +41,27 @@
 
   .no-scrollbar::-webkit-scrollbar {
     display: none;
+  }
+}
+
+/* Initial bounds for portfolio Browser pages, before React can measure the Dock. */
+[data-initial-viewport-fit] {
+  left: max(8px, calc((100dvw - var(--dg-initial-window-width)) / 2));
+  top: max(
+    56px,
+    calc(
+      56px + (100dvh - 56px - var(--dg-dock-safe-bottom, 118px) - var(--dg-initial-window-height)) /
+        2
+    )
+  );
+  width: var(--dg-initial-window-width);
+  height: var(--dg-initial-window-height);
+}
+@media (max-width: 767px) {
+  [data-initial-viewport-fit] {
+    inset: 0;
+    margin: 16px;
+    width: auto;
+    height: auto;
   }
 }

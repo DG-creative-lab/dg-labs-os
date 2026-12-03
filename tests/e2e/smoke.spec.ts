@@ -162,13 +162,11 @@ test.describe('desktop smoke', () => {
     await page.getByRole('button', { name: 'Browser', exact: true }).click();
     await expect(page.getByRole('dialog', { name: 'DG-OS Browser' })).toBeVisible();
     await expect(start).toBeVisible();
-    await expect(work).toHaveAttribute('href', '/@dessi/workbench');
+    await expect(work).toHaveAttribute('href', '/@dessi/work');
     await work.click();
-    await expect(page).toHaveURL(/\/@dessi\/workbench$/);
-    await expect(page.getByRole('heading', { name: 'Workbench', exact: true })).toBeVisible();
-    await expect(
-      page.getByRole('heading', { name: 'Production Programmatic Agent Platform', exact: true })
-    ).toBeVisible();
+    await expect(page).toHaveURL(/\/@dessi\/work$/);
+    await expect(page.getByRole('dialog', { name: 'DG-OS Browser' })).toBeVisible();
+    await expect(page.getByRole('heading', { name: 'Selected work', exact: true })).toBeVisible();
   });
 
   test('canonical public profile resolves with its own metadata', async ({ page }) => {
