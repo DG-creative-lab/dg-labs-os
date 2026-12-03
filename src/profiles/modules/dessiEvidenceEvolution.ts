@@ -214,7 +214,7 @@ export const applicationClaims: readonly ApplicationClaim[] = [
   {
     id: 'production-agent-runtime',
     statement:
-      'I designed its provider-neutral CLI grammar and orchestration across Claude Agent SDK on AWS Bedrock AgentCore, Lambda services, analytical data, and hierarchical DV360 and TTD APIs, while deterministic controls retain tenant scope, evidence, approvals, and provider writes.',
+      'I designed its provider-neutral, intent-based CLI grammar and orchestration across Claude Agent SDK on AWS Bedrock AgentCore, Lambda services, analytical data, and hierarchical DV360 and TTD APIs, while deterministic controls retain tenant scope, evidence, approvals, and provider writes.',
     confidence: 'self-reported',
     visibility: 'private-employer',
     lastVerified: '2026-09-21',
@@ -269,7 +269,7 @@ export const applicationClaims: readonly ApplicationClaim[] = [
   {
     id: 'production-data-serving',
     statement:
-      'I built Databricks-backed serving APIs and typed CLI routing between warehouse reports and live advertising APIs. I added schema, freshness, and completeness checks and reconciled serving results to source totals.',
+      'I built Databricks-backed serving APIs for historical DV360 reporting and typed CLI routing to live DV360 and The Trade Desk APIs. I added schema, freshness, and completeness checks and reconciled serving results to source totals.',
     confidence: 'self-reported',
     visibility: 'private-employer',
     lastVerified: '2026-11-10',

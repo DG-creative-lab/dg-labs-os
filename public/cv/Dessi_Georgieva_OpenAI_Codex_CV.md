@@ -21,7 +21,7 @@ I build production AI systems with scoped tools, human approvals, and evaluation
 - I designed the agent harness on AWS Bedrock AgentCore with Claude Agent SDK. Runtime controls governed tenant scope, approvals, evidence, and provider writes.
 - I designed routing and correctness evaluations and used traces and metrics for grounding, tool use, latency, and cost to diagnose agent behaviour.
 - I built API ingestion connectors and bronze, silver, and gold Databricks ELT pipelines. I designed production S3 landing, read-only staging access, and schema-based development reads using test data.
-- I built Databricks-backed serving APIs and typed CLI routing between warehouse reports and live advertising APIs, including DV360 and The Trade Desk. I added schema, freshness, completeness, and reconciliation checks.
+- I built Databricks-backed serving APIs for historical DV360 reporting and typed CLI routing to live DV360 and The Trade Desk APIs. I added schema, freshness, completeness, and reconciliation checks.
 - I delivered backend services and cloud data workflows for an award-recognised ecommerce optimisation platform.
 - I describe employer work only at responsibility and outcome level. Private code, clients, logs, and infrastructure remain confidential.
 

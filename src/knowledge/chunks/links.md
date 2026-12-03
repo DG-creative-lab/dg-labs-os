@@ -19,6 +19,12 @@ This is the canonical registry of all verified public URLs associated with Dessi
   - Previous role: Engineer, Publicis Media, November 2023 to November 2026
   - Location: London, UK
 
+## Portfolio Case Studies
+
+- **OneSuite Programmatic — The campaign is behind. Now what?**: https://dg-os.com/@dessi/onesuite-programmatic
+  - Dessi’s owner-reported production work at Publicis Media; the interactive exhibit is fictional.
+  - Live integrations cover DV360 and The Trade Desk. Historical warehouse reporting described in the case covers DV360.
+
 ## GitHub Presence
 
 - **Personal GitHub**: https://github.com/DG-creative-lab

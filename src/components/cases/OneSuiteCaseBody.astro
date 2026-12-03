@@ -1,0 +1,196 @@
+---
+import { fictionalPacing } from '../../services/programmaticExhibit';
+import type { ApplicationClaim } from '../../profiles/modules/contracts';
+interface Props {
+  claims: readonly ApplicationClaim[];
+  workTitle: string;
+}
+const { claims, workTitle } = Astro.props;
+---
+
+<section class="case-story-section" aria-labelledby="delivery-title">
+  <p class="case-kicker">What I built</p>
+  <div class="case-story-copy">
+    <h2 id="delivery-title">From a proof of concept<br />to a production capability.</h2>
+    <p>
+      After contributing to the earlier OneSuite proof of concept, I built its production
+      Programmatic capability across agent workflows, typed tools, live DV360 and The Trade Desk
+      integrations, data ingestion and serving, evaluation, and advertiser and user onboarding.
+    </p>
+    <p>
+      A pacing gap gives a trader a reason to investigate. Deciding what to do requires campaign
+      evidence, the client’s policies, and the team’s operating knowledge. I connected those inputs
+      to a controlled path from a business question to a proposed change: the agent interprets and
+      explains; code controls data retrieval, calculations, permissions, and execution.
+    </p>
+  </div>
+</section>
+
+<section class="case-story-section" aria-labelledby="intent-title">
+  <p class="case-kicker">From question to operation</p>
+  <div class="case-story-copy">
+    <h2 id="intent-title">A business question.<br />An executable request.</h2>
+    <p>
+      I built an intent-based CLI around supported business tasks. For a request such as “show this
+      campaign’s performance”, the agent supplies a structured operation with the campaign, dates,
+      and metrics. The CLI validates that request; provider adapters handle the different reporting
+      procedures behind DV360 and The Trade Desk.
+    </p>
+    <p>
+      That separation keeps the agent focused on the trader’s question while software resolves
+      resources, checks scope, and manages report execution. It also gives live integrations and
+      prepared analytical data a consistent interface for agent use.
+    </p>
+  </div>
+</section>
+
+<section class="case-story-section" aria-labelledby="evidence-title">
+  <p class="case-kicker">From data to an answer</p>
+  <div class="case-story-copy">
+    <h2 id="evidence-title">Check what the evidence<br />can actually support.</h2>
+    <p>
+      A successful API call does not establish that a report is complete. Structured results carry
+      their scope, coverage, and limitations so the workflow can distinguish complete evidence from
+      partial or pending results. A limited set of rows cannot establish the best-performing
+      campaign across an entire account.
+    </p>
+    <p>
+      Calculations run in code before the agent explains them. Click-through rate, for example,
+      comes from total clicks divided by total impressions. Routing and answer-quality evaluations
+      then test how the agent uses that evidence, alongside checks on tool inputs, ordering, and
+      grounding.
+    </p>
+  </div>
+</section>
+
+<section class="case-story-section" aria-labelledby="approval-title">
+  <p class="case-kicker">From recommendation to action</p>
+  <div class="case-story-copy">
+    <h2 id="approval-title">A proposal the trader<br />can approve.</h2>
+    <p>
+      The agent can bring report evidence together with client policy and a campaign playbook to
+      surface a candidate response and prepare a preview. The trader approves the exact target and
+      change shown. Runtime checks bind that approval to the proposed operation, and the backend
+      independently enforces access before execution.
+    </p>
+    <p>
+      Agency know-how also became maintainable product content. Authorised agency users could
+      create, maintain, version, and share their own campaign playbooks, rather than relying on a
+      one-off knowledge-base upload.
+    </p>
+  </div>
+</section>
+
+<section class="case-detail-section" aria-labelledby="engineering-title">
+  <details class="exhibit-data">
+    <summary>Read the fictional chart data</summary><table>
+      <caption>Spend as a percentage of total campaign budget · 10-day fictional campaign</caption
+      ><thead
+        ><tr><th scope="col">Day</th><th scope="col">Plan</th><th scope="col">Actual</th></tr
+        ></thead
+      ><tbody
+        >{
+          fictionalPacing.map((point) => (
+            <tr>
+              <>
+                <th scope="row">{point.day}</th>
+                <td>{point.plan}%</td>
+                <td>{point.actual}%</td>
+              </>
+            </tr>
+          ))
+        }</tbody
+      >
+    </table>
+  </details>
+  <details id="how-it-worked">
+    <summary
+      ><span
+        ><span class="case-kicker">Engineering detail</span><strong id="engineering-title"
+          >How it worked</strong
+        ></span
+      ><span aria-hidden="true">+</span></summary
+    >
+    <div class="case-how">
+      <div>
+        <h3>An agent runtime with explicit controls</h3><p>
+          Claude Agent SDK ran on AWS Bedrock AgentCore with specialist skills, client context, and
+          typed CLI operations. Runtime policies and tool hooks checked scope, supported operations,
+          structured outcomes, and approval. The model could propose a change; validated software
+          controlled whether it could execute.
+        </p>
+      </div>
+      <div>
+        <h3>Different providers, one reporting interface</h3><p>
+          DV360 reporting involved report submission, completion checks, and file retrieval; The
+          Trade Desk used GraphQL requests and pagination. Adapters managed those procedures and
+          returned structured outcomes, preserving pending, partial, and failed states for the
+          agent’s next step.
+        </p>
+      </div>
+      <div>
+        <h3>Prepared data for repeated historical analysis</h3><p>
+          I built ingestion into S3 and three Databricks ELT layers: bronze preserved source data,
+          silver normalised it, and gold prepared analytical results. Data checks covered schema,
+          freshness, completeness, and reconciliation to source totals. Serving APIs exposed bounded
+          analytical requests through the CLI, keeping bulk processing outside the model’s
+          conversation. The warehouse coverage described here is DV360 only.
+        </p>
+      </div>
+      <div>
+        <h3>Evaluation and production diagnosis</h3><p>
+          Evaluation combined deterministic checks of routing, parameters, and tool sequences with
+          answer-quality assessment for correctness and grounding. AgentCore traces, CloudWatch, and
+          PostHog supported diagnosis of tool use and failures. These layers test and constrain the
+          workflow; they do not constitute a factual approval of every generated sentence before
+          display.
+        </p>
+      </div>
+    </div>
+  </details>
+  <details id="public-record">
+    <summary
+      ><span
+        ><span class="case-kicker">Sources & boundaries</span><strong
+          >The existing public record</strong
+        ></span
+      ><span aria-hidden="true">+</span></summary
+    >
+    <div class="case-record">
+      <p>
+        This story adapts Dessi’s public engineering account and the owner-reported records below.
+        The additional provider-coverage details were supplied by Dessi for this case.
+      </p>
+      <a class="case-text-link" href="/@dessi/workbench"
+        >{workTitle} · Workbench <span aria-hidden="true">↗</span></a
+      >
+      <div class="case-record-claims">
+        {
+          claims.map((claim) => (
+            <blockquote>
+              <>
+                <p class="case-kicker">Owner-reported / {claim.id}</p>
+                <p>“{claim.statement}”</p>
+                <footer>{claim.boundary}</footer>
+              </>
+            </blockquote>
+          ))
+        }
+      </div>
+      <p>
+        Employer source code, account data, internal links, operational records, and client
+        identities are excluded. The exhibit is fictional and does not verify production results.
+      </p>
+      <a class="case-text-link" href="/@dessi/evolution"
+        >Explore Evidence & Evolution <span aria-hidden="true">→</span></a
+      >
+    </div>
+  </details>
+</section>
+
+<footer class="case-footer">
+  <p class="case-kicker">Dessi Georgieva / AI Systems Engineer</p>
+  <a href="/@dessi/workbench">Back to selected work <span aria-hidden="true">↗</span></a>
+  <a class="case-text-link" href="/@dessi">Return to Dessi’s OS <span aria-hidden="true">→</span></a
+  >
+</footer>

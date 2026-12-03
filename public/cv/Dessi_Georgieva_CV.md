@@ -18,11 +18,11 @@ I’m an AI systems engineer with a background in consulting, business intellige
 
 - I architected the production Programmatic agent platform used by internal agency teams across three major global advertiser accounts and evolved it in response to agency feedback.
 - I built configuration-driven advertiser onboarding and ingestion workflows that replace spreadsheet-led enablement and remove at least three days of cross-team coordination from each onboarding cycle.
-- I designed its provider-neutral CLI grammar and orchestration across Claude Agent SDK on AWS Bedrock AgentCore, Lambda services, analytical data, and hierarchical DV360 and TTD APIs, while deterministic controls retain tenant scope, evidence, approvals, and provider writes.
+- I designed its provider-neutral, intent-based CLI grammar and orchestration across Claude Agent SDK on AWS Bedrock AgentCore, Lambda services, analytical data, and hierarchical DV360 and TTD APIs, while deterministic controls retain tenant scope, evidence, approvals, and provider writes.
 - I designed routing and correctness evaluations for the agent; the production platform combines those checks with AgentCore traces, CloudWatch, PostHog, and automated measures for tool use, grounding, latency, and cost.
 - I translated agency-user requirements into tenant-scoped CLI workflows for creating, persisting, versioning, and sharing campaign playbooks that users can maintain as their operating practice changes.
 - I built ingestion connectors and bronze, silver, and gold Databricks ELT pipelines for advertising datasets that could reach millions of records. I designed the production S3 landing layer, read-only staging access, and schema-based development reads using test data.
-- I built Databricks-backed serving APIs and typed CLI routing between warehouse reports and live advertising APIs. I added schema, freshness, and completeness checks and reconciled serving results to source totals.
+- I built Databricks-backed serving APIs for historical DV360 reporting and typed CLI routing to live DV360 and The Trade Desk APIs. I added schema, freshness, and completeness checks and reconciled serving results to source totals.
 - I describe employer work only at responsibility and outcome level. Employer code, client information, operational measurements, and infrastructure remain confidential.
 
 ### Senior Business Intelligence Analyst

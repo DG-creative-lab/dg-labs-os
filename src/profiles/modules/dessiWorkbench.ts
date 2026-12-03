@@ -287,9 +287,9 @@ export const workbench: readonly WorkbenchItem[] = [
     category: 'Professional Context',
     classification: 'Employer system · Outcome-level description',
     title: 'Production Programmatic Agent Platform',
-    subtitle: 'Forward-deployed agent architecture for agency teams and advertiser accounts',
+    subtitle: 'OneSuite at Publicis Media · Production agent architecture for agency teams',
     summary:
-      'A production agent platform developed with internal agency teams, connecting user intent, tenant-aware policy, programmatic provider APIs, analytical data, evaluation, and cloud delivery.',
+      'OneSuite’s production Programmatic capability connects campaign evidence, client policies, and user-owned playbooks to proposed changes that a trader previews and approves.',
     stack: [
       'AWS Bedrock AgentCore',
       'Claude Agent SDK',
@@ -304,9 +304,9 @@ export const workbench: readonly WorkbenchItem[] = [
     links: {},
     highlights: [
       'Evolved from a prototype into a production system used by internal agency teams across three major global advertiser accounts.',
-      'Designed the agent harness and typed tools, with deterministic controls for tenant scope, evidence, provider writes, and human approval.',
+      'Designed the agent harness and an intent-based CLI around supported business tasks, with deterministic controls for tenant scope, evidence, provider writes, and approval of the exact previewed change.',
       'Automates advertiser onboarding and ingestion, replacing spreadsheet exchange and removing at least three days of cross-team coordination per onboarding cycle.',
-      'Built ingestion connectors, Databricks ELT pipelines, and serving APIs so agents could query warehouse and live provider data. Added schema, freshness, completeness, and reconciliation checks.',
+      'Built ingestion connectors, Databricks ELT pipelines, and serving APIs for historical DV360 reporting, alongside live DV360 and The Trade Desk integrations. Added schema, freshness, completeness, and reconciliation checks.',
       'Designed production S3 landing, read-only staging access, and schema-based development reads using test data.',
       'Measures routing and correctness alongside tool use, grounding, latency, and cost, with AgentCore traces, CloudWatch, and PostHog supporting diagnosis.',
       'Turns agency feedback into reusable product capabilities, including tenant-scoped, persistent, versioned, and shareable campaign playbooks.',
