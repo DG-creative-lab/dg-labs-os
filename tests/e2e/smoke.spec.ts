@@ -1,4 +1,5 @@
 import { expect, test } from '@playwright/test';
+import { readFile } from 'node:fs/promises';
 
 const waitForDesktopReady = async (page: import('@playwright/test').Page) => {
   await page.waitForFunction(() => document.documentElement.dataset.desktopReady === 'true');
@@ -31,9 +32,9 @@ test.describe('desktop smoke', () => {
     await expect(
       page.getByText('I’m an AI systems engineer with a background in consulting', { exact: false })
     ).toBeVisible();
-    await expect(page.getByRole('link', { name: 'View experience and CV' })).toHaveAttribute(
+    await expect(page.getByRole('link', { name: 'Download CV' })).toHaveAttribute(
       'href',
-      '/@dessi/resume'
+      '/cv/Dessi_Georgieva_CV.pdf'
     );
     await expect(page.getByText('One pattern substrate', { exact: false })).toBeVisible();
     await expect(page.getByRole('link', { name: 'Greg Egan’s Permutation City' })).toHaveAttribute(
@@ -91,6 +92,7 @@ test.describe('desktop smoke', () => {
     await expect(page.getByText('No ranking · No inferred score')).toBeVisible();
     await expect(page.getByText('Owner reviewed 10 Nov 2026')).toBeVisible();
     await expect(page.getByRole('button', { name: 'Workbench', exact: true })).toHaveCount(0);
+    await expect(page.getByRole('navigation', { name: 'Start exploring' })).toHaveCount(0);
 
     const enterProfile = page.getByRole('link', { name: "Enter Dessi's OS" });
     await expect(enterProfile).toHaveAttribute('href', '/@dessi');
@@ -99,6 +101,73 @@ test.describe('desktop smoke', () => {
     await expect(page).toHaveURL(/\/@dessi$/);
     await expect(
       page.getByRole('heading', { name: 'I take enterprise AI systems into production.' })
+    ).toBeVisible();
+  });
+
+  test('profile opening actions fit, download the approved CV, and preserve desktop navigation', async ({
+    page,
+  }) => {
+    await page.setViewportSize({ width: 1280, height: 720 });
+    await page.goto('/@dessi');
+    await expect(page.getByRole('button', { name: 'Browser', exact: true })).toHaveAttribute(
+      'aria-pressed',
+      'true'
+    );
+    const start = page.getByRole('navigation', { name: 'Start exploring' });
+    const work = start.getByRole('link', { name: 'Selected work' });
+    const cv = start.getByRole('link', { name: 'Download CV' });
+    const explore = start.getByRole('button', { name: 'Explore desktop' });
+    for (const action of [work, cv, explore]) {
+      await expect(action).toBeInViewport({ ratio: 1 });
+    }
+    expect(await page.locator('.creative-monitor').evaluate((el) => el.scrollTop)).toBe(0);
+
+    // Reach the actions from a fresh visit using the keyboard, then activate the download.
+    for (let i = 0; i < 25 && !(await work.evaluate((el) => el === document.activeElement)); i++) {
+      await page.keyboard.press('Tab');
+    }
+    await expect(work).toBeFocused();
+    for (const action of [work, cv, explore]) {
+      await expect(action).toBeFocused();
+      const outline = await action.evaluate((el) => {
+        const style = getComputedStyle(el);
+        return { style: style.outlineStyle, width: parseFloat(style.outlineWidth) };
+      });
+      expect(outline.style).not.toBe('none');
+      expect(outline.width).toBeGreaterThanOrEqual(2);
+      if (action === cv) {
+        const downloading = page.waitForEvent('download');
+        await page.keyboard.press('Enter');
+        const download = await downloading;
+        expect(download.suggestedFilename()).toBe('Dessi_Georgieva_CV.pdf');
+        expect(await download.failure()).toBeNull();
+        const downloaded = await readFile((await download.path())!);
+        expect(downloaded.subarray(0, 5).toString()).toBe('%PDF-');
+        expect(downloaded).toEqual(await readFile('public/cv/Dessi_Georgieva_CV.pdf'));
+        await expect(page).toHaveURL(/\/@dessi$/);
+      }
+      if (action !== explore) await page.keyboard.press('Tab');
+    }
+    await page.keyboard.press('Enter');
+    await expect(page.getByRole('dialog', { name: 'DG-OS Browser' })).toHaveCount(0);
+    await expect(page.getByRole('menubar', { name: 'Application menu bar' })).toBeVisible();
+    await page.getByRole('menuitem', { name: 'File', exact: true }).click();
+    await page.getByRole('menuitem', { name: 'Resume', exact: true }).click();
+    await expect(page.getByRole('heading', { name: 'Resume', exact: true })).toBeVisible();
+    await expect(page.getByRole('link', { name: 'Download PDF', exact: true })).toHaveAttribute(
+      'href',
+      '/cv/Dessi_Georgieva_CV.pdf'
+    );
+
+    await page.getByRole('button', { name: 'Browser', exact: true }).click();
+    await expect(page.getByRole('dialog', { name: 'DG-OS Browser' })).toBeVisible();
+    await expect(start).toBeVisible();
+    await expect(work).toHaveAttribute('href', '/@dessi/workbench');
+    await work.click();
+    await expect(page).toHaveURL(/\/@dessi\/workbench$/);
+    await expect(page.getByRole('heading', { name: 'Workbench', exact: true })).toBeVisible();
+    await expect(
+      page.getByRole('heading', { name: 'Production Programmatic Agent Platform', exact: true })
     ).toBeVisible();
   });
 
