@@ -530,19 +530,19 @@ const networkNodes: readonly NetworkNode[] = [
     id: 'system-learning-foundry',
     kind: 'System',
     title: 'Learning Foundry',
-    subtitle: 'Human learning and separately governed agent development',
+    subtitle: 'Hackathon prototype for human and agent learning',
     period: '2026-Present',
     evidence: 'Public artifact',
     evidenceConfidence: 'verified',
     evidenceVisibility: 'public',
     provenance:
-      'MIT-licensed public implementation that began as an OpenAI Build Week submission and now represents the wider learning-module direction.',
+      'MIT-licensed prototype built during OpenAI Build Week, inspired by Alan Kay’s Dynabook, and continuing as a learning-module product direction.',
     boundary:
-      'The public implementation proves a bounded learning product and evidence model. Longitudinal use and full Human Systems Platform integration remain under development.',
+      'The public implementation demonstrates a bounded prototype workflow. Longitudinal learning gains are not established, and full Human Systems Platform integration remains under development. Adaptive journeys and personal-agent integrations are proposed future work, not implemented features.',
     tags: ['open source', 'constructive learning', 'evidence ledger', 'consent', 'agent memory'],
     bullets: [
-      'Helps a person explain, practise, apply, and revise knowledge while keeping original sources and corrections visible.',
-      'Develops evaluated agent capabilities separately from human understanding and contributes only curated evidence to the wider platform.',
+      'Demonstrates prediction, exploration, observation, reflection and transfer in one prepared interface-density journey, with original sources and corrections preserved.',
+      'Keeps evaluated agent capabilities separate from human learning records; the wider platform direction uses curated evidence rather than sharing the private ledger.',
     ],
     map: { column: 1, row: 8.5 },
     links: {
@@ -1035,7 +1035,7 @@ export const dessiNetworkModule = definePublicNetworkModule({
   profileId: dessiProfileProjection.profileId,
   handle: dessiProfileProjection.handle,
   projectionVersion: dessiProfileProjection.projectionVersion,
-  networkVersion: 6,
+  networkVersion: 7,
   status: 'published',
   title: 'System Map',
   description:
@@ -1045,8 +1045,8 @@ export const dessiNetworkModule = definePublicNetworkModule({
   paths: networkPaths,
   publication: {
     approvedBy: 'owner',
-    reviewedAt: '2026-11-10T00:00:00Z',
-    publishedAt: '2026-11-10T00:00:00Z',
+    reviewedAt: '2026-12-04T00:00:00Z',
+    publishedAt: '2026-12-04T00:00:00Z',
     privateSourcesExcluded: true,
     sourcePolicy:
       'Only owner-reviewed relationships, bounded claims, and public descriptions may enter this module. Raw private evidence remains excluded.',

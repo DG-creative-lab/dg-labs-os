@@ -27,12 +27,12 @@
       "variantId": "openai-codex",
       "publicStem": "Dessi_Georgieva_OpenAI_Codex_CV",
       "sourceKind": "markdown",
-      "sourceSha256": "fed3dcb4d70bde1f9e85e833e94e3df090b10834ca46884e47d2e1e06f89eeb1",
+      "sourceSha256": "e6f8a46eea078da786380d49b1624523acb37da7acac8ceb2808918360eed0a6",
       "approval": null,
       "files": {
-        "markdown": "fed3dcb4d70bde1f9e85e833e94e3df090b10834ca46884e47d2e1e06f89eeb1",
-        "docx": "70db4a47903ad983b3255ebdf6e7a51bc0c2fc52100b65f91eab1d7b0abf609d",
-        "pdf": "c75fed83b3ff49fb8b99e21b2bd396861162fbd4e57e123ff2cd1f569a151af2"
+        "markdown": "e6f8a46eea078da786380d49b1624523acb37da7acac8ceb2808918360eed0a6",
+        "docx": "46dd87beb3b9e9b9d48151991c156fe52de3a407df70321ddb456b1212479a83",
+        "pdf": "2d1fe42f59145367467387b1afa0bcced999d1ca09f456bb07536dd61e008447"
       }
     }
   ]

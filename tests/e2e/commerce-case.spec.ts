@@ -46,7 +46,7 @@ test('Selected work leads with enterprise work and opens commerce inside the Bro
     .getByRole('link', { name: 'Selected work' })
     .click();
   const cases = page.locator('.work-case-link');
-  await expect(cases).toHaveCount(2);
+  await expect(cases).toHaveCount(3);
   await expect(cases.first()).toHaveAttribute('href', '/@dessi/onesuite-programmatic');
   const commerce = page.getByRole('link', {
     name: 'Read case study: Agentic Commerce',

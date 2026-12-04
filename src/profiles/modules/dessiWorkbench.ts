@@ -182,20 +182,20 @@ export const workbench: readonly WorkbenchItem[] = [
   {
     id: 'learning-foundry',
     category: 'Selected Systems',
-    classification: 'Open-source learning system · Active product direction',
+    classification: 'Open-source hackathon prototype · Active development',
     title: 'Learning Foundry',
-    subtitle: 'A learning product for people working with AI agents',
+    subtitle: 'Learning by exploring ideas, testing understanding and revising explanations',
     summary:
-      'A learning product that helps a person turn source material and practical work into understanding they can explain, test, apply, and revise. It develops agent capabilities alongside human learning without treating them as the same achievement.',
+      'A hackathon prototype inspired by Alan Kay’s Dynabook that explores how people can turn source material and practical work into understanding they can explain, test, apply, and revise. Human learning and agent capabilities keep separate evidence.',
     stack: ['TypeScript', 'React', 'Codex', 'Evidence ledger', 'Deterministic projections'],
     links: {
       repo: 'https://github.com/DG-creative-lab/codex-hack-learning-foundry',
     },
     highlights: [
-      'Creates independent value as a place to learn from approved sources, practise ideas, test transfer into a new situation, and revise understanding when evidence changes.',
+      'Demonstrates one prepared journey through approved sources, explanation, prediction, exploration, observation, reflection, and application in an unfamiliar interface.',
       'Keeps human understanding, agent memory, shared theory, and evaluated agent capabilities separate, so an agent succeeding cannot be presented as proof that the person understands the task.',
-      'Within Human Systems Platform, I use Learning Foundry to develop human understanding and separately governed agent capabilities while keeping the private learning ledger inside its own boundary.',
-      "The MIT-licensed public implementation began as an OpenAI Build Week submission. Learning Foundry now continues as the platform's general learning and capability-development module; longitudinal evidence and full integration remain under development.",
+      'Continues as the learning and capability-development direction within Human Systems Platform, with the private learning ledger kept inside its own boundary.',
+      'The MIT-licensed prototype began during OpenAI Build Week. Adaptive journeys and personal-agent integrations are proposed future work, not implemented features of this prototype. Longitudinal learning outcomes and full platform integration remain unproven.',
     ],
   },
   {

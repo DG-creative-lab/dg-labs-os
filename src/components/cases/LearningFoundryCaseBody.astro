@@ -1,0 +1,207 @@
+---
+interface Props {
+  repository: string;
+  contribution: string;
+  backHref: string;
+}
+const { repository, contribution, backHref } = Astro.props;
+---
+
+<section class="foundry-story">
+  <p class="foundry-kicker">The question</p>
+  <div>
+    <h2>The application works.<br />Can you explain it?</h2>
+    <p>
+      An AI agent can produce a working application before the person directing it has formed a
+      clear model of how it works. The application may be useful, while the person still struggles
+      to question a decision, recognise a failure or make a change.
+    </p>
+    <p>
+      I built Learning Foundry during a hackathon to explore how people and AI agents could work
+      from shared material while developing different kinds of capability.
+    </p>
+  </div>
+</section>
+<section class="foundry-story">
+  <p class="foundry-kicker">The inspiration</p>
+  <div>
+    <h2>A computer as a medium<br />for learning.</h2>
+    <p>
+      The idea grew from Alan Kay’s Dynabook vision. Kay described computing as a personal medium
+      through which people could explore ideas, create things and develop their own models of the
+      world. Participation mattered: the learner could change something and investigate what
+      happened.
+    </p>
+    <p>
+      For Learning Foundry, I asked what that could mean with AI. Could an environment help a person
+      move from reading an explanation to building, testing and revising their understanding? Could
+      the same material support an agent capability, with its own evaluation and approval?
+    </p>
+    <a href="https://scienceplusplus.org/visions/assets/Kay1972.pdf"
+      >Read Kay’s original paper <span aria-hidden="true">↗</span></a
+    >
+  </div>
+</section>
+<section class="foundry-story">
+  <p class="foundry-kicker">The learning environment</p>
+  <div>
+    <h2>From a source to something<br />you can explore.</h2>
+    <p>
+      The prototype starts with approved sources, such as a paper, transcript or article. It
+      preserves the original material and builds a revisable working map called the Living Theory.
+      Claims, relationships, assumptions and open questions remain connected to their evidence.
+    </p>
+    <p>
+      That map supplies explanations and practical learning activities. The person can inspect where
+      an explanation came from, question an interpretation and return to the source.
+    </p>
+    <p>
+      The prepared example explores information density in an operational interface. The learner
+      predicts, changes spacing, hierarchy and visible fields, then examines an illustrative result.
+      A denser layout may expose more rows while placing greater demands on visual hierarchy.
+      Prediction, observation and reflection become separate records, followed by a task that
+      applies the idea to an unfamiliar interface.
+    </p>
+    <details class="foundry-worked-example">
+      <summary>Read a worked example without interactive controls</summary>
+      <div>
+        <p><strong>Prediction:</strong> fitting more rows on screen may create a trade-off.</p>
+        <table>
+          <caption>Illustrative layout properties, not measured human performance</caption><thead
+            ><tr
+              ><th scope="col">Spacing</th><th scope="col">Hierarchy</th><th scope="col"
+                >Visible rows</th
+              ><th scope="col">Emphasis</th></tr
+            ></thead
+          ><tbody>
+            <tr><td>Comfortable</td><td>Flat</td><td>4</td><td>Equal visual emphasis</td></tr>
+            <tr><td>Compact</td><td>Flat</td><td>7</td><td>Equal visual emphasis</td></tr>
+            <tr><td>Comfortable</td><td>Clear</td><td>4</td><td>Urgent items emphasised</td></tr>
+            <tr><td>Compact</td><td>Clear</td><td>7</td><td>Urgent items emphasised</td></tr>
+          </tbody>
+        </table>
+        <p>
+          <strong>Observation:</strong> compact spacing shows seven rows; clear hierarchy emphasises urgent
+          items. These describe the layout, not measured scan times.
+        </p>
+        <p>
+          <strong>Reflection:</strong> more information fits, but grouping and priority cues still matter.
+          I would test whether the same choices help in a different interface.
+        </p>
+        <p>
+          This is an illustrative sequence, not a recorded learner result or a mastery score. The
+          portfolio example is a simplified explanation of the prototype’s interaction.
+        </p>
+      </div>
+    </details>
+  </div>
+</section>
+<section class="foundry-story">
+  <p class="foundry-kicker">Two learning paths</p>
+  <div>
+    <h2>Shared material.<br />Separate evidence.</h2>
+    <p>
+      The agent works from the same theory through a different path. It receives a versioned
+      capability with sources, assumptions, boundaries and evaluations. A human reviews the exact
+      version before approval and separate activation.
+    </p>
+    <p>
+      A successful agent execution says something about that capability under the tested conditions.
+      A person’s explanation, prediction or practical attempt provides different evidence.
+      Corrections can prompt a revised explanation, a proposed theory change or a capability
+      revision request while preserving the original record.
+    </p>
+  </div>
+</section>
+<section class="foundry-story">
+  <p class="foundry-kicker">What the prototype established</p>
+  <div>
+    <h2>Shared context does not establish<br />shared understanding.</h2>
+    <p>
+      The hackathon produced a complete prepared journey through sources, explanation, exploration,
+      transfer, capability approval, application and revision.
+    </p>
+    <p>
+      The build made a design principle concrete: the environment needs ways for both the person’s
+      explanation and the agent’s behaviour to be challenged. It demonstrated that workflow in one
+      bounded example. Whether it improves learning or transfer over time remains a question for
+      work with real learners.
+    </p>
+  </div>
+</section>
+<section class="foundry-future" aria-label="Proposed future work">
+  <p class="foundry-kicker">Proposed future work / Beyond the hackathon prototype</p>
+  <h2>A personal agent could help<br />shape the next experiment.</h2>
+  <p>
+    Personal agents could become part of Learning Foundry’s evolution. An agent could bring
+    continuity across someone’s goals, previous attempts and practical work, then use that context
+    to propose a useful next activity.
+  </p>
+  <p>
+    A learner’s explanation might reveal an assumption worth testing. The next stage could become a
+    small experiment, a prediction challenge or an application in a new situation. Later activities
+    could adapt to what those attempts reveal.
+  </p>
+  <p>
+    Each activity would explain its purpose and retain stable criteria during an attempt. The
+    learner could inspect or challenge the agent’s interpretation. Progress would remain connected
+    to evidence rather than becoming a count of completed stages.
+  </p>
+  <p>
+    That could involve a dedicated Learning Foundry agent or a connection to an existing personal
+    agent where supported. <strong
+      >Adaptive journeys and personal-agent integrations are proposed directions, not implemented
+      features of this prototype.</strong
+    >
+  </p>
+</section>
+<section class="foundry-details">
+  <h2>Inside the build</h2>
+  <details>
+    <summary>How it worked</summary><div>
+      <p>
+        I directed the product and interaction design and built the prototype collaboratively with
+        Codex and GPT-5.6.
+      </p>
+      <p>
+        The application uses Electron, React and TypeScript. An append-only evidence ledger records
+        activity, while deterministic projections produce separate views of sources, human learning,
+        agent behaviour, shared theory and capability state. A correction can propose revisions
+        without rewriting the original evidence.
+      </p>
+      <p>
+        The main demonstration uses prepared data and an offline execution adapter. An optional live
+        Codex adapter requires explicit consent. This made the prepared journey repeatable while
+        keeping live execution visibly separate.
+      </p>
+      <p>
+        The portfolio interaction above is local and ephemeral. It sends no answers, invokes no
+        model and makes no assessment of the reader’s understanding.
+      </p>
+    </div>
+  </details>
+  <details>
+    <summary>Sources and original hackathon demonstration</summary><div class="foundry-sources">
+      <p>{contribution}</p>
+      <a href={repository}>Explore the public repository <span aria-hidden="true">↗</span></a>
+      <a href={`${repository}/blob/main/docs/hackathon/design-density-demo.md`}
+        >Read the original demonstration guide <span aria-hidden="true">↗</span></a
+      >
+      <a href={`${repository}/blob/main/docs/hackathon/submission.md`}
+        >Read the hackathon build account <span aria-hidden="true">↗</span></a
+      >
+      <a href="https://youtu.be/oChkrpML01U"
+        >Watch the original hackathon demonstration <span aria-hidden="true">↗</span></a
+      >
+      <p>
+        The prepared demonstration establishes a bounded workflow. It does not establish long-term
+        learning gains or broad agent reliability.
+      </p>
+    </div>
+  </details>
+</section>
+<footer class="foundry-footer">
+  <p class="foundry-kicker">Dessi Georgieva / AI Systems Engineer</p><a href={backHref}
+    >Back to Selected work <span aria-hidden="true">→</span></a
+  >
+</footer>
