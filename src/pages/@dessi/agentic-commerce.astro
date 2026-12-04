@@ -1,0 +1,40 @@
+---
+import BrowserReadingLayout from '../../layouts/BrowserReadingLayout.astro';
+import HomeDesktop from '../../components/global/HomeDesktop';
+import AgenticCommerceCase from '../../components/cases/AgenticCommerceCase.astro';
+import {
+  agenticCommerceCase as study,
+  dessiSelectedWork,
+  resolveAgenticCommerceCase,
+} from '../../data/portfolioCases';
+import '../../styles/agentic-commerce-case.css';
+
+const { profile, application, sources } = resolveAgenticCommerceCase();
+const caseProps = {
+  subtitle: study.subtitle,
+  selectedWorkPath: dessiSelectedWork.path,
+  contribution: application.contribution,
+  limitation: application.limitation,
+  sources,
+};
+const browserPage = {
+  title: 'Dessi’s Work',
+  address: 'dg-os.com / @dessi / agentic-commerce',
+  backHref: dessiSelectedWork.path,
+  backLabel: 'Back to Selected work',
+};
+---
+
+<BrowserReadingLayout
+  profile={profile}
+  title={`Agentic Commerce | ${study.title} | Dessi Georgieva`}
+  description={study.description}
+  path={study.path}
+  openGraphTitle={study.title}
+  shellClass="case-desktop-shell"
+>
+  <HomeDesktop slot="desktop" client:load profile={profile} page={browserPage}>
+    <AgenticCommerceCase {...caseProps} embedded />
+  </HomeDesktop>
+  <AgenticCommerceCase slot="reading" {...caseProps} />
+</BrowserReadingLayout>

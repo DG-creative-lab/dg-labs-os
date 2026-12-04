@@ -163,7 +163,9 @@ test('phone opening actions download the approved PDF and open curated work with
   await work.tap();
   await expect(page).toHaveURL(/\/@dessi\/work$/);
   await expect(page.getByRole('heading', { name: 'Selected work', exact: true })).toBeVisible();
-  await expect(page.getByRole('link', { name: 'Read case study' })).toBeInViewport({ ratio: 1 });
+  await expect(
+    page.getByRole('link', { name: 'Read case study: OneSuite Programmatic', exact: true })
+  ).toBeInViewport({ ratio: 1 });
 });
 
 test('project evidence remains accessible without JavaScript', async ({ browser, baseURL }) => {

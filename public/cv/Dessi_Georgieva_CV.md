@@ -70,8 +70,8 @@ _Independent prototype · Active development · [Repository](https://github.com/
 
 _Collaborative public system · Active · [Repository](https://github.com/ai-knowledge-hub/deep-dive-analysis-agentic-commerce-augmentation)_
 
-- I built Agentic Commerce to help brands test and improve how they describe products for paid placements and organic agent-led discovery, without giving an AI system unchecked control over business actions.
-- I designed a Bayesian-style learning loop that updates brand- and product-scoped beliefs as evidence arrives and carries supported patterns into later query and copy generation. It recommends whether to promote, revise, or reject each variant, while the supervised runtime keeps tools, evidence, memory, approvals, and recovery under explicit control.
+- I built Agentic Commerce to check product readiness, compare descriptions against shopper needs, and carry evidence into the next recommendation. Teams review proposed actions while simulated comparisons and external observations remain distinct.
+- I designed a learning loop that uses previous results to inform later descriptions and shopping questions. It recommends whether to move a candidate forward, revise it, or reject the idea, with scoped tools, human approval and recovery controls.
 
 ### Gateplane Agent Control Plane
 

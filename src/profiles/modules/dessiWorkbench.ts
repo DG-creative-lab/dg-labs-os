@@ -110,9 +110,9 @@ export const workbench: readonly WorkbenchItem[] = [
     category: 'Selected Systems',
     classification: 'Collaborative public system · Active',
     title: 'Agentic Commerce Learning Loop',
-    subtitle: 'Learning which product messages deserve to move forward',
+    subtitle: 'Product readiness, discovery and a learning loop',
     summary:
-      'A supervised commerce product that helps brands improve product-message variants for paid placements and organic agent-led discovery, then carries stronger evidence into the next recommendation.',
+      'A supervised commerce workspace that checks product readiness, compares descriptions against shopper needs, and carries evidence into the next recommendation.',
     stack: [
       'Next.js',
       'TypeScript',
@@ -129,9 +129,9 @@ export const workbench: readonly WorkbenchItem[] = [
         'https://ai-knowledge-hub.org/library/building-to-learn-agentic-marketing-optimization/',
     },
     highlights: [
-      'Uses Bayesian-style learning to update client-, brand-, and product-scoped beliefs as new synthetic or observed evidence arrives.',
-      'Turns each posterior update into a clear decision to promote, revise, or reject a product-message variant.',
-      'Reuses well-supported patterns in later query and copy generation instead of silently retraining a foundation model.',
+      'Checks product information and discovery readiness, including optional read-only UCP catalog search and ACP feed retrieval.',
+      'Keeps simulated comparisons and external observations distinct when recommending whether to move a candidate forward, revise it, or reject the idea.',
+      'Uses previous results and relevant stored patterns in later descriptions and shopping questions. Learning scores are heuristic.',
       'Keeps tools, evidence, memory, approvals, publication, and recovery under explicit control.',
     ],
   },

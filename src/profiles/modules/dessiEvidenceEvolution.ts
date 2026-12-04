@@ -143,10 +143,10 @@ export const applicationClaims: readonly ApplicationClaim[] = [
   {
     id: 'agent-runtime',
     statement:
-      'I built Agentic Commerce to help brands test and improve how they describe products for paid placements and organic agent-led discovery, without giving an AI system unchecked control over business actions.',
+      'I built Agentic Commerce to check product readiness, compare descriptions against shopper needs, and carry evidence into the next recommendation. Teams review proposed actions while simulated comparisons and external observations remain distinct.',
     confidence: 'verified',
     visibility: 'collaborative-public',
-    lastVerified: '2026-08-23',
+    lastVerified: '2026-12-04',
     evidence: [links.agenticCommerce],
     boundary:
       'The repository is an active public engineering project. It does not claim guaranteed production ranking outcomes or production-scale Codex traffic.',
@@ -154,11 +154,13 @@ export const applicationClaims: readonly ApplicationClaim[] = [
   {
     id: 'feedback-loop',
     statement:
-      'I designed a Bayesian-style learning loop that updates brand- and product-scoped beliefs as evidence arrives and carries supported patterns into later query and copy generation. It recommends whether to promote, revise, or reject each variant, while the supervised runtime keeps tools, evidence, memory, approvals, and recovery under explicit control.',
+      'I designed a learning loop that uses previous results to inform later descriptions and shopping questions. It recommends whether to move a candidate forward, revise it, or reject the idea, with scoped tools, human approval and recovery controls.',
     confidence: 'verified',
     visibility: 'collaborative-public',
-    lastVerified: '2026-08-23',
+    lastVerified: '2026-12-04',
     evidence: [links.agenticCommerce],
+    boundary:
+      'Learning scores are heuristic, not calibrated probabilities of commercial improvement.',
   },
   {
     id: 'codex-capability',
@@ -359,20 +361,20 @@ export const applicationCaseStudies: readonly ApplicationCaseStudy[] = [
     title: 'Agentic Commerce',
     classification: 'Collaborative public engineering project · active development',
     contribution:
-      'I designed the product, its Bayesian-style learning loop, the experiment system, and the supervised agent runtime.',
+      'I designed the product, its evidence-learning loop, the experiment system, and the supervised agent runtime.',
     problem:
-      'Brands need to improve how products are described for paid placements and organic agent-led discovery. Isolated tests do not preserve what was learned or show whether a variant deserves to move forward.',
+      'Brands need to know whether shopping agents can access product information, understand why a product fits a need, and identify what to improve first. Isolated tests do not retain what was learned.',
     intervention:
-      'I built a learning loop that updates brand and product beliefs from synthetic and observed evidence, carries supported patterns into later query and copy generation, and recommends whether to promote, revise, or reject each variant. The supervised runtime controls tools, approvals, publication, and recovery.',
+      'I connected product-readiness checks, comparisons of alternative descriptions, and a learning loop that uses previous results in later descriptions and shopping questions. Simulated comparisons and external observations remain distinct, with proposed actions under human review.',
     evaluation:
-      'I checked the learning loop and control plane with more than 280 automated tests spanning experiment decisions, evidence updates, runtime policy, replay, validation, recovery, credentials, and receipt integrity.',
+      'At an earlier checkpoint, I checked the learning loop and control plane with more than 280 automated tests covering experiment decisions, evidence updates, runtime policy, replay, validation, recovery, credentials, and receipts.',
     result:
-      'The product can improve its recommendations over repeated cycles while keeping each evidence source, belief update, decision, and human approval inspectable.',
+      'Previous results inform later descriptions and shopping questions while keeping evidence sources, updates, recommendations and human approvals inspectable.',
     limitation:
       'The project does not claim guaranteed production ranking outcomes. Observed validation coverage and real-world commercial impact still require further evidence.',
     roleSignals: [
       'product optimisation',
-      'Bayesian learning',
+      'learning from evidence',
       'feedback systems',
       'human control',
       'reliability and recovery',

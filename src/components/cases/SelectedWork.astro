@@ -1,5 +1,9 @@
 ---
-import { onesuiteProgrammaticCase as study, type DessiPortfolio } from '../../data/portfolioCases';
+import {
+  onesuiteProgrammaticCase as study,
+  agenticCommerceCase as commerce,
+  type DessiPortfolio,
+} from '../../data/portfolioCases';
 
 interface Props {
   profile: DessiPortfolio['profile'];
@@ -28,7 +32,10 @@ const featureTitleId = embedded ? 'browser-onesuite-work-title' : 'onesuite-work
       <p class="work-eyebrow">OneSuite / Publicis Media</p>
       <h2 id={featureTitleId}>{study.title}</h2>
       <p class="work-summary">{work.summary}</p>
-      <a class="work-case-link" href={study.path}
+      <a
+        class="work-case-link"
+        href={study.path}
+        aria-label="Read case study: OneSuite Programmatic"
         >Read case study <span aria-hidden="true">→</span></a
       >
     </div>
@@ -52,5 +59,29 @@ const featureTitleId = embedded ? 'browser-onesuite-work-title' : 'onesuite-work
         </li>
       </ol>
     </figure>
+  </section>
+
+  <section
+    class="work-commerce"
+    aria-labelledby={`${embedded ? 'browser-' : ''}commerce-work-title`}
+  >
+    <div>
+      <p class="work-eyebrow">Agentic Commerce / Collaborative public system</p>
+      <h2 id={`${embedded ? 'browser-' : ''}commerce-work-title`}>{commerce.title}</h2>
+      <p class="work-summary">
+        Check product readiness, test alternative descriptions, and carry what the evidence teaches
+        into the next recommendation.
+      </p>
+      <a
+        class="work-case-link work-case-link-secondary"
+        href={commerce.path}
+        aria-label="Read case study: Agentic Commerce"
+        >Read case study <span aria-hidden="true">→</span></a
+      >
+    </div>
+    <p class="work-commerce-loop">
+      Shopper need <span aria-hidden="true">→</span> Product test
+      <span aria-hidden="true">→</span> Evidence <span aria-hidden="true">↳</span> Next experiment
+    </p>
   </section>
 </Surface>
