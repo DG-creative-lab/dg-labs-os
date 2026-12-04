@@ -290,15 +290,18 @@ Suggested sequence in this repo:
   presentation selector; Workbench data and approved CV inputs are unchanged.
 - A portfolio page can supply a Browser page descriptor and authored content to HomeDesktop.
   The same CreativeBrowserWindow and DraggableWindow own its visible frame and close behavior.
-  These pages opt into a CSS-fitted initial frame, so authored content is visible before the
-  Browser island hydrates. React then takes over the measured geometry. Other windows keep
-  their existing position-before-reveal behavior.
+  Every Browser page, including the platform home and profile landing pages, opts into a CSS-fitted
+  initial frame. Content is visible before the Browser island hydrates; React then takes over the
+  same measured geometry. The CSS and window fallback inset match DesktopDock's 96px minimum;
+  the Dock still supplies measured bounds when needed. First-paint visibility does not activate
+  client controls. Other windows keep their existing position-before-reveal behavior.
+  Entrance animations remain unchanged.
   On that page, DesktopDock receives the exact Browser path and toggles the existing Browser
   instead of navigating to the platform home. No Dock item or profile module is added.
 - The OneSuite direct route opens Dessi's Work with the shared menubar and Dock. Closing and
   reopening the Browser retains the route and creates a fresh, locked demonstration. The
   mobile route uses compact reading; desktop without JavaScript has a static reading fallback.
-  The default profile Browser, other profiles, menus, and CV destinations retain their behavior.
+  Profile content, other OS apps, menus, and CV destinations retain their behavior.
 
 - Dessi's opening Selected work action uses the Browser portfolio route `/@dessi/work`.
   It leads to the OneSuite case inside the same Browser shell; both the Browser back control
@@ -311,6 +314,10 @@ Suggested sequence in this repo:
 - The Browser's Explore desktop action invokes its existing close handler. Browser open state
   remains owned by HomeDesktop, and the Dock can reopen it. The platform home and other
   profiles retain their existing presentation; the phone profile retains its mobile navigation.
+- Browser close, hide, tab-close, back and reload buttons, Explore desktop, and platform diagram
+  selectors are natively disabled in server-rendered HTML and the initial client render. Each
+  component enables its actions only after hydration commits; reopening follows the same rule.
+  Native links, including Selected work, profile entry and Download CV, remain usable throughout.
 
 ## Mobile presentation invariants
 

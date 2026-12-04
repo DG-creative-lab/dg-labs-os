@@ -10,7 +10,8 @@ const MIN_WIDTH = 400;
 const MIN_HEIGHT = 300;
 const TOP_INSET = 56;
 const SIDE_INSET = 8;
-const DEFAULT_BOTTOM_INSET = 118; // Keep windows clear of desktop dock.
+// Match DesktopDock's minimum measured inset so hydration does not resize the frame.
+const DEFAULT_BOTTOM_INSET = 96;
 
 const clamp = (value: number, min: number, max: number) => Math.max(min, Math.min(value, max));
 
@@ -164,7 +165,7 @@ export default function DraggableWindow({
   const initialHeight = initialSize.height;
   const viewportWidthRatio = viewportFit?.widthRatio;
   const viewportHeightRatio = viewportFit?.heightRatio;
-  // Portfolio reading must be visible before its React bundle arrives. CSS fits
+  // Browser content must be visible before its React bundle arrives. CSS fits
   // the initial frame; the existing layout effect then takes over its geometry.
   const initialViewportFit =
     !hasResolvedInitialBounds && ssrViewportFit && centerOnMount && viewportFit;
