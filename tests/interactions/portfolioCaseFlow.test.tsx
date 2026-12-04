@@ -3,7 +3,11 @@ import { describe, expect, it } from 'vitest';
 import WorkbenchApp from '../../src/components/global/WorkbenchApp';
 import ProgrammaticExhibit from '../../src/components/cases/ProgrammaticExhibit';
 import OneSuiteCase from '../../src/components/cases/OneSuiteCase';
-import { onesuiteProgrammaticCase as study } from '../../src/data/portfolioCases';
+import {
+  onesuiteProgrammaticCase as study,
+  agenticCommerceCase,
+  resolveAgenticCommerceCase,
+} from '../../src/data/portfolioCases';
 import { activeProfile, activeProfileModules } from '../../src/profiles';
 
 describe('OneSuite case and published profile interaction', () => {
@@ -27,6 +31,8 @@ describe('OneSuite case and published profile interaction', () => {
     expect(html.split(`href="${study.path}"`)).toHaveLength(2);
     expect(html).toContain('Read case study');
     expect(render('another-profile')).not.toContain(study.path);
+    expect(html.split(`href="${agenticCommerceCase.path}"`)).toHaveLength(2);
+    expect(render('another-profile')).not.toContain(agenticCommerceCase.path);
     const item = activeProfileModules.workbench.items.find(
       (candidate) => candidate.id === study.workbenchItemId
     );
@@ -36,6 +42,23 @@ describe('OneSuite case and published profile interaction', () => {
         activeProfileModules.evidenceEvolution.claims.find((claim) => claim.id === id)?.confidence
       ).toBe('self-reported');
     }
+  });
+
+  it('resolves commerce sources from the existing public profile records', () => {
+    const commerce = resolveAgenticCommerceCase();
+    expect(commerce.profile.handle).toBe('dessi');
+    expect(commerce.work).toBe(
+      activeProfileModules.workbench.items.find(
+        (item) => item.id === agenticCommerceCase.workbenchItemId
+      )
+    );
+    expect(commerce.application).toBe(
+      activeProfileModules.evidenceEvolution.caseStudies.find(
+        (item) => item.id === agenticCommerceCase.applicationCaseStudyId
+      )
+    );
+    expect(commerce.sources.repository).toBe(commerce.work.links.repo);
+    expect(commerce.sources.article).toBe(commerce.work.links.article);
   });
 
   it('server-renders the complete fictional example with locked approval controls', () => {

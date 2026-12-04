@@ -46,7 +46,7 @@ How do we represent complex information structures (career, knowledge, ideas) in
 
 ## 7. Learning Systems & Bayesian Methods
 
-How can a system improve from use without silently changing its own authority? Current work uses evidence-weighted beliefs, calibrated policy, quality-gated memory, evaluated capabilities, and versioned harness configuration. Automatic self-modification remains outside the safe envelope.
+How can a system improve from use without silently changing its own authority? Current work uses evidence-weighted beliefs, evidence-informed policy, quality-gated memory, evaluated capabilities, and versioned harness configuration. Automatic self-modification remains outside the safe envelope.
 
 ## Shadow Thread: AWS & System Design
 

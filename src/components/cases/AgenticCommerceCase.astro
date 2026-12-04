@@ -1,0 +1,274 @@
+---
+interface Props {
+  subtitle: string;
+  selectedWorkPath: string;
+  contribution: string;
+  limitation: string;
+  sources: { repository: string; article: string };
+  embedded?: boolean;
+}
+const {
+  subtitle,
+  selectedWorkPath,
+  contribution,
+  limitation,
+  sources,
+  embedded = false,
+} = Astro.props;
+const { repository, article } = sources;
+const Surface = embedded ? 'article' : 'main';
+const prefix = embedded ? 'browser-commerce' : 'commerce';
+---
+
+<Surface class:list={['commerce-case', { 'is-in-browser': embedded }]}>
+  <nav class="commerce-nav" aria-label="Case study">
+    <a href={selectedWorkPath}>← Back to Selected work</a>
+    <span>Dessi’s Work / Agentic Commerce</span>
+  </nav>
+
+  <header class="commerce-opening">
+    <div class="commerce-intro">
+      <p class="commerce-kicker">Agentic Commerce / Learning Loop</p>
+      <h1>Can a shopping agent find and <em>understand</em> your product?</h1>
+      <p class="commerce-subtitle">{subtitle}</p>
+      <p class="commerce-role">
+        <span>Dessi’s contribution</span>
+        Product design, experiments, evidence learning and the supervised agent runtime.
+      </p>
+    </div>
+    <figure class="commerce-loop">
+      <figcaption>Each experiment gives the next one a starting point.</figcaption>
+      <svg
+        viewBox="0 0 510 205"
+        role="img"
+        aria-labelledby={`${prefix}-loop-title`}
+        aria-describedby={`${prefix}-loop-desc`}
+      >
+        <title id={`${prefix}-loop-title`}>From a shopper’s need to the next experiment</title>
+        <desc id={`${prefix}-loop-desc`}
+          >A shopper need leads to a product test. Simulated comparisons and separately recorded
+          external observations inform a recommendation. Relevant learning feeds the next
+          experiment, with human review along the way.</desc
+        >
+        <defs>
+          <marker
+            id={`${prefix}-arrow`}
+            markerWidth="7"
+            markerHeight="7"
+            refX="6"
+            refY="3.5"
+            orient="auto"
+          >
+            <path d="M0 0 7 3.5 0 7" fill="none" stroke="currentColor"></path>
+          </marker>
+        </defs>
+        <g
+          class="commerce-loop-traces"
+          fill="none"
+          stroke="currentColor"
+          stroke-width="1.2"
+          marker-end={`url(#${prefix}-arrow)`}
+        >
+          <path d="M45 55 H205"></path>
+          <path d="M235 65 V105 H385"></path>
+          <path d="M420 145 V175 H60 V100"></path>
+        </g>
+        <g class="commerce-loop-nodes" fill="currentColor">
+          <circle cx="45" cy="55" r="5"></circle><circle cx="235" cy="55" r="5"></circle>
+          <circle cx="420" cy="105" r="5"></circle><circle cx="60" cy="175" r="5"></circle>
+        </g>
+        <g class="commerce-loop-labels" fill="currentColor">
+          <text x="30" y="28" class="commerce-svg-number">01 / NEED</text>
+          <text x="30" y="82">What fits this shopper?</text>
+          <text x="217" y="28" class="commerce-svg-number">02 / TEST</text>
+          <text x="252" y="61">Compare descriptions</text>
+          <text x="307" y="89" class="commerce-svg-number">03 / EVIDENCE</text>
+          <text x="245" y="135">Keep, revise or reject the idea</text>
+          <text x="30" y="202" class="commerce-svg-number">04 / A BETTER STARTING POINT</text>
+        </g>
+        <text x="100" y="160" class="commerce-svg-note" fill="currentColor"
+          >What did we learn? What should we test next?</text
+        >
+      </svg>
+      <ol class="commerce-loop-reading" role="list">
+        <li><span>01 / Need</span>What fits this shopper?</li>
+        <li><span>02 / Test</span>Compare descriptions</li>
+        <li><span>03 / Evidence</span>Keep, revise or reject the idea</li>
+        <li><span>04 / Learn</span>Give the next experiment a starting point</li>
+      </ol>
+      <p>Human review connects the goal, the proposed work and the next decision.</p>
+    </figure>
+  </header>
+
+  <div class="commerce-context">
+    <p><span>Project</span>Collaborative public system · Active development</p>
+    <p><span>Focus</span>Product readiness, discovery and consideration</p>
+    <a href={`#${prefix}-learning-flow`}
+      >Follow the learning flow <span aria-hidden="true">↓</span></a
+    >
+  </div>
+
+  <section class="commerce-story">
+    <p class="commerce-kicker">The problem</p>
+    <div>
+      <h2>The shopping question<br />has a new reader.</h2>
+      <p>
+        A shopper asks an AI assistant for a product that fits a particular need, budget and set of
+        constraints. For a brand, that creates practical questions: can the agent access the product
+        information? Does that information explain why the product fits? What should the team
+        improve first?
+      </p>
+      <p>
+        I designed a commerce workspace that turns those questions into a repeatable process. A team
+        sets a product objective, reviews a proposed experiment and follows the work through
+        recommendations, evidence and approval.
+      </p>
+    </div>
+  </section>
+
+  <section class="commerce-learning" id={`${prefix}-learning-flow`}>
+    <p class="commerce-kicker">The agentic flow</p>
+    <h2>Find a gap. Test an idea.<br /><em>Carry the learning forward.</em></h2>
+    <ol class="commerce-steps">
+      <li>
+        <span class="commerce-step-number" aria-hidden="true">01</span>
+        <div>
+          <h3>Start with what a shopper needs.</h3>
+          <p>
+            The team selects the product and objective. The application builds shopping questions
+            around needs, use cases and constraints, giving the experiment something concrete to
+            test.
+          </p>
+        </div>
+      </li>
+      <li>
+        <span class="commerce-step-number" aria-hidden="true">02</span>
+        <div>
+          <h3>Check the facts agents can reach.</h3>
+          <p>
+            The workflow checks product information and discovery readiness, including gaps in
+            price, availability, product links and supported protocol information. Configured
+            connections can read UCP catalogs and ACP product feeds; results identify their source.
+          </p>
+        </div>
+      </li>
+      <li>
+        <span class="commerce-step-number" aria-hidden="true">03</span>
+        <div>
+          <h3>Compare a proposed improvement.</h3>
+          <p>
+            Alternative descriptions are assessed against the current version using a shared set of
+            questions. Simulated comparisons help screen possibilities. Recorded observations from
+            external shopping surfaces remain a separate kind of evidence.
+          </p>
+        </div>
+      </li>
+      <li>
+        <span class="commerce-step-number" aria-hidden="true">04</span>
+        <div>
+          <h3>Give the next experiment a starting point.</h3>
+          <p>
+            The system records what was tested, which evidence supported it and what remains
+            uncertain. Previous results inform new descriptions, while reusable patterns help shape
+            later shopping questions. The recommendation can move a candidate forward, suggest
+            another revision or reject the underlying idea.
+          </p>
+        </div>
+      </li>
+    </ol>
+  </section>
+
+  <section class="commerce-story commerce-example">
+    <p class="commerce-kicker">An illustrative example</p>
+    <div>
+      <h2>“Running shoes for wet roads,<br />under £120.”</h2>
+      <p>
+        A generic description may leave that question unanswered, even when the product’s
+        specifications contain relevant details. The team can test a description that makes those
+        details clearer, using the same shopping questions as the original.
+      </p>
+      <p>
+        A stronger simulated result gives the team a candidate for further validation. When external
+        observations are recorded, they add another source of evidence to the next decision. The
+        useful learning is the link between the need, the change and the evidence.
+      </p>
+    </div>
+  </section>
+
+  <section class="commerce-story">
+    <p class="commerce-kicker">Why this approach is useful</p>
+    <div>
+      <h2>The next recommendation<br />has a history.</h2>
+      <p>
+        The design connects shopper needs, accessible product facts and repeatable experiments.
+        Teams can inspect the reason for a recommendation and the evidence behind it, then decide
+        what happens next. Each cycle retains useful context for the next one.
+      </p>
+      <p>
+        The result is a workspace for investigating agentic commerce through practical experiments
+        and retaining what those experiments teach.
+      </p>
+    </div>
+  </section>
+
+  <section class="commerce-details">
+    <h2>Inside the build</h2>
+    <details>
+      <summary>How the learning and agent workflow work</summary>
+      <div class="commerce-detail-copy">
+        <h3>Comparable experiments</h3>
+        <p>
+          Retrieval-backed experiments freeze the comparison set and require a baseline for that
+          version before scoring a candidate. The record connects the product variant, questions and
+          evidence used in the comparison.
+        </p>
+        <h3>Evidence that informs later work</h3>
+        <p>
+          The application maintains evidence updates scoped to a client, brand and product.
+          Evidence-informed generation uses previous variants, results and validations; relevant
+          stored patterns can also feed later question generation. Learning scores are heuristic,
+          not calibrated probabilities of commercial success.
+        </p>
+        <h3>Supervised execution</h3>
+        <p>
+          The current runtime runs reviewed steps sequentially. Creating a run does not approve its
+          actions. Software checks scope, permissions and approval, and retains execution records
+          for inspection and recovery.
+        </p>
+        <h3>Read-only discovery connections</h3>
+        <p>
+          Optional UCP catalog search and ACP feed retrieval complement local product records.
+          Readiness checks inspect supported product and protocol fields. Cart, checkout, payment
+          execution and Business Agents for Leads are outside the implemented workflow described
+          here.
+        </p>
+      </div>
+    </details>
+    <details>
+      <summary>Sources and current evidence</summary>
+      <div class="commerce-detail-copy commerce-sources">
+        <p>{contribution}</p>
+        <p>
+          The public repository documents the current implementation. Dessi’s build account
+          describes the earlier prototype and the distinction between simulated fit, observed
+          visibility and commercial outcomes. The fictional example above reports no measured
+          result.
+        </p>
+        <a href={repository}>Explore the public repository <span aria-hidden="true">↗</span></a>
+        <a href={article}>Read Dessi’s build account <span aria-hidden="true">↗</span></a>
+        <a href={`${repository}/blob/main/docs/architecture-learning-loop.md`}
+          >Learning loop implementation notes <span aria-hidden="true">↗</span></a
+        >
+        <a href={`${repository}/blob/main/docs/operator-experience.md`}
+          >Supervised workflow guide <span aria-hidden="true">↗</span></a
+        >
+        <p>{limitation}</p>
+      </div>
+    </details>
+  </section>
+
+  <footer class="commerce-footer">
+    <p class="commerce-kicker">Dessi Georgieva / AI Systems Engineer</p>
+    <a href={selectedWorkPath}>Back to Selected work <span aria-hidden="true">→</span></a>
+  </footer>
+</Surface>

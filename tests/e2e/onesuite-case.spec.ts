@@ -27,7 +27,9 @@ test('case content is visible before hydration while its demo remains locked', a
   ]) {
     await page.setViewportSize(viewport);
     await page.goto('/@dessi/work');
-    await expect(page.getByRole('link', { name: 'Read case study' })).toBeVisible();
+    await expect(
+      page.getByRole('link', { name: 'Read case study: OneSuite Programmatic', exact: true })
+    ).toBeVisible();
     let release!: () => void;
     let held = false;
     const hydration = new Promise<void>((resolve) => {
@@ -39,7 +41,9 @@ test('case content is visible before hydration while its demo remains locked', a
       await hydration;
       await route.continue();
     });
-    const clicking = page.getByRole('link', { name: 'Read case study' }).click();
+    const clicking = page
+      .getByRole('link', { name: 'Read case study: OneSuite Programmatic', exact: true })
+      .click();
     try {
       await page.waitForURL(casePath, { waitUntil: 'domcontentloaded' });
       await expect.poll(() => held).toBe(true);
@@ -85,8 +89,13 @@ test('fresh profile to Selected work to case stays in Browser and preserves the 
   await expect(page.getByRole('dialog', { name: 'DG-OS Browser' })).toBeVisible();
   await expect(page.getByRole('dialog', { name: 'Workbench', exact: true })).toHaveCount(0);
   await expect(page.getByRole('heading', { name: 'Selected work', exact: true })).toBeVisible();
-  await expect(page.getByRole('link', { name: 'Read case study' })).toHaveCount(1);
-  const readCase = page.getByRole('link', { name: 'Read case study' });
+  await expect(
+    page.getByRole('link', { name: 'Read case study: OneSuite Programmatic', exact: true })
+  ).toHaveCount(1);
+  const readCase = page.getByRole('link', {
+    name: 'Read case study: OneSuite Programmatic',
+    exact: true,
+  });
   await expect(readCase).toBeInViewport({ ratio: 1 });
   await readCase.focus();
   await expect(readCase).toBeFocused();
@@ -125,7 +134,9 @@ test('direct Selected work keeps its Browser lifecycle and Workbench remains a s
   );
   await expect(page.getByRole('dialog', { name: 'DG-OS Browser' })).toBeVisible();
   await expect(page.getByRole('heading', { name: 'Selected work', exact: true })).toBeVisible();
-  await expect(page.getByRole('link', { name: 'Read case study' })).toBeInViewport({ ratio: 1 });
+  await expect(
+    page.getByRole('link', { name: 'Read case study: OneSuite Programmatic', exact: true })
+  ).toBeInViewport({ ratio: 1 });
   await page.getByRole('button', { name: 'Close browser', exact: true }).click();
   await expect(page.getByRole('dialog', { name: 'DG-OS Browser' })).toHaveCount(0);
   await expect(page).toHaveURL('/@dessi/work');
@@ -292,7 +303,9 @@ test('narrow mobile keeps compact reading, three beats, and reduced-motion equiv
       .getByRole('navigation', { name: 'Start exploring' })
       .getByRole('link', { name: 'Selected work' })
       .tap();
-    await page.getByRole('link', { name: 'Read case study' }).tap();
+    await page
+      .getByRole('link', { name: 'Read case study: OneSuite Programmatic', exact: true })
+      .tap();
     await ready(page);
     await expectNamedSteps(page);
     await expect(page.getByRole('dialog', { name: 'DG-OS Browser' })).toHaveCount(0);
@@ -336,7 +349,9 @@ test('no-JavaScript desktop and phone readers retain every beat and the full evi
       const page = await context.newPage();
       await page.goto('/@dessi/work');
       await expect(page.getByRole('heading', { name: 'Selected work', exact: true })).toBeVisible();
-      await page.getByRole('link', { name: 'Read case study' }).click();
+      await page
+        .getByRole('link', { name: 'Read case study: OneSuite Programmatic', exact: true })
+        .click();
       const reading = page.locator('.programmatic-case:visible');
       await expect(reading).toHaveCount(1);
       await expect(reading.getByRole('heading', { level: 1 })).toBeVisible();

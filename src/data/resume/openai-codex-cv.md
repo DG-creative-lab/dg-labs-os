@@ -55,10 +55,10 @@ I build production AI systems with scoped tools, human approvals, and evaluation
 
 ### Agent execution, policy, and recovery
 
-**Agentic Commerce Control Plane** · Governed optimisation and learning for commerce · [Public repository](https://github.com/ai-knowledge-hub/deep-dive-analysis-agentic-commerce-augmentation)
+**Agentic Commerce Learning Loop** · Product readiness, discovery and supervised learning · [Public repository](https://github.com/ai-knowledge-hub/deep-dive-analysis-agentic-commerce-augmentation)
 
-- I built Agentic Commerce to test and improve product messaging for paid placements and agent-led discovery without giving AI unchecked control over business actions.
-- I designed a Bayesian-style loop that updates brand- and product-scoped beliefs, recommends whether to promote, revise, or reject a variant, and keeps tools, evidence, memory, approvals, and recovery under explicit control.
+- I built Agentic Commerce to check product readiness and compare descriptions against shopper needs, keeping simulated comparisons and external observations distinct.
+- I designed a learning loop that uses previous results to inform later descriptions and shopping questions, with scoped tools, human approval and recovery controls.
 
 ### Identity, delegated authority, and bounded execution
 
