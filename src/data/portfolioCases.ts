@@ -34,7 +34,35 @@ export const agenticCommerceCase = {
     'Dessi Georgieva’s Agentic Commerce case: checking product readiness, comparing descriptions, and carrying evidence into the next recommendation.',
 } as const;
 
-export const dessiPortfolioCases = [onesuiteProgrammaticCase, agenticCommerceCase] as const;
+export const learningFoundryCase = {
+  handle: 'dessi',
+  workbenchItemId: 'learning-foundry',
+  applicationCaseStudyId: 'learning-foundry',
+  path: '/@dessi/learning-foundry',
+  title: 'When AI helps you learn, what counts as understanding?',
+  description:
+    'Dessi Georgieva’s Learning Foundry hackathon prototype: exploring ideas, testing understanding and separately evaluating agent capabilities, inspired by Alan Kay’s Dynabook.',
+} as const;
+
+export const dessiPortfolioCases = [
+  onesuiteProgrammaticCase,
+  agenticCommerceCase,
+  learningFoundryCase,
+] as const;
+
+export function resolveLearningFoundryCase() {
+  const profile = resolveActiveProfile(learningFoundryCase.handle);
+  const modules = resolvePublicProfileModules(profile.handle);
+  const work = modules.workbench.items.find(
+    (item) => item.id === learningFoundryCase.workbenchItemId
+  );
+  const application = modules.evidenceEvolution.caseStudies.find(
+    (item) => item.id === learningFoundryCase.applicationCaseStudyId
+  );
+  if (!work?.links.repo || !application)
+    throw new Error('The Foundry case requires its reviewed public project records.');
+  return { profile, repository: work.links.repo, contribution: application.contribution };
+}
 
 export function resolveAgenticCommerceCase() {
   const profile = resolveActiveProfile(agenticCommerceCase.handle);

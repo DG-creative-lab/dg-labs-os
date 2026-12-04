@@ -46,7 +46,7 @@ describe('content config sanity', () => {
       'understanding they can explain, test, apply, and revise'
     );
     expect(workbench.find((item) => item.id === 'learning-foundry')?.classification).toContain(
-      'Open-source learning system'
+      'Open-source hackathon prototype'
     );
     expect(workbench.find((item) => item.id === 'dessi-space')?.summary).toContain(
       'first personal deployment of a reusable module'

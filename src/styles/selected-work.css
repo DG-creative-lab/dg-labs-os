@@ -141,7 +141,7 @@
   line-height: 1.6;
   color: #a5b7c5;
 }
-.work-commerce {
+.work-secondary {
   display: grid;
   grid-template-columns: minmax(0, 1.6fr) minmax(0, 1fr);
   gap: clamp(32px, 5vw, 72px);
@@ -150,7 +150,7 @@
   margin-top: 32px;
   padding-top: 28px;
 }
-.work-commerce h2 {
+.work-secondary h2 {
   max-width: 30ch;
   margin-top: 12px;
   font-size: clamp(24px, 1.25rem + 1vw, 32px);
@@ -159,7 +159,7 @@
   font-weight: 500;
   text-wrap: balance;
 }
-.work-commerce-loop {
+.work-secondary-flow {
   max-width: 23ch;
   font:
     13px/2 Menlo,
@@ -167,7 +167,7 @@
     monospace;
   color: #a5b7c5;
 }
-.work-commerce-loop span {
+.work-secondary-flow span {
   color: #8adbf0;
 }
 .work-case-link-secondary {
@@ -186,7 +186,7 @@
     grid-template-columns: 1fr;
     gap: 40px;
   }
-  .work-commerce {
+  .work-secondary {
     grid-template-columns: 1fr;
     gap: 24px;
   }

@@ -14,6 +14,26 @@ export type StateMachineDefinition = {
 
 export const stateMachineCatalog = [
   {
+    id: 'foundry-exhibit',
+    purpose:
+      'Keep a fictional layout prediction, observation and reflection distinct without assessment.',
+    maturity: 'explicit-reducer',
+    implementation: ['src/services/foundryExhibit.ts'],
+    states: ['predict', 'explore', 'observed', 'reflected'],
+    inputs: ['PREDICT', 'CONFIGURE', 'OBSERVE', 'REFLECT', 'RESET'],
+    outputs: ['layout properties', 'prediction', 'observation snapshot', 'reflection'],
+    invariants: [
+      'A prediction precedes configuration, observation and reflection.',
+      'Observation snapshots derive only from the current layout configuration.',
+      'Changing a layout invalidates its observation and reflection, retaining the original prediction.',
+      'Invalid and duplicate transitions preserve state; reset clears all records.',
+      'State is ephemeral and local with no model, network, persistence, grade or activation.',
+      'A static worked example remains readable without JavaScript; interactive controls stay disabled.',
+      'Focus follows accepted user transitions; initial hydration does not take focus.',
+    ],
+    nonDeterministicEffects: [],
+  },
+  {
     id: 'programmatic-exhibit',
     purpose: 'Explain exact-change approval using one fixed fictional proposal without effects.',
     maturity: 'explicit-reducer',

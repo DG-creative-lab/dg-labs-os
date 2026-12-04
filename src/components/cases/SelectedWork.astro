@@ -2,6 +2,7 @@
 import {
   onesuiteProgrammaticCase as study,
   agenticCommerceCase as commerce,
+  learningFoundryCase as foundry,
   type DessiPortfolio,
 } from '../../data/portfolioCases';
 
@@ -62,7 +63,7 @@ const featureTitleId = embedded ? 'browser-onesuite-work-title' : 'onesuite-work
   </section>
 
   <section
-    class="work-commerce"
+    class="work-secondary"
     aria-labelledby={`${embedded ? 'browser-' : ''}commerce-work-title`}
   >
     <div>
@@ -79,9 +80,33 @@ const featureTitleId = embedded ? 'browser-onesuite-work-title' : 'onesuite-work
         >Read case study <span aria-hidden="true">→</span></a
       >
     </div>
-    <p class="work-commerce-loop">
+    <p class="work-secondary-flow">
       Shopper need <span aria-hidden="true">→</span> Product test
       <span aria-hidden="true">→</span> Evidence <span aria-hidden="true">↳</span> Next experiment
+    </p>
+  </section>
+  <section
+    class="work-secondary"
+    aria-labelledby={`${embedded ? 'browser-' : ''}foundry-work-title`}
+  >
+    <div>
+      <p class="work-eyebrow">Learning Foundry / Hackathon prototype</p>
+      <h2 id={`${embedded ? 'browser-' : ''}foundry-work-title`}>{foundry.title}</h2>
+      <p class="work-summary">
+        Explore an idea, change a model and revise your explanation. Human learning and agent
+        capabilities follow separate evidence paths.
+      </p>
+      <a
+        class="work-case-link work-case-link-secondary"
+        href={foundry.path}
+        aria-label="Read case study: Learning Foundry"
+        >Read case study <span aria-hidden="true">→</span></a
+      >
+    </div>
+    <p class="work-secondary-flow">
+      Predict <span aria-hidden="true">→</span> Explore <span aria-hidden="true">→</span> Reflect <span
+        aria-hidden="true">↳</span
+      > Revise
     </p>
   </section>
 </Surface>

@@ -13,6 +13,7 @@ The executable catalogue is `architecture/state-machines/catalog.ts`.
 | --------------------------- | ----------------- | ------------------------------------------------------------------- |
 | Desktop shell               | Explicit reducer  | Open windows and focused application                                |
 | Programmatic exhibit        | Explicit reducer  | One fixed fictional preview and its exact approval; no effects      |
+| Foundry exhibit             | Explicit reducer  | Local prediction, layout observation and reflection; no assessment  |
 | Profile activation          | Boundary-enforced | Published projection, handle-preserving route, or rejection         |
 | Profile module registration | Boundary-enforced | Matching profile, Network, Writing, and Resume modules or rejection |
 | Profile CV resolution       | Boundary-enforced | Approved Resume view, matching CV variant, or rejection             |
@@ -87,6 +88,28 @@ and every real provider boundary. It describes a fictional decision, not employe
 - Approval updates a clearly labelled simulated result. It grants no real permission and does
   not represent a campaign outcome. Report observations, fictional policy, and a candidate
   response remain distinct. The exhibit does not infer a cause from a pacing gap.
+
+## Foundry exhibit
+
+The Learning Foundry portfolio example is a local illustration, not the prototype's evidence ledger
+or a learner assessment. `predict -> explore -> observed -> reflected` records three different kinds
+of input. PREDICT accepts one of three named predictions; OBSERVE derives a frozen snapshot from the
+current spacing and hierarchy. REFLECT accepts non-blank text up to 600 characters after observation.
+It never grades that text or infers mastery.
+
+- Configuration is locked until a prediction exists. Changing either layout property clears its
+  observation and reflection, retaining the original prediction for comparison. An unchanged
+  configuration and repeated or out-of-order transitions are idempotent.
+- RESET from any stage clears every record. Reload or remount starts from the initial state. There
+  is no persistence, asynchronous operation, network request, model execution or activation to
+  cancel or recover. Nothing in the example changes the real prototype's state.
+- Native controls remain disabled until hydration. A worked example provides all four layout
+  combinations, an illustrative prediction, observation and reflection without JavaScript.
+- Focus follows prediction to the layout controls, observation to reflection, reflection to its
+  status, and reset to prediction. Initial hydration does not move focus. Reduced motion disables
+  smooth document scrolling as well as visual transitions.
+- Personal-agent integrations and adaptive learning journeys are labelled proposed future work;
+  the example offers no connection controls or claims that these features exist.
 
 ## Publication machine gate
 

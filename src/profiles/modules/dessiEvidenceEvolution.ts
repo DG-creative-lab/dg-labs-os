@@ -165,13 +165,13 @@ export const applicationClaims: readonly ApplicationClaim[] = [
   {
     id: 'codex-capability',
     statement:
-      "I built Learning Foundry as an open-source learning product for people who want to learn with AI without treating an agent's successful output as proof of their own understanding. It helps them explain, test, apply, and revise what they learn while separately developing evaluated agent capabilities.",
+      "I built Learning Foundry as an open-source hackathon prototype inspired by Alan Kay’s Dynabook. Its prepared journey explores how people can explain, predict, test and revise ideas while developing evaluated agent capabilities separately, without treating an agent's successful output as proof of human understanding.",
     confidence: 'verified',
     visibility: 'public',
-    lastVerified: '2026-09-05',
+    lastVerified: '2026-12-04',
     evidence: [links.learningFoundry],
     boundary:
-      "The MIT-licensed public implementation began as an OpenAI Build Week submission. The product now continues as Human Systems Platform's general learning and capability-development module; longitudinal outcomes and full integration remain unproven.",
+      'The MIT-licensed prototype demonstrates one bounded Build Week journey and continues as a product direction within Human Systems Platform. Longitudinal learning outcomes and full platform integration remain unproven. Adaptive journeys and personal-agent integrations are proposed future work, not implemented features of this prototype.',
   },
   {
     id: 'provider-runtime',
@@ -434,19 +434,19 @@ export const applicationCaseStudies: readonly ApplicationCaseStudy[] = [
   {
     id: 'learning-foundry',
     title: 'Learning Foundry',
-    classification: 'MIT-licensed learning product · active product direction',
+    classification: 'MIT-licensed hackathon prototype · active development',
     contribution:
-      'Directed the product thesis and epistemic boundaries, then built the evidence ledger, deterministic projections, learning checks, capability lifecycle, and consent-gated Codex adapter.',
+      'Directed product and interaction design and evidence architecture, then built the prototype collaboratively with Codex and GPT-5.6.',
     problem:
       'People can use AI to produce an answer quickly, but the finished answer does not show what they understood, what the agent contributed, or whether either capability will survive a new situation.',
     intervention:
-      'Created a learning environment for explanation, prediction, practice, application, and revision. Canonical sources, human understanding, shared theory, agent memory, and capability state remain separate, with approval required before agent activation.',
+      'Inspired by Alan Kay’s Dynabook, created a prepared interface-density journey through explanation, prediction, exploration, observation, reflection and transfer. The evidence ledger and deterministic projections keep original sources, human learning, shared theory, agent memory and versioned capabilities separate, with human review before capability approval and separate activation.',
     evaluation:
       'A deterministic prepared adapter, an evaluated value-density capability, and regression tests cover provenance, state transitions, IPC boundaries, accessibility, and fallback behaviour.',
     result:
-      'A learner can build and test understanding while separately improving an agent. Corrections can revise either path without silently rewriting the original evidence.',
+      'The prepared journey demonstrates explanation, prediction, exploration, reflection and transfer alongside a separately evaluated agent capability. Corrections retain the original evidence.',
     limitation:
-      'The public implementation began with one bounded Build Week learning domain. Private persistence, broader longitudinal use, and full integration with Human Systems Platform remain under development.',
+      'The public prototype demonstrates one bounded Build Week learning domain. Longitudinal learning gains are not established, and private persistence and full integration with Human Systems Platform remain under development. Adaptive journeys and personal-agent integrations are proposed future work, not implemented features of this prototype.',
     roleSignals: [
       'Codex capabilities',
       'evaluation design',

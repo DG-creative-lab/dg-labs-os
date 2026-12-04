@@ -3,10 +3,13 @@ import { describe, expect, it } from 'vitest';
 import WorkbenchApp from '../../src/components/global/WorkbenchApp';
 import ProgrammaticExhibit from '../../src/components/cases/ProgrammaticExhibit';
 import OneSuiteCase from '../../src/components/cases/OneSuiteCase';
+import LearningFoundryCase from '../../src/components/cases/LearningFoundryCase';
 import {
   onesuiteProgrammaticCase as study,
   agenticCommerceCase,
   resolveAgenticCommerceCase,
+  learningFoundryCase,
+  resolveLearningFoundryCase,
 } from '../../src/data/portfolioCases';
 import { activeProfile, activeProfileModules } from '../../src/profiles';
 
@@ -33,6 +36,11 @@ describe('OneSuite case and published profile interaction', () => {
     expect(render('another-profile')).not.toContain(study.path);
     expect(html.split(`href="${agenticCommerceCase.path}"`)).toHaveLength(2);
     expect(render('another-profile')).not.toContain(agenticCommerceCase.path);
+    expect(html.split(`href="${learningFoundryCase.path}"`)).toHaveLength(2);
+    expect(render('another-profile')).not.toContain(learningFoundryCase.path);
+    expect(html).toContain(
+      'Adaptive journeys and personal-agent integrations are proposed future work'
+    );
     const item = activeProfileModules.workbench.items.find(
       (candidate) => candidate.id === study.workbenchItemId
     );
@@ -78,5 +86,26 @@ describe('OneSuite case and published profile interaction', () => {
     }
     expect(html).toMatch(/<button[^>]*disabled=""[^>]*>Approve in demo<\/button>/);
     expect(html).not.toContain('Simulated outcome · Exact preview approved');
+  });
+
+  it('reuses reviewed Foundry sources and server-renders prediction without granting interaction', () => {
+    const foundry = resolveLearningFoundryCase();
+    const work = activeProfileModules.workbench.items.find(
+      (item) => item.id === 'learning-foundry'
+    );
+    expect(foundry.profile.handle).toBe('dessi');
+    expect(foundry.repository).toBe(work?.links.repo);
+    expect(foundry.contribution).toBe(
+      activeProfileModules.evidenceEvolution.caseStudies.find(
+        (item) => item.id === 'learning-foundry'
+      )?.contribution
+    );
+    const html = renderToStaticMarkup(<LearningFoundryCase embedded backHref="/@dessi/work" />);
+    expect(html).toContain('data-phase="predict" data-ready="false"');
+    expect(html).toContain('Hackathon prototype');
+    expect(html).toContain('Future work');
+    expect(html).toMatch(/<select[^>]*id="browser-foundry-prediction"[^>]*disabled=""/);
+    expect(html).toMatch(/<button[^>]*disabled=""[^>]*>Record prediction<\/button>/);
+    expect(html).not.toContain('<textarea');
   });
 });
