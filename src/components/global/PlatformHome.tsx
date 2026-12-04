@@ -34,9 +34,11 @@ const formatReviewDate = (value: string) =>
 
 export default function PlatformHome({ profiles, embedded = false }: PlatformHomeProps) {
   const [activeStep, setActiveStep] = useState(0);
+  const [controlsReady, setControlsReady] = useState(false);
   const pilotProfile = profiles[0];
 
   useEffect(() => {
+    setControlsReady(true);
     const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
     if (prefersReducedMotion) return;
     const timer = window.setInterval(
@@ -174,8 +176,9 @@ export default function PlatformHome({ profiles, embedded = false }: PlatformHom
                 <button
                   key={step.index}
                   type="button"
+                  disabled={!controlsReady}
                   onClick={() => setActiveStep(index)}
-                  className={`border-r border-white/10 px-3 py-3 text-left transition last:border-r-0 ${
+                  className={`border-r border-white/10 px-3 py-3 text-left transition last:border-r-0 disabled:cursor-wait disabled:opacity-50 ${
                     activeStep === index ? 'bg-sky-300/[0.07]' : 'hover:bg-white/[0.025]'
                   }`}
                 >

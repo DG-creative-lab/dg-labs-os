@@ -2,7 +2,7 @@ import CreativeMachineMonitor from './CreativeMachineMonitor';
 import DraggableWindow from './DraggableWindow';
 import type { ActiveProfileRuntime } from '../../profiles';
 import PlatformHome from './PlatformHome';
-import type { ReactNode } from 'react';
+import { useEffect, useState, type ReactNode } from 'react';
 
 export type BrowserPage = { title: string; address: string; backHref: string; backLabel: string };
 
@@ -23,6 +23,8 @@ export default function CreativeBrowserWindow({
   page,
   children,
 }: CreativeBrowserWindowProps) {
+  const [controlsReady, setControlsReady] = useState(false);
+  useEffect(() => setControlsReady(true), []);
   const isPlatform = surface === 'platform';
   const tabTitle =
     page?.title ?? (isPlatform ? 'DG-OS / Public Profiles' : 'Creative Machine Monitor');
@@ -39,7 +41,7 @@ export default function CreativeBrowserWindow({
       centerOnMount
       hideHeader
       viewportFit={{ widthRatio: 0.94, heightRatio: 0.96 }}
-      ssrViewportFit={Boolean(page)}
+      ssrViewportFit
       className="bg-[#090b0f]"
     >
       <div className="flex h-full min-h-0 flex-col bg-[#090b0f]">
@@ -48,15 +50,17 @@ export default function CreativeBrowserWindow({
             <div className="flex h-full items-center gap-2 pr-1">
               <button
                 type="button"
+                disabled={!controlsReady}
                 onClick={onClose}
                 aria-label="Close browser"
-                className="h-3 w-3 rounded-full bg-[#ff5f57] ring-1 ring-black/20 transition hover:brightness-110 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white/70"
+                className="h-3 w-3 rounded-full bg-[#ff5f57] ring-1 ring-black/20 transition hover:brightness-110 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white/70 disabled:cursor-wait disabled:opacity-50"
               />
               <button
                 type="button"
+                disabled={!controlsReady}
                 onClick={onClose}
                 aria-label="Hide browser"
-                className="h-3 w-3 rounded-full bg-[#febc2e] ring-1 ring-black/20 transition hover:brightness-110 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white/70"
+                className="h-3 w-3 rounded-full bg-[#febc2e] ring-1 ring-black/20 transition hover:brightness-110 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white/70 disabled:cursor-wait disabled:opacity-50"
               />
               <span
                 className="h-3 w-3 rounded-full bg-[#28c840] ring-1 ring-black/20"
@@ -71,9 +75,10 @@ export default function CreativeBrowserWindow({
               <span className="truncate">{tabTitle}</span>
               <button
                 type="button"
+                disabled={!controlsReady}
                 onClick={onClose}
                 aria-label={`Close ${tabTitle} tab`}
-                className="ml-auto text-base leading-none text-white/35 transition hover:text-white/75 focus-visible:outline-none focus-visible:text-white"
+                className="ml-auto text-base leading-none text-white/35 transition hover:text-white/75 focus-visible:outline-none focus-visible:text-white disabled:cursor-wait disabled:opacity-50"
               >
                 ×
               </button>
@@ -88,7 +93,7 @@ export default function CreativeBrowserWindow({
             <div className="flex items-center gap-1">
               <button
                 type="button"
-                disabled={isPlatform}
+                disabled={!controlsReady || isPlatform}
                 onClick={() => {
                   window.location.href = page?.backHref ?? '/';
                 }}
@@ -108,9 +113,10 @@ export default function CreativeBrowserWindow({
             </div>
             <button
               type="button"
+              disabled={!controlsReady}
               onClick={() => window.location.reload()}
               aria-label={`Reload ${tabTitle}`}
-              className="grid h-7 w-7 place-items-center rounded-md text-sm text-white/45 transition hover:bg-white/[0.05] hover:text-white/75 focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-sky-300"
+              className="grid h-7 w-7 place-items-center rounded-md text-sm text-white/45 transition hover:bg-white/[0.05] hover:text-white/75 focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-sky-300 disabled:cursor-wait disabled:opacity-50"
             >
               ↻
             </button>
