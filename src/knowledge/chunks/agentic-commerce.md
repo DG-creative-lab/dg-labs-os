@@ -4,8 +4,8 @@ type: 'project'
 title: 'Agentic Commerce Learning Loop'
 tags: ['project', 'flagship', 'bayesian', 'learning-systems', 'multi-tenant', 'commerce', 'agents']
 confidence: 'verified'
-sources: ['https://github.com/DG-creative-lab']
-last_verified: '2026-08-22'
+sources: ['https://github.com/ai-knowledge-hub/deep-dive-analysis-agentic-commerce-augmentation']
+last_verified: '2026-12-04'
 related:
   [
     'experience-publicis-engineering',
@@ -28,7 +28,11 @@ The platform contains two connected systems: a commerce optimisation and evidenc
 
 ### Evidence-Learning Core
 
-Synthetic validation, observed outcomes, and imported evidence remain different evidence classes. Calibrated belief updates and decision policies can change future behaviour while retaining provenance and uncertainty. The system does not claim to retrain its foundation model.
+Synthetic validation, observed outcomes, and imported evidence remain different evidence classes. Heuristic evidence updates and decision policies inform later recommendations while retaining provenance and uncertainty. The current learning scores are explicitly uncalibrated; they are not probabilities of commercial improvement. The system does not claim to retrain its foundation model.
+
+### Practitioner Workflow
+
+A team sets a product objective, reviews an experiment and separately approves actions. The app checks product information and discovery readiness, compares descriptions against shopping questions, and carries evidence into later variants and question generation. Optional read-only UCP catalog search and ACP feed retrieval distinguish live sources from local product metadata. Cart, checkout, payment execution and Business Agents for Leads are outside this implemented workflow.
 
 ### Multi-Tenant Isolation
 
@@ -40,7 +44,7 @@ The critical decision is to close the loop without collapsing its stages. A mode
 
 ## Development History
 
-The reviewed repository passed 413 tests with 1 skipped test. Architecture, safety, and security traceability checks also passed. This establishes implementation and regression discipline within the tested envelope, not production-scale traffic, commercial uplift, or autonomous parallel-agent readiness.
+An earlier reviewed repository checkpoint passed 413 tests with 1 skipped test. Architecture, safety, and security traceability checks also passed at that checkpoint. These are historical results, not a current test count or evidence of production-scale traffic, commercial uplift, or autonomous parallel-agent readiness.
 
 ## Current Boundary
 

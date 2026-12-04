@@ -42,6 +42,12 @@ pnpm test:e2e:smoke
 desktop flows as well as mobile navigation, layouts, native disclosures and delayed hydration.
 The OneSuite case checks add the recruiter journey, direct route, exact fictional approval,
 reset, reduced motion, and complete no-JavaScript reading without account or tracking requests.
+`tests/e2e/commerce-case.spec.ts` also runs in the smoke command. It protects the second Browser
+case's desktop and mobile entry, source disclosures, keyboard access, no-JavaScript reading,
+reduced motion, and return path while keeping OneSuite first and checking the actual CV PDF.
+The learning-flow link must resolve to one target across embedded and fallback markup and scroll
+the visible section into view, including without JavaScript. Reduced motion disables smooth
+scrolling on the case's document root as well as motion in its content.
 
 ## Contract compatibility
 

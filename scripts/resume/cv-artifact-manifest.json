@@ -6,7 +6,7 @@
       "variantId": "general",
       "publicStem": "Dessi_Georgieva_CV",
       "sourceKind": "profile-resume",
-      "sourceSha256": "cda5800e01bbca41c9943d4c4eda4e297c1da535eebd93a937ee7bec9b7b2c23",
+      "sourceSha256": "1364b7bc61b0e223c6fefdc58b77b7824a7ed74c905a24e9c8774cf56ca9138c",
       "approval": {
         "projectionVersion": 6,
         "resumeVersion": 10,
@@ -17,9 +17,9 @@
         "sourcePolicy": "Resume v10 includes only owner-reviewed public Profile, Workbench, and Evidence records selected in this module. Private and employer-confidential source material is excluded."
       },
       "files": {
-        "markdown": "cda5800e01bbca41c9943d4c4eda4e297c1da535eebd93a937ee7bec9b7b2c23",
-        "docx": "ca61be713f1126ec6c2d7459bfb4dcf1b228c59ef988aea6ddabf39841297fbd",
-        "pdf": "8a52bfb70c38b9531e3def4d071370e80f84e75905d7ab75e4a995cb02a934be"
+        "markdown": "1364b7bc61b0e223c6fefdc58b77b7824a7ed74c905a24e9c8774cf56ca9138c",
+        "docx": "74c7e74dc6ed2f70fdd11bc42c88186adb81f7deda4ddf9055f74ee089be73e7",
+        "pdf": "054e443087fc24b30c1bfce813540705154c7642a9da7c71c0d731a935c6b5b0"
       }
     },
     {
@@ -27,12 +27,12 @@
       "variantId": "openai-codex",
       "publicStem": "Dessi_Georgieva_OpenAI_Codex_CV",
       "sourceKind": "markdown",
-      "sourceSha256": "fd731b81068f5cf3519f596f0ed954f7b6229a54e022085c96000e4939bb0519",
+      "sourceSha256": "fed3dcb4d70bde1f9e85e833e94e3df090b10834ca46884e47d2e1e06f89eeb1",
       "approval": null,
       "files": {
-        "markdown": "fd731b81068f5cf3519f596f0ed954f7b6229a54e022085c96000e4939bb0519",
-        "docx": "8a3e6082c36265da4f21803cb054f562908540c2114207ce9d3fa38547a8d8f1",
-        "pdf": "7144e9d4219051655d7f392327e04a5ab3caba121c5409fcb065337b34dcec52"
+        "markdown": "fed3dcb4d70bde1f9e85e833e94e3df090b10834ca46884e47d2e1e06f89eeb1",
+        "docx": "70db4a47903ad983b3255ebdf6e7a51bc0c2fc52100b65f91eab1d7b0abf609d",
+        "pdf": "c75fed83b3ff49fb8b99e21b2bd396861162fbd4e57e123ff2cd1f569a151af2"
       }
     }
   ]

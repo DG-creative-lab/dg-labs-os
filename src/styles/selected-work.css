@@ -141,6 +141,40 @@
   line-height: 1.6;
   color: #a5b7c5;
 }
+.work-commerce {
+  display: grid;
+  grid-template-columns: minmax(0, 1.6fr) minmax(0, 1fr);
+  gap: clamp(32px, 5vw, 72px);
+  align-items: center;
+  border-top: 1px solid #ffffff20;
+  margin-top: 32px;
+  padding-top: 28px;
+}
+.work-commerce h2 {
+  max-width: 30ch;
+  margin-top: 12px;
+  font-size: clamp(24px, 1.25rem + 1vw, 32px);
+  line-height: 1.15;
+  letter-spacing: -0.035em;
+  font-weight: 500;
+  text-wrap: balance;
+}
+.work-commerce-loop {
+  max-width: 23ch;
+  font:
+    13px/2 Menlo,
+    Monaco,
+    monospace;
+  color: #a5b7c5;
+}
+.work-commerce-loop span {
+  color: #8adbf0;
+}
+.work-case-link-secondary {
+  border: 1px solid #8adbf066;
+  color: #dff4fb;
+  background: transparent;
+}
 @media (max-width: 700px) {
   .work-heading {
     display: block;
@@ -151,6 +185,10 @@
   .work-feature {
     grid-template-columns: 1fr;
     gap: 40px;
+  }
+  .work-commerce {
+    grid-template-columns: 1fr;
+    gap: 24px;
   }
   .work-feature h2 {
     font-size: 38px;
