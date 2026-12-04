@@ -16,6 +16,10 @@
   scrollbar-width: thin;
   scrollbar-color: #8adbf04d transparent;
 }
+/* Keep native fragment and focus navigation immediate in mobile/no-JS reading. */
+html:has(main.commerce-case) {
+  scroll-behavior: auto;
+}
 .commerce-case :is(a, summary):focus-visible {
   outline: 2px solid var(--commerce-cyan);
   outline-offset: 4px;

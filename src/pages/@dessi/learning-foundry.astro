@@ -1,0 +1,43 @@
+---
+import BrowserReadingLayout from '../../layouts/BrowserReadingLayout.astro';
+import LearningFoundryCase from '../../components/cases/LearningFoundryCase';
+import LearningFoundryCaseDesktop from '../../components/cases/LearningFoundryCaseDesktop';
+import LearningFoundryCaseBody from '../../components/cases/LearningFoundryCaseBody.astro';
+import {
+  learningFoundryCase as study,
+  dessiSelectedWork,
+  resolveLearningFoundryCase,
+} from '../../data/portfolioCases';
+import '../../styles/learning-foundry-case.css';
+
+const { profile, repository, contribution } = resolveLearningFoundryCase();
+---
+
+<BrowserReadingLayout
+  profile={profile}
+  title={`Learning Foundry | ${study.title} | Dessi Georgieva`}
+  description={study.description}
+  path={study.path}
+  openGraphTitle={study.title}
+  shellClass="case-desktop-shell"
+>
+  <LearningFoundryCaseDesktop
+    slot="desktop"
+    client:load
+    profile={profile}
+    backHref={dessiSelectedWork.path}
+  >
+    <LearningFoundryCaseBody
+      repository={repository}
+      contribution={contribution}
+      backHref={dessiSelectedWork.path}
+    />
+  </LearningFoundryCaseDesktop>
+  <LearningFoundryCase slot="reading" client:load backHref={dessiSelectedWork.path}>
+    <LearningFoundryCaseBody
+      repository={repository}
+      contribution={contribution}
+      backHref={dessiSelectedWork.path}
+    />
+  </LearningFoundryCase>
+</BrowserReadingLayout>

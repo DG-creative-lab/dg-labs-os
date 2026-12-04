@@ -68,7 +68,7 @@ I build production AI systems with scoped tools, human approvals, and evaluation
 
 ### Codex capabilities, evaluation, and provenance
 
-**Learning Foundry** · Open-source learning with AI without confusing output with understanding · [MIT-licensed repository](https://github.com/DG-creative-lab/codex-hack-learning-foundry)
+**Learning Foundry** · Open-source learning prototype without confusing AI output with understanding · [MIT-licensed repository](https://github.com/DG-creative-lab/codex-hack-learning-foundry)
 
 - I built an append-only evidence ledger, learning checks, and a consent-gated Codex adapter. The project began during OpenAI Build Week and develops human learning and agent capabilities separately.
 

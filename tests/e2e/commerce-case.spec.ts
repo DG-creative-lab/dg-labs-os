@@ -46,7 +46,7 @@ test('Selected work leads with enterprise work and opens commerce inside the Bro
     .getByRole('link', { name: 'Selected work' })
     .click();
   const cases = page.locator('.work-case-link');
-  await expect(cases).toHaveCount(2);
+  await expect(cases).toHaveCount(3);
   await expect(cases.first()).toHaveAttribute('href', '/@dessi/onesuite-programmatic');
   const commerce = page.getByRole('link', {
     name: 'Read case study: Agentic Commerce',
@@ -172,6 +172,9 @@ test('no-JavaScript readers retain the complete learning flow and source disclos
       await expect(reading).toHaveCount(1);
       await expect(reading.getByRole('heading', { name: caseTitle })).toBeVisible();
       await expect(reading.locator('.commerce-steps > li')).toHaveCount(4);
+      expect(
+        await page.evaluate(() => getComputedStyle(document.documentElement).scrollBehavior)
+      ).toBe('auto');
       await followLearningFlow(page);
       await reading.getByText('Sources and current evidence', { exact: true }).click();
       await expect(reading.getByRole('link', { name: 'Read Dessi’s build account' })).toBeVisible();
