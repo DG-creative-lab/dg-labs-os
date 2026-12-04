@@ -49,6 +49,16 @@ The learning-flow link must resolve to one target across embedded and fallback m
 the visible section into view, including without JavaScript. Reduced motion disables smooth
 scrolling on the case's document root as well as motion in its content.
 
+Compact commerce reading (mobile and the desktop no-JavaScript fallback) uses immediate native
+scrolling. A focus scroll must not race fragment navigation or the next disclosure interaction.
+The no-JavaScript checks retain native keyboard link activation, exact target visibility and
+pointer activation of the source disclosure.
+
+`tests/e2e/learning-foundry-case.spec.ts` also runs in the smoke command. Its 1280×720 opening must
+show the title, prediction control and complete scope strip with both system and fallback sans-serif
+font metrics. The suite also checks local prediction/observation/reflection invalidation, keyboard
+focus, mobile layout, reduced motion, no-JavaScript reading and the existing CV download.
+
 ## Contract compatibility
 
 Committed fixtures under `tests/fixtures/contracts/` represent the minimum valid form of every

@@ -88,6 +88,21 @@ test('fresh profile leads to Foundry inside Browser with separate Workbench and 
   expect((await response.body()).subarray(0, 5).toString()).toBe('%PDF-');
 });
 
+test('Foundry opening fits fallback sans-serif metrics at 1280 by 720', async ({ page }) => {
+  await page.setViewportSize({ width: 1280, height: 720 });
+  await page.goto(casePath);
+  await expect(page.getByRole('combobox')).toBeEnabled();
+  // Linux's generic sans-serif wraps differently from macOS's system UI font.
+  // Keep the full visibility contract under either set of font metrics.
+  await page.addStyleTag({ content: '.foundry-case { font-family: Arial, sans-serif; }' });
+  await expect(page.getByRole('heading', { name: caseTitle })).toBeInViewport({ ratio: 1 });
+  await expect(page.getByRole('button', { name: 'Record prediction', exact: true })).toBeInViewport(
+    { ratio: 1 }
+  );
+  await expect(page.locator('.foundry-case:visible .foundry-scope')).toBeInViewport({ ratio: 1 });
+  await assertRowsFit(page, 4);
+});
+
 test('direct Foundry records separate local evidence and invalidates stale records', async ({
   page,
   request,

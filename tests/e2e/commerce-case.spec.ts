@@ -172,6 +172,9 @@ test('no-JavaScript readers retain the complete learning flow and source disclos
       await expect(reading).toHaveCount(1);
       await expect(reading.getByRole('heading', { name: caseTitle })).toBeVisible();
       await expect(reading.locator('.commerce-steps > li')).toHaveCount(4);
+      expect(
+        await page.evaluate(() => getComputedStyle(document.documentElement).scrollBehavior)
+      ).toBe('auto');
       await followLearningFlow(page);
       await reading.getByText('Sources and current evidence', { exact: true }).click();
       await expect(reading.getByRole('link', { name: 'Read Dessi’s build account' })).toBeVisible();
