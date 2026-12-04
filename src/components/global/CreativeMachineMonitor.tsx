@@ -182,8 +182,9 @@ export default function CreativeMachineMonitor({
       {onExploreDesktop ? (
         <button
           type="button"
+          disabled={!controlsReady}
           onClick={onExploreDesktop}
-          className={`inline-flex min-h-11 items-center text-white/60 transition hover:text-white ${actionFocus}`}
+          className={`inline-flex min-h-11 items-center text-white/60 transition hover:text-white disabled:cursor-wait disabled:opacity-50 disabled:hover:text-white/60 ${actionFocus}`}
         >
           Explore desktop
         </button>

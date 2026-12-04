@@ -44,13 +44,13 @@
   }
 }
 
-/* Initial bounds for portfolio Browser pages, before React can measure the Dock. */
+/* Initial bounds for Browser pages, before React can measure the Dock. */
 [data-initial-viewport-fit] {
   left: max(8px, calc((100dvw - var(--dg-initial-window-width)) / 2));
   top: max(
     56px,
     calc(
-      56px + (100dvh - 56px - var(--dg-dock-safe-bottom, 118px) - var(--dg-initial-window-height)) /
+      56px + (100dvh - 56px - var(--dg-dock-safe-bottom, 96px) - var(--dg-initial-window-height)) /
         2
     )
   );
