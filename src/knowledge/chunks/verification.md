@@ -5,7 +5,7 @@ title: 'Verification Guide'
 tags: ['meta', 'verification', 'evidence', 'provenance']
 confidence: 'verified'
 sources: []
-last_verified: '2026-08-23'
+last_verified: '2026-12-15'
 related: ['identity-links', 'meta-how-to-query', 'meta-provenance']
 ---
 
@@ -24,7 +24,7 @@ These claims can be confirmed by visiting public URLs:
 | AI Knowledge Hub Skills catalogue            | Visit https://skills.ai-knowledge-hub.org/                                       |
 | AI Knowledge Hub Harness guides and examples | Inspect https://github.com/ai-knowledge-hub/ai-harness-lab                       |
 | LinkedIn professional history                | Visit https://www.linkedin.com/in/dessi-georgieva/                               |
-| Agentic Commerce architecture and tests      | Inspect the public repository and test suite                                     |
+| Agentic Commerce experiments and recovery    | See the TV comparison and saved run at https://dg-os.com/@dessi/agentic-commerce |
 | AI Skills registry and installation CLI      | Inspect https://github.com/ai-knowledge-hub/ai-skills-guide                      |
 
 ## Tier 2: Verifiable with Context (Requires Interpretation)

@@ -56,6 +56,21 @@ describe('terminalKnowledge', () => {
     expect(hits.some((hit) => hit.id === 'brain-project-human-systems-platform')).toBe(true);
   });
 
+  it('retrieves Scout with separate sources for buyer observations and saved execution', () => {
+    const entry = ctx.brain.find((item) => item.id === 'project-agentic-commerce');
+    expect(retrieveKnowledge('Scout TV comparison', ctx, 5).map((hit) => hit.id)).toContain(
+      'brain-project-agentic-commerce'
+    );
+    expect(entry?.sources).toEqual(
+      expect.arrayContaining([
+        expect.stringContaining('/docs/merchant-diagnostic-pilot.md'),
+        expect.stringContaining('/docs/debug/2026-12-13-saved-run-acceptance.md'),
+      ])
+    );
+    expect(entry?.content).toContain('No merchant participated');
+    expect(entry?.content).toContain('separate saved simulation');
+  });
+
   it('preserves inline and multiline frontmatter provenance metadata', () => {
     const entries = getKnowledgeEntries();
     const architecture = entries.find((entry) => entry.id === 'capability-agent-architecture');

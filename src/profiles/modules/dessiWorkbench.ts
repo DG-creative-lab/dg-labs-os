@@ -110,9 +110,9 @@ export const workbench: readonly WorkbenchItem[] = [
     category: 'Selected Systems',
     classification: 'Collaborative public system · Active',
     title: 'Agentic Commerce Learning Loop',
-    subtitle: 'Product readiness, discovery and a learning loop',
+    subtitle: 'Buyer questions, product evidence and supervised experiments',
     summary:
-      'A supervised commerce workspace that checks product readiness, compares descriptions against shopper needs, and carries evidence into the next recommendation.',
+      'Scout helps teams decide whether to rewrite product information or ask a seller for evidence about stock, delivery and returns.',
     stack: [
       'Next.js',
       'TypeScript',
@@ -129,10 +129,10 @@ export const workbench: readonly WorkbenchItem[] = [
         'https://ai-knowledge-hub.org/library/building-to-learn-agentic-marketing-optimization/',
     },
     highlights: [
-      'Checks product information and discovery readiness, including optional read-only UCP catalog search and ACP feed retrieval.',
-      'Keeps simulated comparisons and external observations distinct when recommending whether to move a candidate forward, revise it, or reject the idea.',
-      'Uses previous results and relevant stored patterns in later descriptions and shopping questions. Learning scores are heuristic.',
-      'Keeps tools, evidence, memory, approvals, publication, and recovery under explicit control.',
+      'Shows whether product records came from local data, read-only UCP catalogue search or ACP feeds. A readiness score alone cannot establish live access.',
+      'Pairs responses to the same buyer question across two descriptions. Operators record the sources, conditions and gaps separately from simulation results.',
+      'Uses earlier results to suggest new descriptions and questions. Learning scores are heuristic.',
+      'Operators approve each action separately, resume eligible steps from checkpoints and review saved results and receipts.',
     ],
   },
   {

@@ -5,6 +5,10 @@ import type {
   EvolutionEntry,
 } from './contracts';
 
+const commerceRepository =
+  'https://github.com/ai-knowledge-hub/deep-dive-analysis-agentic-commerce-augmentation';
+const commerceDocs = `${commerceRepository}/blob/349959592a87a95b8719b4926f437aa0bd2c3d85/docs`;
+
 const links = {
   independentPublication: {
     label: 'AI Knowledge Hub library',
@@ -38,7 +42,17 @@ const links = {
   },
   agenticCommerce: {
     label: 'Agentic Commerce repository',
-    url: 'https://github.com/ai-knowledge-hub/deep-dive-analysis-agentic-commerce-augmentation',
+    url: commerceRepository,
+    kind: 'repository',
+  },
+  buyerComparison: {
+    label: 'TV comparison and evidence limits',
+    url: `${commerceDocs}/merchant-diagnostic-pilot.md#L91-L137`,
+    kind: 'repository',
+  },
+  savedRun: {
+    label: 'Saved experiment and execution receipts',
+    url: `${commerceDocs}/debug/2026-12-13-saved-run-acceptance.md#L7-L65`,
     kind: 'repository',
   },
   learningFoundry: {
@@ -143,22 +157,22 @@ export const applicationClaims: readonly ApplicationClaim[] = [
   {
     id: 'agent-runtime',
     statement:
-      'I built Agentic Commerce to check product readiness, compare descriptions against shopper needs, and carry evidence into the next recommendation. Teams review proposed actions while simulated comparisons and external observations remain distinct.',
+      'I built a supervised commerce workspace that compares product descriptions against buyer questions and flags missing evidence about stock, delivery and returns.',
     confidence: 'verified',
     visibility: 'collaborative-public',
-    lastVerified: '2026-12-04',
-    evidence: [links.agenticCommerce],
+    lastVerified: '2026-12-15',
+    evidence: [links.agenticCommerce, links.buyerComparison],
     boundary:
-      'The repository is an active public engineering project. It does not claim guaranteed production ranking outcomes or production-scale Codex traffic.',
+      'The TV comparison used supplied source notes. It did not measure organic discovery, purchases or sales.',
   },
   {
     id: 'feedback-loop',
     statement:
-      'I designed a learning loop that uses previous results to inform later descriptions and shopping questions. It recommends whether to move a candidate forward, revise it, or reject the idea, with scoped tools, human approval and recovery controls.',
+      'I designed a learning loop that uses earlier results to propose the next test. Teams approve each action separately and can distinguish simulations from recorded assistant responses.',
     confidence: 'verified',
     visibility: 'collaborative-public',
-    lastVerified: '2026-12-04',
-    evidence: [links.agenticCommerce],
+    lastVerified: '2026-12-15',
+    evidence: [links.agenticCommerce, links.savedRun, links.buyerComparison],
     boundary:
       'Learning scores are heuristic, not calibrated probabilities of commercial improvement.',
   },
@@ -361,17 +375,17 @@ export const applicationCaseStudies: readonly ApplicationCaseStudy[] = [
     title: 'Agentic Commerce',
     classification: 'Collaborative public engineering project · active development',
     contribution:
-      'I designed the product, its evidence-learning loop, the experiment system, and the supervised agent runtime.',
+      'I designed the commerce workspace, its experiments and learning loop, and the supervised workflow behind Scout, the commerce assistant.',
     problem:
-      'Brands need to know whether shopping agents can access product information, understand why a product fits a need, and identify what to improve first. Isolated tests do not retain what was learned.',
+      'When a shopping assistant cannot recommend a product, should the team rewrite the description or ask the seller for evidence?',
     intervention:
-      'I connected product-readiness checks, comparisons of alternative descriptions, and a learning loop that uses previous results in later descriptions and shopping questions. Simulated comparisons and external observations remain distinct, with proposed actions under human review.',
+      'Scout proposes a plan for an existing experiment. Operators choose variants, approve actions separately and review the results. They can compare recorded answers to the same buyer question and identify which claims each source supports.',
     evaluation:
-      'At an earlier checkpoint, I checked the learning loop and control plane with more than 280 automated tests covering experiment decisions, evidence updates, runtime policy, replay, validation, recovery, credentials, and receipts.',
+      'We compared six ChatGPT responses across three TV buying questions, using the same source notes for both versions. In a separate test, we reopened a copy of a saved simulation and checked the receipts for all nine actions.',
     result:
-      'Previous results inform later descriptions and shopping questions while keeping evidence sources, updates, recommendations and human approvals inspectable.',
+      'Neither version established a seller with stock and a delivery commitment. The next step was to obtain an offer and return terms. The separate review verified all nine actions without repeating paid requests.',
     limitation:
-      'The project does not claim guaranteed production ranking outcomes. Observed validation coverage and real-world commercial impact still require further evidence.',
+      'No merchant participated in the TV comparison. The evidence leaves organic discovery, ranking and commercial impact unmeasured.',
     roleSignals: [
       'product optimisation',
       'learning from evidence',
@@ -379,7 +393,7 @@ export const applicationCaseStudies: readonly ApplicationCaseStudy[] = [
       'human control',
       'reliability and recovery',
     ],
-    evidence: [links.agenticCommerce],
+    evidence: [links.agenticCommerce, links.buyerComparison, links.savedRun],
   },
   {
     id: 'gateplane-control-plane',
@@ -493,6 +507,15 @@ export const currentBoundaries = [
 ] as const;
 
 export const evolutionEntries: readonly EvolutionEntry[] = [
+  {
+    date: '2026-12-15',
+    kind: 'observation',
+    title: 'When does a shopping assistant need evidence from the seller?',
+    summary:
+      'In the Agentic Commerce TV comparison, two descriptions explained the same glare claim. Neither could establish stock, delivery by Friday or free collection. The team needed the seller’s offer and terms before testing another rewrite.',
+    state: 'observed',
+    evidenceIds: ['agent-runtime', 'feedback-loop'],
+  },
   {
     date: '2026-11-10',
     kind: 'question',
