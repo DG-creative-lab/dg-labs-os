@@ -28,6 +28,7 @@ const { profile, repository, contribution } = resolveLearningFoundryCase();
     backHref={dessiSelectedWork.path}
   >
     <LearningFoundryCaseBody
+      publicEmail={profile.contact.publicEmail}
       repository={repository}
       contribution={contribution}
       backHref={dessiSelectedWork.path}
@@ -35,6 +36,7 @@ const { profile, repository, contribution } = resolveLearningFoundryCase();
   </LearningFoundryCaseDesktop>
   <LearningFoundryCase slot="reading" client:load backHref={dessiSelectedWork.path}>
     <LearningFoundryCaseBody
+      publicEmail={profile.contact.publicEmail}
       repository={repository}
       contribution={contribution}
       backHref={dessiSelectedWork.path}

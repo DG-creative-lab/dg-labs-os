@@ -44,6 +44,12 @@ export const learningFoundryCase = {
     'Dessi Georgieva’s Learning Foundry hackathon prototype: exploring ideas, testing understanding and separately evaluating agent capabilities, inspired by Alan Kay’s Dynabook.',
 } as const;
 
+export const dessiSystemStudies: ReadonlyMap<string, string> = new Map([
+  ['direct-acquisition-agent', 'direct-acquisition-agent'],
+  ['youtube-ad-agent', 'youtube-ad-agent'],
+  ['gateplane-enterprise-auth', 'gateplane-control-plane'],
+]);
+
 export const dessiPortfolioCases = [
   onesuiteProgrammaticCase,
   agenticCommerceCase,

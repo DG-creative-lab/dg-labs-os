@@ -11,6 +11,7 @@ import '../../styles/agentic-commerce-case.css';
 
 const { profile, application, sources } = resolveAgenticCommerceCase();
 const caseProps = {
+  publicEmail: profile.contact.publicEmail,
   subtitle: study.subtitle,
   selectedWorkPath: dessiSelectedWork.path,
   contribution: application.contribution,

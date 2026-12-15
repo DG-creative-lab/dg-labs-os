@@ -176,8 +176,8 @@ test('direct case entry opens the real Browser; closing and reopening retains th
   ).toBeVisible();
   await page.getByRole('button', { name: 'Close Dessi’s Work tab' }).click();
   await page.getByRole('menuitem', { name: 'File', exact: true }).click();
-  await page.getByRole('menuitem', { name: 'Resume', exact: true }).click();
-  await expect(page.getByRole('heading', { name: 'Resume', exact: true })).toBeVisible();
+  await page.getByRole('menuitem', { name: 'CV', exact: true }).click();
+  await expect(page.getByRole('heading', { name: 'CV', exact: true })).toBeVisible();
 });
 
 test('one continuous canvas carries the signal, ruled-out response, and exact preview', async ({

@@ -201,7 +201,7 @@ const confidenceLabel = {
     <div class="case-studies">
       {
         applicationCaseStudies.map((study, index) => (
-          <article class="case-study reveal">
+          <article class="case-study reveal" id={`case-${study.id}`}>
             <div class="case-number">{String(index + 1).padStart(2, '0')}</div>
             <div class="case-main">
               <p class="case-classification">{study.classification}</p>
@@ -648,6 +648,7 @@ const confidenceLabel = {
     margin-bottom: 64px;
   }
   .case-study {
+    scroll-margin-top: 4rem;
     display: grid;
     grid-template-columns: 80px minmax(260px, 0.72fr) minmax(360px, 1.28fr);
     gap: 36px;

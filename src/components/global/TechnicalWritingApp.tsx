@@ -6,6 +6,14 @@ import {
 import type { ActiveProfileRuntime } from '../../profiles';
 import type { PublicWritingModule } from '../../profiles/writing';
 
+const relatedWork: Readonly<Record<string, string>> = {
+  'agentic-commerce-readiness': '/agentic-commerce',
+  'building-to-learn': '/agentic-commerce',
+  'secure-marketing-agents': '/onesuite-programmatic',
+  'deterministic-core': '/workbench#project-ai-harness-lab',
+  'agent-maintenance-harness': '/workbench#project-ai-skills-platform',
+};
+
 type TechnicalWritingAppProps = {
   profile: ActiveProfileRuntime;
   writing: PublicWritingModule;
@@ -127,10 +135,21 @@ export default function TechnicalWritingApp({ profile, writing }: TechnicalWriti
                   </a>
                 </h3>
                 <p className="mt-2 text-sm leading-6 text-white/65">{note.subtitle}</p>
-                <dl className="mt-3 grid gap-2 text-xs leading-5 text-white/48">
+                <dl className="mt-3 grid gap-2 text-xs leading-5 text-white/65">
                   <div>
                     <dt className="inline text-white/70">Connected system:</dt>{' '}
-                    <dd className="inline">{note.relatedSystem}</dd>
+                    <dd className="inline">
+                      {profile.handle === 'dessi' && relatedWork[note.id] ? (
+                        <a
+                          className="text-sky-200 underline underline-offset-4"
+                          href={`/@${profile.handle}${relatedWork[note.id]}`}
+                        >
+                          {note.relatedSystem} →
+                        </a>
+                      ) : (
+                        note.relatedSystem
+                      )}
+                    </dd>
                   </div>
                   <div>
                     <dt className="inline text-white/70">Publication byline:</dt>{' '}

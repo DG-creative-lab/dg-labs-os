@@ -11,6 +11,7 @@ The executable catalogue is `architecture/state-machines/catalog.ts`.
 
 | Machine                     | Current maturity  | Deterministic boundary                                              |
 | --------------------------- | ----------------- | ------------------------------------------------------------------- |
+| Visitor navigation          | Boundary-enforced | Publication diagram, process example and current profile map path   |
 | Desktop shell               | Explicit reducer  | Open windows and focused application                                |
 | Programmatic exhibit        | Explicit reducer  | One fixed fictional preview and its exact approval; no effects      |
 | Foundry exhibit             | Explicit reducer  | Local prediction, layout observation and reflection; no assessment  |
@@ -139,3 +140,18 @@ approved Resume module, and its referenced Workbench and Evidence records. A ver
 manifest binds every committed Markdown, DOCX, and PDF to its profile, variant, source fingerprint,
 approval version, and SHA-256 digest. Missing references, source drift, missing artifact records, or
 binary drift are rejected before release.
+
+## Visitor navigation
+
+The publication diagram starts at step one. A timer advances it while the visitor allows motion.
+A click or keyboard activation fixes the selected step until remount, including after a preference
+change. Cancelling the timer on cleanup prevents later updates. Repeating a selection is idempotent.
+
+The profile starts at Understand. Enabled controls and keys 1–3 choose one mode. Editable fields
+retain keyboard input. The text, node and indicator derive from that mode. On phones, tapping a process reveals the explanation without moving keyboard focus. No input here changes
+the approval exhibit or invokes an agent.
+
+A map link may name an initial path. Match it against the current profile’s published paths before
+selecting its first node. The server renders the answer. Path, search, filter and view controls
+stay disabled until the browser attaches their handlers. Missing or unknown paths select nothing. Activating the same path again
+clears it, as do search and category changes. Reloading the link restores its initial view.

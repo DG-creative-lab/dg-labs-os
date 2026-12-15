@@ -1,5 +1,5 @@
 import { useEffect } from 'react';
-import { dessiPortfolioCases } from '../../data/portfolioCases';
+import { dessiPortfolioCases, dessiSystemStudies } from '../../data/portfolioCases';
 import type { ActiveProfileRuntime, PublicProfileModules } from '../../profiles';
 import {
   handleWorkbenchMenuAction,
@@ -53,8 +53,7 @@ export default function WorkbenchApp({
     <section className="text-white">
       <h1 className="text-2xl font-semibold">Workbench</h1>
       <p className="mt-2 text-white/70">
-        Production engineering and independent systems from {profile.identity.possessiveName}{' '}
-        practice.
+        All projects, tools and technical details from {profile.identity.possessiveName} practice.
       </p>
       <div className="mt-8 space-y-10">
         {workbench.categories.map((category) => {
@@ -67,7 +66,7 @@ export default function WorkbenchApp({
                   <h2 className="text-sm font-semibold uppercase tracking-[0.16em] text-white/85">
                     {category === 'Selected Systems' ? 'Selected Systems and Agents' : category}
                   </h2>
-                  <p className="mt-1 text-xs leading-relaxed text-white/50">
+                  <p className="mt-1 text-xs leading-relaxed text-white/65">
                     {workbench.categoryDescriptions[category]}
                   </p>
                 </div>
@@ -80,6 +79,10 @@ export default function WorkbenchApp({
                   const caseStudy = dessiPortfolioCases.find(
                     (study) => profile.handle === study.handle && item.id === study.workbenchItemId
                   );
+                  const systemStudy =
+                    profile.handle === 'dessi' ? dessiSystemStudies.get(item.id) : undefined;
+                  const casePath =
+                    caseStudy?.path ?? (systemStudy ? `/systems#case-${systemStudy}` : undefined);
                   const evidence = (
                     <div className="md:border-l md:border-white/10 md:pl-6">
                       <ul className="space-y-2 text-sm leading-relaxed text-white/70">
@@ -119,10 +122,11 @@ export default function WorkbenchApp({
                   return (
                     <article
                       key={item.id}
-                      className="grid gap-5 py-6 md:grid-cols-[minmax(0,0.9fr)_minmax(0,1.1fr)]"
+                      id={`project-${item.id}`}
+                      className="scroll-mt-20 target:bg-sky-300/5 grid gap-5 py-6 md:grid-cols-[minmax(0,0.9fr)_minmax(0,1.1fr)]"
                     >
                       <div>
-                        <p className="text-[10px] uppercase tracking-[0.16em] text-white/45">
+                        <p className="text-[10px] uppercase tracking-[0.16em] text-white/65">
                           {item.classification}
                         </p>
                         <h3 className="mt-2 text-lg font-semibold">{item.title}</h3>
@@ -130,17 +134,23 @@ export default function WorkbenchApp({
                           {item.subtitle}
                         </p>
                         <p className="mt-4 text-sm leading-relaxed text-white/75">{item.summary}</p>
-                        {caseStudy ? (
+                        {casePath ? (
                           <a
-                            href={caseStudy.path}
-                            className="mt-4 inline-flex min-h-11 items-center gap-3 border-b border-sky-300/60 text-sm font-semibold text-sky-100 transition hover:text-white focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-sky-300"
+                            href={casePath}
+                            className="group mt-4 inline-flex min-h-11 items-center gap-3 border-b border-sky-300/60 text-sm font-semibold text-sky-100 transition hover:text-white focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-sky-300"
                           >
-                            Read case study <span aria-hidden="true">→</span>
+                            {caseStudy ? 'Read case study' : 'See evaluation and limits'}{' '}
+                            <span
+                              className="motion-safe:transition-transform motion-safe:group-hover:translate-x-1 motion-safe:group-focus-visible:translate-x-1"
+                              aria-hidden="true"
+                            >
+                              →
+                            </span>
                           </a>
                         ) : null}
                         <div className="mt-4 flex flex-wrap gap-x-3 gap-y-1">
                           {item.stack.slice(0, 6).map((technology) => (
-                            <span className="text-[11px] text-white/50" key={technology}>
+                            <span className="text-[11px] text-white/65" key={technology}>
                               {technology}
                             </span>
                           ))}

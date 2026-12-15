@@ -3,10 +3,11 @@ import { fictionalPacing } from '../../services/programmaticExhibit';
 import type { ApplicationClaim } from '../../profiles/modules/contracts';
 import { dessiSelectedWork } from '../../data/portfolioCases';
 interface Props {
+  publicEmail: string;
   claims: readonly ApplicationClaim[];
   workTitle: string;
 }
-const { claims, workTitle } = Astro.props;
+const { publicEmail, claims, workTitle } = Astro.props;
 ---
 
 <section class="case-story-section" aria-labelledby="delivery-title">
@@ -182,7 +183,7 @@ const { claims, workTitle } = Astro.props;
         Employer source code, account data, internal links, operational records, and client
         identities are excluded. The exhibit is fictional and does not verify production results.
       </p>
-      <a class="case-text-link" href="/@dessi/evolution"
+      <a class="case-text-link" href="/@dessi/evolution#change-production-data-platform"
         >Explore Evidence & Evolution <span aria-hidden="true">→</span></a
       >
     </div>
@@ -193,5 +194,9 @@ const { claims, workTitle } = Astro.props;
   <p class="case-kicker">Dessi Georgieva / AI Systems Engineer</p>
   <a href={dessiSelectedWork.path}>Back to Selected work <span aria-hidden="true">↗</span></a>
   <a class="case-text-link" href="/@dessi">Return to Dessi’s OS <span aria-hidden="true">→</span></a
+  >
+  <a
+    class="case-text-link inline-flex min-h-11 items-center underline underline-offset-4"
+    href={`mailto:${publicEmail}`}>Contact Dessi ↗</a
   >
 </footer>

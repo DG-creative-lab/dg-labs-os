@@ -281,8 +281,8 @@ const DesktopDock = ({
     },
     {
       id: 'timeline',
-      label: 'Timeline',
-      shortLabel: 'Timeline',
+      label: 'CV',
+      shortLabel: 'CV',
       onClick: () => {
         if (isDesktopShell) {
           toggleDesktopWindow('resume');
@@ -375,7 +375,7 @@ const DesktopDock = ({
                       item.onClick();
                     }
                   }}
-                  className={`group relative flex h-14 min-w-[66px] flex-col items-center justify-center gap-1 rounded-lg px-2 transition duration-150 hover:-translate-y-0.5 focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-inset focus-visible:ring-sky-300 ${
+                  className={`group relative flex h-14 min-w-[66px] flex-col items-center justify-center gap-1 rounded-lg px-2 motion-safe:transition duration-150 motion-safe:hover:-translate-y-1 motion-safe:focus-visible:-translate-y-1 focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-inset focus-visible:ring-sky-300 ${
                     item.active
                       ? 'bg-white/[0.06] text-sky-200 after:absolute after:inset-x-2 after:bottom-0 after:h-px after:bg-sky-300'
                       : 'text-white/64 hover:bg-white/[0.035] hover:text-white'
@@ -383,7 +383,7 @@ const DesktopDock = ({
                 >
                   <DockGlyph
                     name={item.glyph}
-                    className="h-[22px] w-[22px] transition-transform duration-150 group-active:scale-95"
+                    className="h-[22px] w-[22px] motion-safe:transition-transform duration-150 motion-safe:group-hover:scale-110 motion-safe:group-focus-visible:scale-110 motion-safe:group-active:scale-95"
                   />
                   <span className="font-mono text-[10px] font-medium uppercase leading-none tracking-[0.06em]">
                     {item.shortLabel}

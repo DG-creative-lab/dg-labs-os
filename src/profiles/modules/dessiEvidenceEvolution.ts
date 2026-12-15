@@ -32,7 +32,7 @@ const links = {
   },
   directAcquisition: {
     label: 'Direct Acquisition Agent repository',
-    url: 'https://github.com/DG-creative-lab/direct-acquisition-agent',
+    url: 'https://github.com/DG-creative-lab/gtm-agent-platform',
     kind: 'repository',
   },
   youtubeAdAgent: {
@@ -105,24 +105,24 @@ export const applicationClaims: readonly ApplicationClaim[] = [
   {
     id: 'direct-acquisition-agent',
     statement:
-      'I built the Direct Acquisition Agent to prepare direct-mail experiments with source-grounded copy, randomised A/B and no-mail groups, and exact campaign approval. I am improving the checks that require complete, mature synthetic response cohorts before proposing the next test.',
+      'I built the Direct Acquisition Agent to prepare email drafts for exact review and export, rehearse human calls and compare direct-mail experiments against a no-mail group.',
     confidence: 'verified',
     visibility: 'public',
-    lastVerified: '2026-11-10',
+    lastVerified: '2026-12-15',
     evidence: [links.directAcquisition],
     boundary:
-      'The local prototype uses synthetic businesses and responses and a simulated handoff. Its results describe those demonstration cohorts.',
+      'Local examples use synthetic contacts and simulated handoffs. The application sends no email and places no calls. Recorded outcomes do not establish commercial lift.',
   },
   {
     id: 'youtube-ad-agent',
     statement:
-      'I built the YouTube Ad Agent to match video placements with relevant ads and demos. I am improving how it uses saved delivery reports and separately recorded viewer activity to propose a next test for buyer review.',
+      'I built the YouTube Ad Agent to rank placement and creative pairs by text relevance. Buyers can inspect campaign evidence, keep or retire a finding, or use it to prepare a new draft.',
     confidence: 'verified',
     visibility: 'public',
-    lastVerified: '2026-11-10',
+    lastVerified: '2026-12-15',
     evidence: [links.youtubeAdAgent],
     boundary:
-      'The prototype uses sample delivery, local viewer activity, and a separate paused Google Ads test-account workflow.',
+      'The prototype uses sample delivery, local viewer activity and offline simulations. It includes a paused Google Ads test-account path. No live advertising return is claimed.',
   },
   {
     id: 'geometry-of-intention-authorship',
@@ -199,13 +199,13 @@ export const applicationClaims: readonly ApplicationClaim[] = [
   {
     id: 'gateplane-control-plane',
     statement:
-      'I developed Gateplane independently to explore how authenticated human or agent identity becomes bounded, tenant-aware authority for tools and external effects.',
+      'I built Gateplane to connect tenant permissions to a specific agent request. Its guided example separates approval to run a tool from the decision to publish the output.',
     confidence: 'self-reported',
     visibility: 'public',
-    lastVerified: '2026-08-28',
+    lastVerified: '2026-12-15',
     evidence: [links.gateplane],
     boundary:
-      'The product overview is public and the source is private. Gateplane is an independent beta, not an employer deployment, and production adoption is not claimed. LLM orchestration, governed learning, and production proof of the optional sandbox path remain incomplete.',
+      'Independent beta with a public overview and private source. The optional sandbox supports one fixed tool. Complete hosted validation and production adoption remain unproven.',
   },
   {
     id: 'intent-ml',
@@ -312,38 +312,57 @@ export const applicationCaseStudies: readonly ApplicationCaseStudy[] = [
     title: 'Direct Acquisition Agent',
     classification: 'Independent prototype · Active development',
     contribution:
-      'Built a direct-mail acquisition agent that turns a brief and a specified audience into a campaign that a person can review.',
+      'Built a workspace for reviewing company evidence, preparing email batches, rehearsing assisted calls and testing direct mail.',
     problem:
-      'A new campaign needs a defined audience, a copy test, and a comparison group so later responses can inform the next decision.',
+      'When a brief changes or a report arrives late, how does a team know what it approved and which responses count?',
     intervention:
-      'Randomised eligible businesses into A/B and no-mail groups, grounded copy in approved product facts, and bound approval to the exact audience, budget, and draft.',
+      'Bound export to the reviewed draft, kept call rehearsals local and assigned synthetic businesses to A/B and no-mail groups for postal comparisons.',
     evaluation:
-      'Local tests exercise report ingestion, incomplete cohorts, and approval checks. Only complete, mature synthetic response cohorts contribute to the comparison.',
+      'The recorded offline evaluation covered desktop and mobile postal journeys, including recovery after a restart. Each journey recorded 77 observations, including seven controls, and counted the cohort once.',
     result:
-      'The prototype prepares a campaign for simulated handoff and uses counted responses to propose the next experiment.',
+      'A reviewer can export an approved email batch as JSON. In the postal exercise, the follow-up proposal required a fresh decision.',
     limitation:
-      'Evidence comes from synthetic audiences and responses in a local demonstration. Delivery is simulated.',
+      'The evaluation covers synthetic postal journeys. Email and calls remain local preparation or rehearsal. No live delivery or commercial lift is established.',
     roleSignals: ['marketing agents', 'experiment design', 'data quality', 'human approval'],
-    evidence: [links.directAcquisition],
+    evidence: [
+      links.directAcquisition,
+      {
+        label: 'Recorded offline evaluation',
+        kind: 'repository',
+        url: `${links.directAcquisition.url}/blob/main/docs/evaluations/issue-23-offline-journey.md`,
+      },
+    ],
   },
   {
     id: 'youtube-ad-agent',
     title: 'YouTube Ad Agent',
     classification: 'Independent prototype · Active development',
     contribution:
-      'Built a campaign-planning agent that links YouTube placement research, creative selection, and post-click product demos.',
+      'Built a local planner that ranks ad and placement pairs, saves working briefs and lets buyers review what they learned from earlier tests.',
     problem:
       'A buyer needs to see which ads ran, what viewers did after arriving, and which part of the campaign is worth testing next.',
     intervention:
-      'Paired placements with ads and matching demos, kept reported delivery separate from tagged viewer activity, and used saved evidence to recommend a follow-up test.',
+      'Kept delivery reports separate from viewer observations and tied each decision to the finding and draft the buyer reviewed.',
     evaluation:
-      'The local workflow records arrivals and completed comparisons. A separate Google Ads test-account path validates and reads back a paused setup.',
+      'The offline benchmark covers 576 synthetic allocation trials with sparse or delayed reports, missing prices and tracking gaps. It tests experimental policies separately from the planner.',
     result:
-      'The planner proposes a next test for buyer review, with the report, viewer observations, and buyer corrections available for inspection.',
+      'A reviewer can keep or retire a finding, or use it to prepare a new draft. A delayed decision cannot replace a newer review.',
     limitation:
-      'Evidence is limited to sample delivery, local viewer activity, and test-account checks.',
+      'The prototype uses sample delivery, local viewer activity and offline simulations. It includes a paused Google Ads test-account path. No live advertising return is claimed.',
     roleSignals: ['marketing agents', 'contextual advertising', 'measurement', 'human approval'],
-    evidence: [links.youtubeAdAgent],
+    evidence: [
+      links.youtubeAdAgent,
+      {
+        label: 'Campaign learning review',
+        kind: 'repository',
+        url: `${links.youtubeAdAgent.url}/blob/main/docs/campaign-learning.md`,
+      },
+      {
+        label: 'Synthetic ranking and allocation benchmark',
+        kind: 'repository',
+        url: `${links.youtubeAdAgent.url}/blob/main/docs/contextual-benchmark.md`,
+      },
+    ],
   },
   {
     id: 'ai-skills-platform',
@@ -400,17 +419,17 @@ export const applicationCaseStudies: readonly ApplicationCaseStudy[] = [
     title: 'Gateplane Agent Control Plane',
     classification: 'Independent deployed beta with private source and public product overview',
     contribution:
-      'Designed the system boundary across identity, tenant scope, delegated authority, approvals, workspace materialisation, execution, evidence, and publication.',
+      'Designed the tenant access model and a guided workflow for approving one tool request, inspecting its result and deciding what to publish.',
     problem:
       'An LLM can propose useful work, but enterprise systems still need deterministic control over who may act, which resources they may reach, and which effects may leave the workspace.',
     intervention:
-      'Separated control-plane identity from domain resources, then bound agent grants and one-time approvals to scope and parameters, isolated each run workspace, and required declared outputs before publication.',
+      'Bound approval to the exact request, isolated each run and required separate review of the declared output.',
     evaluation:
-      'Architecture checks passed and the repository recorded 677 passing tests, 1 skipped test, and 25 database-backed tests blocked by an unavailable PostgreSQL host during the reviewed session.',
+      'The hosted beta has exercised Google and Microsoft Entra sign-in. The guided workflow covers a fixed summariser with optional sandbox execution. Full hosted validation remains open.',
     result:
-      'The current platform provides a substantial security and execution envelope that can host model-proposed work without giving the model deterministic authority.',
+      'An evaluator can inspect the request, its approval history and the output before publishing it. The default configuration does not execute tools.',
     limitation:
-      'It is an independent beta rather than an employer-deployed system, and production adoption is not claimed. Provider invocation, context assembly, reasoning orchestration, governed memory, evaluation, and learning remain target architecture, while RLS coverage and sandbox production proof need further work.',
+      'Independent beta with private source. One optional sandbox tool is implemented. General model orchestration, production hardening and adoption remain unproven.',
     roleSignals: [
       'systems engineering',
       'identity and authorisation',
@@ -517,13 +536,31 @@ export const evolutionEntries: readonly EvolutionEntry[] = [
     evidenceIds: ['agent-runtime', 'feedback-loop'],
   },
   {
-    date: '2026-11-10',
+    date: '2026-12-15',
     kind: 'question',
     title:
-      'What can the Direct Acquisition Agent and YouTube Ad Agent learn from marketing campaign evidence?',
+      'What can the Direct Acquisition Agent and YouTube Ad Agent learn from campaign evidence?',
     summary:
-      'Dessi is improving how the Direct Acquisition Agent checks synthetic report completeness before learning, and how the YouTube Ad Agent combines saved delivery reports and local viewer activity to propose the next test. Both projects are independent marketing agents in active development, with human review before campaign changes.',
+      'Dessi is building two marketing agents. She added checks for synthetic report completeness after a restart in the acquisition workspace. The YouTube planner separates delivery from local viewer activity and lets buyers keep or retire a finding. Which findings still apply when the brief changes?',
     state: 'active',
+    evidenceIds: ['direct-acquisition-agent', 'youtube-ad-agent'],
+  },
+  {
+    date: '2026-12-07',
+    kind: 'revision',
+    title: 'Should permission to run a tool also allow publication?',
+    summary:
+      'Gateplane now walks through one request to summarise a document. Approval covers that request alone. A reviewer inspects the result before deciding whether to publish it. The optional sandbox still needs a complete hosted trial.',
+    state: 'reviewed',
+    evidenceIds: ['gateplane-control-plane'],
+  },
+  {
+    date: '2026-11-10',
+    kind: 'observation',
+    title: 'What can an incomplete campaign report tell us?',
+    summary:
+      'The early postal experiment needed a complete group of responses before comparing messages. For video ads, delivery reports and viewer activity answered different questions. Those limits shaped the next round of work on both prototypes.',
+    state: 'observed',
     evidenceIds: ['direct-acquisition-agent', 'youtube-ad-agent'],
   },
   {

@@ -74,17 +74,18 @@ export const workbench: readonly WorkbenchItem[] = [
     category: 'Selected Systems',
     classification: 'Independent prototype · Active development',
     title: 'Direct Acquisition Agent',
-    subtitle: 'Direct-mail campaign preparation and experiment learning',
+    subtitle: 'Email, assisted calls and direct-mail experiments',
     summary:
-      'An acquisition workspace that turns an audience and approved product evidence into a reviewable direct-mail experiment.',
+      'Which message should a team try next? The workspace connects a company brief to draft outreach, human review and recorded outcomes.',
     stack: ['Python', 'React', 'TypeScript', 'SQLite', 'OpenRouter'],
     links: {
-      repo: 'https://github.com/DG-creative-lab/direct-acquisition-agent',
+      repo: 'https://github.com/DG-creative-lab/gtm-agent-platform',
     },
     highlights: [
-      'I built a direct-mail agent that drafts source-grounded copy, assigns A/B and no-mail groups, and uses mature synthetic responses to propose the next experiment.',
-      'Binds human approval to an exact audience, budget, and draft before simulated handoff.',
-      'Uses synthetic businesses and simulated delivery. Current development includes importing recorded synthetic reports and checking completeness before updating experiment evidence.',
+      'I built a workspace for reviewed email drafts, assisted-call rehearsals and direct-mail experiments using A/B and no-mail groups with mature synthetic responses.',
+      'An operator can review an exact email batch and export it as JSON. A revised draft needs a new decision.',
+      'Recorded postal reports survive restarts. Missing responses stay unknown. Only complete groups that have reached the end of the observation window count.',
+      'Local demonstrations use synthetic contacts and simulated handoffs. The workspace sends no email, places no calls and establishes no commercial lift.',
     ],
   },
   {
@@ -92,17 +93,18 @@ export const workbench: readonly WorkbenchItem[] = [
     category: 'Selected Systems',
     classification: 'Independent prototype · Active development',
     title: 'YouTube Ad Agent',
-    subtitle: 'Contextual placements, creative, and follow-up testing',
+    subtitle: 'Placement ranking and campaign learning',
     summary:
-      'A campaign planner that matches YouTube placements with relevant ads and product demos, then reviews delivery and viewer activity to plan the next test.',
+      'Which ad fits a video, and is the evidence strong enough to try it again? A buyer can inspect the match and review findings before reusing them.',
     stack: ['Python', 'React', 'TypeScript', 'SQLite', 'YouTube Data API', 'Google Ads API'],
     links: {
       repo: 'https://github.com/DG-creative-lab/youtube-ad-agent',
     },
     highlights: [
-      'I built an agent that pairs YouTube placements with ads and product demos, then uses saved delivery reports and local viewer activity to recommend the next test.',
-      'Keeps ad delivery metrics separate from tagged viewer arrivals and completions. Proposed changes require buyer approval.',
-      'The local planner uses sample delivery and has a separate Google Ads test-account path for paused setup and read-back.',
+      'I built a YouTube planner that ranks placement and creative pairs by text relevance and keeps saved delivery reports and local viewer activity separate.',
+      'Buyers can save a brief, revisit its draft and inspect the guidance used to prepare it. A material correction makes the earlier handoff stale.',
+      'The Learning view shows the observation window and uncertainty. A reviewer can keep a finding, retire it or use it in a new draft.',
+      'Offline trials use synthetic responses and hypothetical prices. Relevance scores cannot establish ad performance or authorise spend.',
     ],
   },
   {
@@ -270,16 +272,16 @@ export const workbench: readonly WorkbenchItem[] = [
     title: 'Gateplane Agent Control Plane',
     subtitle: 'Identity, authority, and execution control for enterprise agent systems',
     summary:
-      'An independently developed, provider-independent identity, authorisation, governance, and agent-execution control plane for hosted and embedded systems.',
-    stack: ['Next.js', 'FastAPI', 'Microsoft Entra SSO', 'OIDC', 'Postgres', 'RBAC'],
+      'Who can approve an agent’s next action? Gateplane connects tenant permissions to a specific tool request, then makes the output available for separate review.',
+    stack: ['React', 'Vite', 'FastAPI', 'Microsoft Entra SSO', 'OIDC', 'Postgres', 'RBAC'],
     links: {
       site: 'https://gateplane-beta.vercel.app/overview',
     },
     highlights: [
-      'Separates identity and control-plane data from tenant-scoped workspace resources.',
-      'It ties access and approvals to the exact task, then checks tools and publication before work can leave an isolated workspace.',
-      'Uses isolated run workspaces, declared outputs, and deterministic gates around model-proposed work.',
-      'The product overview is public; source code and provisioned access remain private, and employer deployment or production adoption is not claimed.',
+      'The beta supports tenant-specific sign-in, roles, configuration previews, approval history and rollback.',
+      'The guided example asks for approval of one summarisation request. A reviewer can inspect the output before deciding whether to publish it.',
+      'The optional sandbox runs one fixed summariser in an isolated workspace. Execution is off by default.',
+      'The source is private. End-to-end hosted validation of the showcase and production adoption remain unproven.',
     ],
   },
   {

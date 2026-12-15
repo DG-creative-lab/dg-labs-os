@@ -53,15 +53,15 @@ export default function ResumeApp({ profile, cv, resume }: ResumeAppProps) {
     <section id="resume-summary">
       <div className="flex flex-col gap-3 sm:flex-row sm:items-start sm:justify-between sm:gap-6">
         <div>
-          <h1 className="text-2xl font-semibold">Resume</h1>
+          <h1 className="text-2xl font-semibold">CV</h1>
           <p className="mt-2 text-white/70">
             {profile.identity.possessiveName} experience, AI systems capabilities, and selected
             systems and agents. Available in PDF, DOCX, and Markdown.
           </p>
         </div>
-        <div className="hidden text-right text-xs text-white/50 md:block">
+        <div className="hidden shrink-0 text-right text-xs text-white/50 md:block">
           <p>DG-OS</p>
-          <p>Module: Resume</p>
+
           <p>Variant: {cv.label}</p>
         </div>
       </div>
@@ -96,13 +96,21 @@ export default function ResumeApp({ profile, cv, resume }: ResumeAppProps) {
         </a>
       </div>
 
+      <div
+        id="resume-body"
+        className="mt-5 rounded-xl border border-white/10 bg-white/5 p-4 sm:p-5"
+      >
+        <article className="mx-auto max-w-[75ch] break-words text-sm leading-6 text-white/80 sm:text-base sm:leading-7 [&_h1]:text-2xl [&_h1]:font-semibold [&_h1]:text-white [&_h2]:mt-8 [&_h2]:border-t [&_h2]:border-white/20 [&_h2]:pt-5 [&_h2]:text-xl [&_h2]:font-semibold [&_h2]:text-sky-200 [&_h3]:mt-6 [&_h3]:font-semibold [&_h3]:text-white [&_p]:mt-2 [&_ul]:mt-3 [&_ul]:list-disc [&_ul]:space-y-2 [&_ul]:pl-5 [&_li]:marker:text-sky-300/70 [&_a]:text-sky-200 [&_a]:underline [&_a]:underline-offset-4 [&_hr]:hidden">
+          <ReactMarkdown>{content}</ReactMarkdown>
+        </article>
+      </div>
       <aside className="mt-4 rounded-xl border border-sky-300/25 bg-sky-400/8 p-4">
         <p className="text-xs font-semibold uppercase tracking-[0.18em] text-sky-200/75">
-          Approved profile projection
+          How this CV is made
         </p>
         <p className="mt-2 text-sm leading-6 text-white/65">
-          This view and its downloadable formats are generated from the same reviewed Resume,
-          Workbench, and Evidence records.
+          The web CV and all three downloads use the same reviewed work history and project
+          evidence.
         </p>
         <a
           className="mt-2 inline-flex text-sm font-medium text-sky-100 underline decoration-sky-300/40 underline-offset-4"
@@ -111,15 +119,6 @@ export default function ResumeApp({ profile, cv, resume }: ResumeAppProps) {
           Inspect selected systems, agents, and evidence →
         </a>
       </aside>
-
-      <div
-        id="resume-body"
-        className="mt-5 rounded-xl border border-white/10 bg-white/5 p-4 sm:p-5"
-      >
-        <article className="prose prose-invert prose-sm sm:prose-base max-w-none prose-headings:mb-2 prose-headings:mt-5 prose-p:my-2 prose-li:my-1 break-words">
-          <ReactMarkdown>{content}</ReactMarkdown>
-        </article>
-      </div>
     </section>
   );
 }

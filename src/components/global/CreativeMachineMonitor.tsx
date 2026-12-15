@@ -1,4 +1,4 @@
-import { useEffect, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import type { ActiveProfileRuntime } from '../../profiles';
 
 type MonitorMode = 'understand' | 'imagine' | 'build';
@@ -54,6 +54,22 @@ const MODES: Record<
     activeNodes: ['evidence', 'association', 'experiment', 'revision', 'creation', 'cortex'],
   },
 };
+
+// The profile illustrates a decision. Only the case exhibit can simulate approval.
+const CAMPAIGN_EXAMPLE = {
+  understand: {
+    node: 'question',
+    text: 'By day seven the campaign has spent 42% of its budget. The plan was 70%. What explains the gap?',
+  },
+  imagine: {
+    node: 'imagination',
+    text: 'Could the trader raise the daily cap while keeping the total budget fixed? The playbook allows up to 20%.',
+  },
+  build: {
+    node: 'experiment',
+    text: 'Show the trader the exact change from £100 to £120 per day. The trader decides whether to approve it.',
+  },
+} as const;
 
 const MODE_ORDER = Object.keys(MODES) as MonitorMode[];
 
@@ -115,11 +131,14 @@ export default function CreativeMachineMonitor({
   agentHref,
   onExploreDesktop,
 }: CreativeMachineMonitorProps) {
+  const explanation = useRef<HTMLDivElement>(null);
   const [mode, setMode] = useState<MonitorMode>('understand');
   const [controlsReady, setControlsReady] = useState(false);
   const [bootLineCount, setBootLineCount] = useState(0);
   const [activeLoopStep, setActiveLoopStep] = useState(0);
   const activeMode = MODES[mode];
+  const example = profile.handle === 'dessi' ? CAMPAIGN_EXAMPLE[mode] : undefined;
+  const highlighted = example && getNode(example.node);
 
   useEffect(() => {
     if (compact) return;
@@ -148,7 +167,12 @@ export default function CreativeMachineMonitor({
 
   useEffect(() => {
     const onKeyDown = (event: KeyboardEvent) => {
-      if (event.metaKey || event.ctrlKey || event.altKey) return;
+      if (event.metaKey || event.ctrlKey || event.altKey || event.defaultPrevented) return;
+      if (
+        event.target instanceof HTMLElement &&
+        (event.target.isContentEditable || event.target.closest('input, textarea, select'))
+      )
+        return;
       const nextMode = MODE_ORDER[Number(event.key) - 1];
       if (nextMode) setMode(nextMode);
     };
@@ -179,6 +203,12 @@ export default function CreativeMachineMonitor({
       >
         Download CV <span className="font-mono text-[9px] text-white/55">PDF</span>
       </a>
+      <a
+        className={`inline-flex min-h-11 items-center text-white/80 hover:text-white ${actionFocus}`}
+        href={`mailto:${profile.contact.publicEmail}`}
+      >
+        Contact {profile.identity.preferredName}
+      </a>
       {onExploreDesktop ? (
         <button
           type="button"
@@ -199,21 +229,66 @@ export default function CreativeMachineMonitor({
     </nav>
   ) : null;
 
+  const personalNote =
+    profile.handle === 'dessi' ? (
+      <div className="mt-4 max-w-xl text-sm leading-6 text-white/75">
+        <p>
+          I’m curious about how people and machines learn together. When should an agent stop and
+          ask a person?
+        </p>
+        <details className="mt-2">
+          <summary className="cursor-pointer py-2 text-xs font-semibold text-sky-200">
+            About me and how I think
+          </summary>
+          <p className="mt-2">
+            I studied philosophy and human rights before working in data and AI. I keep coming back
+            to two questions. How do we know something is true? Who gets to decide what happens
+            next?
+          </p>
+          <p className="mt-3">
+            “A human becoming a machine that can imagine” is my playful way of describing this
+            desktop. In{' '}
+            <a
+              className="monitor-citation underline underline-offset-4"
+              href="https://www.gregegan.net/PERMUTATION/Permutation.html"
+              target="_blank"
+              rel="noreferrer"
+            >
+              Greg Egan’s <cite>Permutation City</cite>
+            </a>
+            , patterns take on a life of their own. Here you can follow the connections between my
+            questions and the things I build.
+          </p>
+          <a
+            className="inline-flex min-h-11 items-center text-sky-200 underline underline-offset-4"
+            href={`/@${profile.handle}/network?path=data-to-agents`}
+          >
+            How did I move from data work to agent systems? →
+          </a>
+        </details>
+      </div>
+    ) : null;
+
   const modeSelector = (
     <div className="monitor-processes mt-8 border-t border-white/14">
-      <p className="py-3 font-mono text-[9px] tracking-[0.16em] text-white/38 uppercase">
+      <p className="py-3 font-mono text-[9px] tracking-[0.16em] text-white/60 uppercase">
         {!controlsReady
           ? 'Loading process controls…'
           : compact
             ? 'Select a process'
-            : 'One pattern substrate / select a process / keys 1-3'}
+            : 'Choose a process / keys 1–3'}
       </p>
       <div
         role="group"
         aria-label="Creative processes"
         aria-busy={!controlsReady}
-        className="grid border-t border-white/10 sm:grid-cols-3"
+        className="relative grid grid-cols-3 border-t border-white/10"
       >
+        <span
+          aria-hidden="true"
+          className="monitor-indicator pointer-events-none absolute bottom-0 h-px w-1/3 bg-sky-300"
+          style={{ transform: `translateX(${MODE_ORDER.indexOf(mode) * 100}%)` }}
+        />
         {MODE_ORDER.map((modeId) => {
           const item = MODES[modeId];
           const isActive = modeId === mode;
@@ -223,15 +298,22 @@ export default function CreativeMachineMonitor({
               type="button"
               disabled={!controlsReady}
               aria-pressed={isActive}
-              onClick={() => setMode(modeId)}
-              className={`group flex min-h-14 items-center gap-3 border-b border-white/10 py-3 text-left transition disabled:cursor-wait disabled:opacity-50 sm:border-r sm:px-3 sm:last:border-r-0 ${
+              onClick={() => {
+                setMode(modeId);
+                // A tap at the bottom of a phone screen must reveal its answer.
+                if (compact)
+                  requestAnimationFrame(() =>
+                    explanation.current?.scrollIntoView({ block: 'nearest' })
+                  );
+              }}
+              className={`group flex min-h-14 items-center justify-center gap-1.5 sm:gap-3 border-b border-white/10 py-3 text-left transition disabled:cursor-wait disabled:opacity-50 sm:border-r sm:px-3 sm:last:border-r-0 ${
                 isActive
                   ? 'bg-sky-300/[0.08] text-white'
-                  : 'text-white/45 hover:bg-white/[0.03] hover:text-white/75'
+                  : 'text-white/65 hover:bg-white/[0.03] hover:text-white/75'
               }`}
             >
               <span
-                className={`font-mono text-[9px] ${isActive ? 'text-sky-300' : 'text-white/28'}`}
+                className={`font-mono text-[9px] ${isActive ? 'text-sky-300' : 'text-white/55'}`}
               >
                 {item.index}
               </span>
@@ -244,24 +326,36 @@ export default function CreativeMachineMonitor({
   );
   const command = (
     <div
+      ref={explanation}
       className="monitor-command mt-5 min-h-[7.5rem] border-l border-sky-300/45 pl-4"
       aria-live="polite"
     >
-      <p className="font-mono text-[10px] text-sky-200">
+      {example ? (
+        <div className="mb-4">
+          <a
+            className="text-xs font-semibold text-sky-200 underline underline-offset-4"
+            href={`/@${profile.handle}/onesuite-programmatic`}
+          >
+            OneSuite · Fictional example →
+          </a>
+          <p className="mt-2 text-sm leading-6 text-white/85">{example.text}</p>
+        </div>
+      ) : null}
+      <p className="monitor-prompt font-mono text-[10px] text-sky-200">
         {profile.handle}@dg-os:~$ {activeMode.command}
       </p>
       <p className="mt-3 max-w-lg text-sm leading-6 text-white/68">{activeMode.description}</p>
-      <dl className="mt-3 grid grid-cols-3 gap-3 font-mono text-[8px] uppercase sm:text-[9px]">
+      <dl className="mt-3 grid grid-cols-3 gap-3 font-mono text-[10px] uppercase sm:text-[9px]">
         <div>
-          <dt className="text-white/28">Input</dt>
+          <dt className="text-white/55">Input</dt>
           <dd className="mt-1 text-white/58">{activeMode.input}</dd>
         </div>
         <div>
-          <dt className="text-white/28">Process</dt>
+          <dt className="text-white/55">Process</dt>
           <dd className="mt-1 text-white/58">{activeMode.process}</dd>
         </div>
         <div>
-          <dt className="text-white/28">Output</dt>
+          <dt className="text-white/55">Output</dt>
           <dd className="mt-1 text-white/58">{activeMode.output}</dd>
         </div>
       </dl>
@@ -269,8 +363,8 @@ export default function CreativeMachineMonitor({
   );
   const figure = (
     <figure className="monitor-figure monitor-enter monitor-enter-visual relative mx-auto w-full max-w-[760px]">
-      <div className="flex items-center justify-between border-b border-white/12 pb-2 font-mono text-[8px] tracking-[0.15em] uppercase">
-        <span className="text-white/35">Cortex / pattern field</span>
+      <div className="flex items-center justify-between border-b border-white/12 pb-2 font-mono text-[10px] tracking-[0.15em] uppercase">
+        <span className="text-white/60">Cortex / pattern field</span>
         <span className="text-sky-200">Mode: {activeMode.label}</span>
       </div>
       <div className="monitor-cortex-canvas relative aspect-[1.2/1] min-h-[300px] overflow-hidden">
@@ -338,9 +432,20 @@ export default function CreativeMachineMonitor({
               </g>
             );
           })}
+          {highlighted && (
+            <circle
+              className="monitor-highlight"
+              cx={highlighted.x}
+              cy={highlighted.y}
+              r="12"
+              fill="none"
+              stroke="#bae6fd"
+              strokeWidth="1.5"
+            />
+          )}
         </svg>
       </div>
-      <figcaption className="grid grid-cols-2 border-t border-white/12 font-mono text-[8px] uppercase sm:grid-cols-4">
+      <figcaption className="grid grid-cols-2 border-t border-white/12 font-mono text-[10px] uppercase sm:grid-cols-4">
         {BOOT_LINES.map(([index, label, value], lineIndex) => (
           <div
             key={index}
@@ -349,7 +454,7 @@ export default function CreativeMachineMonitor({
             }`}
           >
             <span className="text-sky-300">{index}</span>
-            <p className="mt-1 text-white/35">{label}</p>
+            <p className="mt-1 text-white/60">{label}</p>
             <p className="mt-0.5 text-white/68">{value}</p>
           </div>
         ))}
@@ -369,8 +474,8 @@ export default function CreativeMachineMonitor({
         .is-compact .monitor-processes button { gap: .5rem; padding: .75rem .5rem; min-height: 3rem; }
         .is-compact .monitor-processes > p { font-size: 10px; }
         .is-compact .monitor-command { min-height: 0; margin-top: 1rem; }
-        .is-compact .monitor-command > p:first-child { display: none; }
-        .is-compact .monitor-command > p:nth-child(2) { margin-top: 0; }
+        .is-compact .monitor-prompt { display: none; }
+        .is-compact .monitor-prompt + p { margin-top: 0; }
         .is-compact .monitor-command dl { font-size: 10px; }
         .creative-monitor {
           scrollbar-width: none;
@@ -421,7 +526,7 @@ export default function CreativeMachineMonitor({
           stroke-width: 1.25;
         }
         .monitor-node {
-          opacity: 0.45;
+          opacity: 0.66;
           transition: opacity 320ms ease;
         }
         .monitor-node.is-active {
@@ -445,7 +550,7 @@ export default function CreativeMachineMonitor({
         .monitor-node-label {
           fill: rgba(226, 232, 240, 0.58);
           font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
-          font-size: 8px;
+          font-size: 11px;
           letter-spacing: 0.12em;
         }
         .monitor-node.is-active .monitor-node-label {
@@ -546,6 +651,18 @@ export default function CreativeMachineMonitor({
         .creative-monitor.is-embedded figure {
           max-width: min(640px, 54cqw);
         }
+        @container creative-monitor (min-width: 921px) and (min-height: 390px) {
+          .creative-monitor.is-embedded .monitor-figure {
+            position: sticky;
+            align-self: start;
+            top: 1rem;
+          }
+          .creative-monitor.is-embedded .monitor-cortex-canvas {
+            aspect-ratio: auto;
+            height: clamp(250px, calc(100cqh - 8.5rem), 510px);
+            min-height: 0;
+          }
+        }
         @container creative-monitor (max-width: 920px) {
           .creative-monitor.is-embedded .monitor-status {
             display: none;
@@ -593,7 +710,12 @@ export default function CreativeMachineMonitor({
             min-height: 250px;
           }
         }
+        @media (prefers-reduced-motion: no-preference) {
+          .monitor-indicator { transition: transform 260ms ease-out; }
+          .monitor-highlight { transition: cx 260ms ease-out, cy 260ms ease-out; }
+        }
         @media (prefers-reduced-motion: reduce) {
+          .monitor-edge, .monitor-node, .monitor-node-point, .monitor-node-label, .monitor-processes button { transition: none !important; }
           .monitor-enter,
           .monitor-orbit,
           .monitor-scan,
@@ -644,10 +766,10 @@ export default function CreativeMachineMonitor({
             ) : null}
           </nav>
         ) : null}
-        <p className="mt-4 text-xs text-white/55">A human becoming a machine that can imagine.</p>
-        {figure}
+        {personalNote}
         {modeSelector}
         {command}
+        {figure}
         {styles}
       </section>
     );
@@ -674,26 +796,26 @@ export default function CreativeMachineMonitor({
           </div>
           <dl className="monitor-status hidden items-center gap-7 font-mono text-[9px] uppercase lg:flex">
             <div className="flex gap-2">
-              <dt className="text-white/35">State</dt>
+              <dt className="text-white/60">State</dt>
               <dd className="text-white/75">Learning</dd>
             </div>
             <div className="flex gap-2">
-              <dt className="text-white/35">Control</dt>
+              <dt className="text-white/60">Control</dt>
               <dd className="text-sky-200">Human present</dd>
             </div>
             <div className="flex gap-2">
-              <dt className="text-white/35">Memory</dt>
+              <dt className="text-white/60">Memory</dt>
               <dd className="text-white/75">Reviewed</dd>
             </div>
           </dl>
-          <span className="monitor-live font-mono text-[9px] text-white/35 lg:hidden">
+          <span className="monitor-live font-mono text-[9px] text-white/60 lg:hidden">
             LIVE / 00
           </span>
         </header>
 
         <div className="monitor-layout grid flex-1 items-center gap-8 py-8 lg:grid-cols-[minmax(0,0.82fr)_minmax(480px,1.18fr)] lg:gap-10 xl:gap-16">
           <div className="monitor-copy monitor-enter monitor-enter-delay relative z-10 max-w-2xl">
-            <p className="font-mono text-[9px] tracking-[0.18em] text-white/45 uppercase">
+            <p className="text-sm font-semibold tracking-wide text-sky-100">
               {profile.identity.displayName} / {profile.identity.role}
             </p>
             <h1
@@ -714,9 +836,7 @@ export default function CreativeMachineMonitor({
                 View experience and CV <span aria-hidden="true">→</span>
               </a>
             ) : null}
-            <p className="mt-3 text-xs text-white/55">
-              A human becoming a machine that can imagine.
-            </p>
+            {personalNote}
 
             {modeSelector}
 
@@ -728,7 +848,7 @@ export default function CreativeMachineMonitor({
 
         <footer className="monitor-footer monitor-enter monitor-enter-footer grid gap-5 border-t border-white/14 pt-4 lg:grid-cols-[minmax(0,1fr)_auto] lg:items-end">
           <div>
-            <p className="font-mono text-[8px] tracking-[0.16em] text-white/35 uppercase">
+            <p className="font-mono text-[10px] tracking-[0.16em] text-white/60 uppercase">
               Constructive loop / continuous
             </p>
             <ol className="mt-3 flex flex-wrap items-center gap-x-2 gap-y-2">
@@ -736,7 +856,7 @@ export default function CreativeMachineMonitor({
                 <li
                   key={step}
                   className={`flex items-center gap-2 font-mono text-[9px] uppercase transition ${
-                    index === activeLoopStep ? 'text-sky-200' : 'text-white/38'
+                    index === activeLoopStep ? 'text-sky-200' : 'text-white/60'
                   }`}
                 >
                   <span>{String(index + 1).padStart(2, '0')}</span>
@@ -749,18 +869,6 @@ export default function CreativeMachineMonitor({
                 </li>
               ))}
             </ol>
-            <p className="mt-3 max-w-2xl text-[10px] leading-4 text-white/34">
-              Conceptual lens:{' '}
-              <a
-                className="monitor-citation"
-                href="https://www.gregegan.net/PERMUTATION/Permutation.html"
-                target="_blank"
-                rel="noreferrer"
-              >
-                Greg Egan’s <cite>Permutation City</cite>
-              </a>
-              . Pattern is a design metaphor; Dessi remains the author and reviewer.
-            </p>
           </div>
           <nav className="flex flex-wrap gap-x-6 gap-y-2 text-xs" aria-label="Monitor destinations">
             <a className="monitor-link" href="/desktop">

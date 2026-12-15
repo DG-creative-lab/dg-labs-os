@@ -1,5 +1,6 @@
 ---
 interface Props {
+  publicEmail: string;
   subtitle: string;
   selectedWorkPath: string;
   contribution: string;
@@ -12,6 +13,7 @@ interface Props {
   embedded?: boolean;
 }
 const {
+  publicEmail,
   subtitle,
   selectedWorkPath,
   contribution,
@@ -129,6 +131,46 @@ const prefix = embedded ? 'browser-commerce' : 'commerce';
     </div>
   </section>
 
+  <section class="commerce-story commerce-example">
+    <p class="commerce-kicker">TV comparison / 4 December 2026</p>
+    <div>
+      <h2>“Can it arrive by Friday?”</h2>
+      <p>
+        We gave ChatGPT two versions of the same information about a 55-inch Samsung TV. Using the
+        same source notes in fresh conversations, we asked about daytime glare, delivery to London
+        by Friday and free collection if the buyer changed their mind.
+      </p>
+      <p>
+        We recorded six responses, one pair per question. Both answers about glare kept the
+        manufacturer’s qualifications. Neither delivery answer identified a seller with stock who
+        could meet the deadline. Samsung’s returns policy couldn’t tell us what another retailer
+        would charge for collection.
+      </p>
+      <p>
+        None of the three pairs had evidence for all five stages. We couldn’t tell whether the
+        rewrite helped. Before testing another version, we needed a specific seller’s offer,
+        delivery commitment and return terms.
+      </p>
+    </div>
+  </section>
+
+  <section class="commerce-story">
+    <p class="commerce-kicker">How we assessed the answers</p>
+    <div>
+      <h2>Where did the evidence run out?</h2>
+      <p>
+        Could the assistant reach the source? Did it describe the right product? Did the product
+        meet the buyer’s constraints? Could the assistant verify an offer? Could the buyer take the
+        next step?
+      </p>
+      <p>
+        We supplied the notes and asked the assistant to avoid browsing or buying. That left page
+        access unknown and the next step unobserved. The report keeps those gaps visible so a
+        reviewer can see why the comparison was inconclusive.
+      </p>
+    </div>
+  </section>
+
   <section class="commerce-learning" id={`${prefix}-learning-flow`}>
     <p class="commerce-kicker">The agentic flow</p>
     <h2>Find a gap. Test an idea.<br /><em>Carry the learning forward.</em></h2>
@@ -178,46 +220,6 @@ const prefix = embedded ? 'browser-commerce' : 'commerce';
         </div>
       </li>
     </ol>
-  </section>
-
-  <section class="commerce-story commerce-example">
-    <p class="commerce-kicker">TV comparison / 4 December 2026</p>
-    <div>
-      <h2>“Can it arrive by Friday?”</h2>
-      <p>
-        We gave ChatGPT two versions of the same information about a 55-inch Samsung TV. Using the
-        same source notes in fresh conversations, we asked about daytime glare, delivery to London
-        by Friday and free collection if the buyer changed their mind.
-      </p>
-      <p>
-        We recorded six responses, one pair per question. Both answers about glare kept the
-        manufacturer’s qualifications. Neither delivery answer identified a seller with stock who
-        could meet the deadline. Samsung’s returns policy couldn’t tell us what another retailer
-        would charge for collection.
-      </p>
-      <p>
-        None of the three pairs had evidence for all five stages. We couldn’t tell whether the
-        rewrite helped. Before testing another version, we needed a specific seller’s offer,
-        delivery commitment and return terms.
-      </p>
-    </div>
-  </section>
-
-  <section class="commerce-story">
-    <p class="commerce-kicker">How we assessed the answers</p>
-    <div>
-      <h2>Where did the evidence run out?</h2>
-      <p>
-        Could the assistant reach the source? Did it describe the right product? Did the product
-        meet the buyer’s constraints? Could the assistant verify an offer? Could the buyer take the
-        next step?
-      </p>
-      <p>
-        We supplied the notes and asked the assistant to avoid browsing or buying. That left page
-        access unknown and the next step unobserved. The report keeps those gaps visible so a
-        reviewer can see why the comparison was inconclusive.
-      </p>
-    </div>
   </section>
 
   <section class="commerce-details">
@@ -290,6 +292,11 @@ const prefix = embedded ? 'browser-commerce' : 'commerce';
 
   <footer class="commerce-footer">
     <p class="commerce-kicker">Dessi Georgieva / AI Systems Engineer</p>
+    <a href="/@dessi/evolution#change-agent-runtime">What changed in this project →</a>
     <a href={selectedWorkPath}>Back to Selected work <span aria-hidden="true">→</span></a>
+    <a
+      class="case-text-link inline-flex min-h-11 items-center underline underline-offset-4"
+      href={`mailto:${publicEmail}`}>Contact Dessi ↗</a
+    >
   </footer>
 </Surface>
