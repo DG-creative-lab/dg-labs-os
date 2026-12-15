@@ -67,6 +67,14 @@ describe('OneSuite case and published profile interaction', () => {
     );
     expect(commerce.sources.repository).toBe(commerce.work.links.repo);
     expect(commerce.sources.article).toBe(commerce.work.links.article);
+    expect(commerce.sources.records.map(({ url }) => url)).toEqual([
+      expect.stringMatching(/\/docs\/merchant-diagnostic-pilot\.md#/),
+      expect.stringMatching(/\/docs\/debug\/2026-12-13-saved-run-acceptance\.md#/),
+    ]);
+    for (const record of commerce.sources.records) {
+      expect(commerce.application.evidence).toContain(record);
+      expect(record.url.startsWith(`${commerce.sources.repository}/blob/`)).toBe(true);
+    }
   });
 
   it('server-renders the complete fictional example with locked approval controls', () => {

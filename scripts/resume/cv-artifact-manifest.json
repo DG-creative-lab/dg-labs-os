@@ -6,7 +6,7 @@
       "variantId": "general",
       "publicStem": "Dessi_Georgieva_CV",
       "sourceKind": "profile-resume",
-      "sourceSha256": "1364b7bc61b0e223c6fefdc58b77b7824a7ed74c905a24e9c8774cf56ca9138c",
+      "sourceSha256": "ade85a6bb7593800b1688238b9772d363b2529ee6af2b852477f2c08f01947ef",
       "approval": {
         "projectionVersion": 6,
         "resumeVersion": 10,
@@ -17,9 +17,9 @@
         "sourcePolicy": "Resume v10 includes only owner-reviewed public Profile, Workbench, and Evidence records selected in this module. Private and employer-confidential source material is excluded."
       },
       "files": {
-        "markdown": "1364b7bc61b0e223c6fefdc58b77b7824a7ed74c905a24e9c8774cf56ca9138c",
-        "docx": "74c7e74dc6ed2f70fdd11bc42c88186adb81f7deda4ddf9055f74ee089be73e7",
-        "pdf": "054e443087fc24b30c1bfce813540705154c7642a9da7c71c0d731a935c6b5b0"
+        "markdown": "ade85a6bb7593800b1688238b9772d363b2529ee6af2b852477f2c08f01947ef",
+        "docx": "1be711200007218679467e68008ee34264b8b78d17f3aef568411db05aef0da5",
+        "pdf": "5209d17cee0f48e8764d673d4b09f6f205f09ff72cc03898e8d13eb12b0a50d0"
       }
     },
     {
@@ -27,12 +27,12 @@
       "variantId": "openai-codex",
       "publicStem": "Dessi_Georgieva_OpenAI_Codex_CV",
       "sourceKind": "markdown",
-      "sourceSha256": "e6f8a46eea078da786380d49b1624523acb37da7acac8ceb2808918360eed0a6",
+      "sourceSha256": "fea19f7a495c0b338a083589cd1197db073167295a35f053a8967b0b2823152a",
       "approval": null,
       "files": {
-        "markdown": "e6f8a46eea078da786380d49b1624523acb37da7acac8ceb2808918360eed0a6",
-        "docx": "46dd87beb3b9e9b9d48151991c156fe52de3a407df70321ddb456b1212479a83",
-        "pdf": "2d1fe42f59145367467387b1afa0bcced999d1ca09f456bb07536dd61e008447"
+        "markdown": "fea19f7a495c0b338a083589cd1197db073167295a35f053a8967b0b2823152a",
+        "docx": "a063abb058237b783f050a8be3a0bc3cdb7c18f6a8628f07768dc92dd17e9315",
+        "pdf": "dd5b3eb9f4ca91e18e893982d16797b4105359074e3cf526497657bd7da54191"
       }
     }
   ]

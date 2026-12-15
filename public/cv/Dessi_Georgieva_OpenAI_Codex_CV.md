@@ -55,10 +55,10 @@ I build production AI systems with scoped tools, human approvals, and evaluation
 
 ### Agent execution, policy, and recovery
 
-**Agentic Commerce Learning Loop** · Product readiness, discovery and supervised learning · [Public repository](https://github.com/ai-knowledge-hub/deep-dive-analysis-agentic-commerce-augmentation)
+**Agentic Commerce Learning Loop** · Supervised experiments and recovery · [Public repository](https://github.com/ai-knowledge-hub/deep-dive-analysis-agentic-commerce-augmentation)
 
-- I built Agentic Commerce to check product readiness and compare descriptions against shopper needs, keeping simulated comparisons and external observations distinct.
-- I designed a learning loop that uses previous results to inform later descriptions and shopping questions, with scoped tools, human approval and recovery controls.
+- I designed the workflow behind Scout, a commerce assistant. Operators review the experiment plan, approve each action and trace results to the evidence.
+- The system can resume eligible work from checkpoints. In one saved experiment, it verified all nine actions from receipts without repeating paid requests.
 
 ### Identity, delegated authority, and bounded execution
 

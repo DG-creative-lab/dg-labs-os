@@ -2,10 +2,15 @@
 id: 'project-agentic-commerce'
 type: 'project'
 title: 'Agentic Commerce Learning Loop'
-tags: ['project', 'flagship', 'bayesian', 'learning-systems', 'multi-tenant', 'commerce', 'agents']
+tags: ['project', 'flagship', 'scout', 'learning-systems', 'multi-tenant', 'commerce', 'agents']
 confidence: 'verified'
-sources: ['https://github.com/ai-knowledge-hub/deep-dive-analysis-agentic-commerce-augmentation']
-last_verified: '2026-12-04'
+sources:
+  [
+    'https://github.com/ai-knowledge-hub/deep-dive-analysis-agentic-commerce-augmentation',
+    'https://github.com/ai-knowledge-hub/deep-dive-analysis-agentic-commerce-augmentation/blob/349959592a87a95b8719b4926f437aa0bd2c3d85/docs/merchant-diagnostic-pilot.md#L91-L137',
+    'https://github.com/ai-knowledge-hub/deep-dive-analysis-agentic-commerce-augmentation/blob/349959592a87a95b8719b4926f437aa0bd2c3d85/docs/debug/2026-12-13-saved-run-acceptance.md#L7-L65',
+  ]
+last_verified: '2026-12-15'
 related:
   [
     'experience-publicis-engineering',
@@ -22,7 +27,7 @@ related:
 
 ## System Shape
 
-The platform contains two connected systems: a commerce optimisation and evidence-learning engine, and a governed agent execution control plane. Together they move from an objective through evidence acquisition, bounded execution, observation, belief revision, memory, and operator review.
+Scout is the commerce assistant in Agentic Commerce. It helps teams decide when to rewrite product information and when to seek missing evidence from a seller. Dessi designed the workspace, experiment system, learning loop and supervised agent workflow.
 
 ## Architecture
 
@@ -32,7 +37,9 @@ Synthetic validation, observed outcomes, and imported evidence remain different 
 
 ### Practitioner Workflow
 
-A team sets a product objective, reviews an experiment and separately approves actions. The app checks product information and discovery readiness, compares descriptions against shopping questions, and carries evidence into later variants and question generation. Optional read-only UCP catalog search and ACP feed retrieval distinguish live sources from local product metadata. Cart, checkout, payment execution and Business Agents for Leads are outside this implemented workflow.
+Scout proposes a plan for an existing experiment. Operators select variants, approve actions separately and review results in the saved conversation. Earlier results inform later descriptions and shopping questions. Optional read-only UCP catalogue search and ACP feed retrieval distinguish live sources from local metadata. A local record can pass every readiness check without establishing live access. Cart, checkout, payment execution and Business Agents for Leads are outside this workflow.
+
+Reviewers compare two descriptions using the same buyer tasks and source notes. They record prompts, responses, conditions and findings for five stages — source access, product accuracy, buyer fit, offer verification and the next step. Saving a diagnostic alone cannot update beliefs, approve work or publish changes.
 
 ### Multi-Tenant Isolation
 
@@ -42,13 +49,15 @@ The domain model scopes learning and operational state across client, brand, pro
 
 The critical decision is to close the loop without collapsing its stages. A model may propose a plan, but policy admits tools and effects. Receipts record execution. Observations update evidence and beliefs. Memory is quality-gated. Human approval controls consequential transitions and future harness changes.
 
-## Development History
+## What the December 2026 checks established
 
-An earlier reviewed repository checkpoint passed 413 tests with 1 skipped test. Architecture, safety, and security traceability checks also passed at that checkpoint. These are historical results, not a current test count or evidence of production-scale traffic, commercial uplift, or autonomous parallel-agent readiness.
+**4 December, TV comparison.** Six ChatGPT responses covered three paired questions about a 55-inch Samsung TV — glare, delivery to London by Friday and free collection after a change of mind. Both versions preserved the manufacturer’s qualifications about glare. Neither established seller-specific stock, delivery or collection terms. The next step was to obtain a seller’s offer and policies. The exercise used supplied notes and assisted grading. No merchant participated. None of the three pairs had complete evidence across all five stages. The effect of rewriting remained unknown.
+
+**13 December, separate saved simulation.** A reviewer reopened a database copy using a test identity. The system verified receipts for all nine actions and displayed reported charges for ten requests without repeating paid work. This review did not produce the TV responses or establish a total invoice. Operators can resume eligible steps from checkpoints after reconciliation. Expired approvals require a fresh decision.
 
 ## Current Boundary
 
-The current safe envelope supports supervised or bounded sequential work, read-only protocol intelligence, synthetic and observed validation, and scoped belief and memory adaptation. Dynamic workflows, parallel subagents, transaction-grade external effects, and automatic harness refinement remain future capability tiers.
+The runtime executes approved actions sequentially. Dynamic workflows and parallel subagents remain planned. The TV comparison and saved simulation establish neither organic discovery nor commercial uplift. Independent validation and merchant adoption remain open questions.
 
 ## Technical Stack
 

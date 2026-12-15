@@ -29,9 +29,9 @@ export const agenticCommerceCase = {
   path: '/@dessi/agentic-commerce',
   title: 'Can a shopping agent find and understand your product?',
   subtitle:
-    'A supervised learning workspace for improving product information in agentic commerce.',
+    'When should a team rewrite the description, and when does it need evidence from the seller?',
   description:
-    'Dessi Georgieva’s Agentic Commerce case: checking product readiness, comparing descriptions, and carrying evidence into the next recommendation.',
+    'Dessi Georgieva designed Scout’s supervised workflow. See how six responses about a TV exposed gaps in the evidence for stock, delivery and returns.',
 } as const;
 
 export const learningFoundryCase = {
@@ -80,7 +80,11 @@ export function resolveAgenticCommerceCase() {
     profile,
     work,
     application,
-    sources: { repository: work.links.repo, article: work.links.article },
+    sources: {
+      repository: work.links.repo,
+      article: work.links.article,
+      records: application.evidence.filter((link) => link.url !== work.links.repo),
+    },
   };
 }
 

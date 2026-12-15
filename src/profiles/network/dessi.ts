@@ -300,18 +300,19 @@ const networkNodes: readonly NetworkNode[] = [
     id: 'system-agentic-commerce',
     kind: 'System',
     title: 'Agentic Commerce',
-    subtitle: 'Product readiness, discovery and supervised learning',
+    subtitle: 'Scout and supervised product experiments',
     period: '2024–Present',
     evidence: 'Public artifact',
     evidenceConfidence: 'verified',
     evidenceVisibility: 'public',
-    provenance: 'Public repository with implementation, tests, and technical writing.',
+    provenance:
+      'Public repository with a paired TV comparison and a separate saved experiment review.',
     boundary:
-      'Active public system; simulated comparisons and external observations remain distinct. Commercial impact is not established.',
-    tags: ['agentic commerce', 'learning loops', 'multi-tenant', 'validation'],
+      'The TV comparison used supplied notes. The saved experiment was a simulation. Commercial impact remains unmeasured.',
+    tags: ['agentic commerce', 'Scout', 'learning loops', 'multi-tenant', 'validation'],
     bullets: [
-      'Checks product readiness and compares descriptions against shopper needs.',
-      'Uses previous evidence in later experiments, with scoped tools, approval and recovery controls.',
+      'Compares answers to buyer questions and flags missing seller evidence for stock, delivery and returns.',
+      'Operators approve each action and can verify completed work from receipts before deciding what to test next.',
     ],
     map: { column: 2, row: 4 },
     links: {
@@ -726,7 +727,7 @@ const networkRelationships: readonly NetworkRelationship[] = [
     to: 'system-agentic-commerce',
     relation: 'applied in',
     evidence:
-      'Tests and receipts distinguish simulation, observation, replay, recovery, and policy.',
+      'Paired responses show what the assistant could verify. Execution receipts show which actions finished.',
     confidence: 'direct',
     evidenceVisibility: 'public',
   },
@@ -988,7 +989,7 @@ const networkPaths: readonly NetworkPath[] = [
     id: 'commerce-credibility',
     question: 'What makes the agentic-commerce work credible?',
     answer:
-      'The active public system connects product-readiness checks, repeatable experiments and learning with explicit approvals, tests and inspectable evidence.',
+      'Six responses to three TV buying questions exposed missing seller evidence. In a separate simulation, the system verified all nine actions from receipts without repeating paid requests.',
     nodeIds: [
       'career-ai-systems',
       'practice-learning-loops',
@@ -1035,7 +1036,7 @@ export const dessiNetworkModule = definePublicNetworkModule({
   profileId: dessiProfileProjection.profileId,
   handle: dessiProfileProjection.handle,
   projectionVersion: dessiProfileProjection.projectionVersion,
-  networkVersion: 7,
+  networkVersion: 8,
   status: 'published',
   title: 'System Map',
   description:
@@ -1045,8 +1046,8 @@ export const dessiNetworkModule = definePublicNetworkModule({
   paths: networkPaths,
   publication: {
     approvedBy: 'owner',
-    reviewedAt: '2026-12-04T00:00:00Z',
-    publishedAt: '2026-12-04T00:00:00Z',
+    reviewedAt: '2026-12-15T00:00:00Z',
+    publishedAt: '2026-12-15T00:00:00Z',
     privateSourcesExcluded: true,
     sourcePolicy:
       'Only owner-reviewed relationships, bounded claims, and public descriptions may enter this module. Raw private evidence remains excluded.',
