@@ -109,4 +109,8 @@ const featureTitleId = embedded ? 'browser-onesuite-work-title' : 'onesuite-work
       > Revise
     </p>
   </section>
+  <footer class="work-nav mt-8 flex-wrap border-t border-white/15 pt-4">
+    <a href={`/@${profile.handle}/workbench`}>Browse all projects in Workbench →</a>
+    <a href={`mailto:${profile.contact.publicEmail}`}>Contact {profile.identity.preferredName} ↗</a>
+  </footer>
 </Surface>

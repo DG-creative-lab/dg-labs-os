@@ -23,7 +23,7 @@ Dessi designs the architecture around agents: the objects they can access, the a
 
 ### System Architecture
 
-Agentic Commerce combines an evidence-learning engine with a governed execution control plane. Gateplane contributes identity, delegated grants, parameter-bound approvals, scoped workspaces, declared outputs, and publication gates. The wider Human Systems Platform separates private observation, shared learning, reviewed public projection, and planned organisational context into distinct authority planes.
+Agentic Commerce combines an evidence-learning engine with a governed execution control plane. Separately, Gateplane is an independent beta with private source. Its guided example separates approval of a fixed summarisation request from publication of its output. The optional sandbox still needs full hosted validation. The wider Human Systems Platform separates private observation, shared learning, reviewed public projection, and planned organisational context into distinct authority planes.
 
 ### Skill & Capability Design
 

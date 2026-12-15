@@ -21,6 +21,8 @@ not a current source of truth.
 
 ## Active product documents
 
+The [visitor experience issue map](./VISITOR_EXPERIENCE.md) tracks navigation, reading and project evidence improvements.
+
 | Document                                                                           | Purpose                                                             | Status                  |
 | ---------------------------------------------------------------------------------- | ------------------------------------------------------------------- | ----------------------- |
 | [`DG_OS_PRODUCT_ROADMAP.md`](./DG_OS_PRODUCT_ROADMAP.md)                           | Product purpose, phases, gates, measures and current build          | Living                  |

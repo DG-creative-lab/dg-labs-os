@@ -7,6 +7,7 @@ import LearningFoundryCase from '../../src/components/cases/LearningFoundryCase'
 import {
   onesuiteProgrammaticCase as study,
   agenticCommerceCase,
+  dessiSystemStudies,
   resolveAgenticCommerceCase,
   learningFoundryCase,
   resolveLearningFoundryCase,
@@ -33,6 +34,14 @@ describe('OneSuite case and published profile interaction', () => {
     const html = render('dessi');
     expect(html.split(`href="${study.path}"`)).toHaveLength(2);
     expect(html).toContain('Read case study');
+    for (const [workId, caseId] of dessiSystemStudies) {
+      expect(activeProfileModules.workbench.items.some((item) => item.id === workId)).toBe(true);
+      expect(
+        activeProfileModules.evidenceEvolution.caseStudies.some((item) => item.id === caseId)
+      ).toBe(true);
+      expect(html).toContain(`href="/systems#case-${caseId}"`);
+      expect(render('another-profile')).not.toContain(`/systems#case-${caseId}`);
+    }
     expect(render('another-profile')).not.toContain(study.path);
     expect(html.split(`href="${agenticCommerceCase.path}"`)).toHaveLength(2);
     expect(render('another-profile')).not.toContain(agenticCommerceCase.path);

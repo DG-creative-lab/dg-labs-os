@@ -18,20 +18,20 @@ const reviewedDate = new Intl.DateTimeFormat('en-GB', {
 const modules = [
   {
     index: '01',
-    label: 'Resume',
-    description: 'Enterprise experience, technical focus, and downloadable CV.',
+    label: 'CV',
+    description: 'Experience, skills and downloadable formats.',
     href: `/@${profile.handle}/resume`,
   },
   {
     index: '02',
     label: 'Workbench',
-    description: 'Explore production engineering and independent systems.',
+    description: 'All projects, tools and technical details.',
     href: `/@${profile.handle}/workbench`,
   },
   {
     index: '03',
     label: 'Evidence & Evolution',
-    description: 'Reviewed claims, boundaries, questions, and revisions.',
+    description: 'What changed, why it changed and what remains open.',
     href: `/@${profile.handle}/evolution`,
   },
   {
@@ -114,25 +114,6 @@ const modules = [
       ) : null
     }
   </section>
-
-  <details class="group mb-8 border-y border-white/15 py-4">
-    <summary
-      class="flex min-h-11 cursor-pointer list-none items-center justify-between text-sm font-semibold"
-    >
-      About {profile.identity.possessiveName} practice <span
-        class="text-sky-300 group-open:rotate-45"
-        aria-hidden="true">+</span
-      >
-    </summary>
-    <p class="mt-4 text-xs leading-5 text-white/55">
-      Conceptual lens: <a
-        class="text-sky-200 underline underline-offset-4"
-        href="https://www.gregegan.net/PERMUTATION/Permutation.html"
-        target="_blank"
-        rel="noreferrer">Greg Egan’s <cite>Permutation City</cite></a
-      >. Pattern is a design metaphor; {profile.identity.preferredName} remains the author and reviewer.
-    </p>
-  </details>
 
   <section class="border-t border-white/15 pt-6" aria-labelledby="public-links-title">
     <h2 id="public-links-title" class="text-xs font-semibold uppercase tracking-[0.15em]">

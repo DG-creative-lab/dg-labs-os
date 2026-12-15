@@ -45,8 +45,8 @@ export default function OneSuiteCase({
             <span>Supported by internal US agency teams</span>
           </p>
           <p>
-            <strong>≥3 days per onboarding cycle</strong>
-            <span>Cross-team coordination removed by configuration-driven onboarding</span>
+            <strong>At least 3 days saved per onboarding cycle</strong>
+            <span>Less cross-team coordination through configuration-driven onboarding</span>
           </p>
         </div>
       </section>

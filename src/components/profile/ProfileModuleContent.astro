@@ -66,6 +66,7 @@ const { profile, moduleId, modules, network, writing, cv, resume, compact = fals
         nodes={network.nodes}
         ideas={network.relationships}
         paths={network.paths}
+        initialPathId={Astro.url.searchParams.get('path')}
         initialView={compact ? 'INDEX' : 'MAP'}
         compact={compact}
       />

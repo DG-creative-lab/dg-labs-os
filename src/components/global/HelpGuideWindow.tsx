@@ -34,7 +34,7 @@ const TOPICS: Record<
           'Workbench lists enterprise work, independent systems, and agents in active development.',
           'System Map: curated relationships between career experience, engineering practices, systems, and public evidence.',
           'Profile Agent: ask questions about the public profile, inspect supporting evidence, or open the advanced terminal.',
-          'Resume: canonical profile module with local downloadable formats.',
+          'CV with work history and downloadable formats.',
           'Technical Writing features research and analysis from the independent AI Knowledge Hub, including revised editions of Dessi’s earlier articles.',
         ],
       },
@@ -51,7 +51,7 @@ const TOPICS: Record<
         bullets: [
           'Start in Workbench for the strongest engineering and platform overview.',
           'Open System Map and choose a guided question to inspect how experience, systems, and evidence connect.',
-          'Use Resume when you need the canonical career narrative and downloadable artifacts.',
+          'Open the CV for work history and downloads.',
           'Use Profile Agent for guided questions, verification, and cross-surface synthesis.',
         ],
       },
@@ -105,7 +105,7 @@ const TOPICS: Record<
       {
         heading: 'Reading Efficiency',
         bullets: [
-          'Open multiple windows and compare Workbench, System Map, Resume, and Technical Writing side by side.',
+          'Open multiple windows and compare Workbench, System Map, CV, and Technical Writing side by side.',
           'Resize large modules so the menubar and dock remain visible during comparison.',
           'Use Profile Agent to ask targeted questions instead of manually scanning long modules.',
         ],

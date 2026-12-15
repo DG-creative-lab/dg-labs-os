@@ -6,7 +6,7 @@
       "variantId": "general",
       "publicStem": "Dessi_Georgieva_CV",
       "sourceKind": "profile-resume",
-      "sourceSha256": "ade85a6bb7593800b1688238b9772d363b2529ee6af2b852477f2c08f01947ef",
+      "sourceSha256": "87cf88a3fb7f46575c2fcd429d40e8d0fe107eaee0902bf64d707276e6efb69a",
       "approval": {
         "projectionVersion": 6,
         "resumeVersion": 10,
@@ -17,9 +17,9 @@
         "sourcePolicy": "Resume v10 includes only owner-reviewed public Profile, Workbench, and Evidence records selected in this module. Private and employer-confidential source material is excluded."
       },
       "files": {
-        "markdown": "ade85a6bb7593800b1688238b9772d363b2529ee6af2b852477f2c08f01947ef",
-        "docx": "1be711200007218679467e68008ee34264b8b78d17f3aef568411db05aef0da5",
-        "pdf": "5209d17cee0f48e8764d673d4b09f6f205f09ff72cc03898e8d13eb12b0a50d0"
+        "markdown": "87cf88a3fb7f46575c2fcd429d40e8d0fe107eaee0902bf64d707276e6efb69a",
+        "docx": "d05c98eaa717a676212506c19d7ba6a57b8218e8518a9150008d3587c573ee5a",
+        "pdf": "8025c1080c9a34c47b0b3f678340e4f4d38e17a27dc689540a8a1ef0398f2737"
       }
     },
     {
@@ -27,12 +27,12 @@
       "variantId": "openai-codex",
       "publicStem": "Dessi_Georgieva_OpenAI_Codex_CV",
       "sourceKind": "markdown",
-      "sourceSha256": "fea19f7a495c0b338a083589cd1197db073167295a35f053a8967b0b2823152a",
+      "sourceSha256": "b3e797ec1d62193b7ea7e9f868a152c89cce5e6214157aa415465e413f6eafa8",
       "approval": null,
       "files": {
-        "markdown": "fea19f7a495c0b338a083589cd1197db073167295a35f053a8967b0b2823152a",
-        "docx": "a063abb058237b783f050a8be3a0bc3cdb7c18f6a8628f07768dc92dd17e9315",
-        "pdf": "dd5b3eb9f4ca91e18e893982d16797b4105359074e3cf526497657bd7da54191"
+        "markdown": "b3e797ec1d62193b7ea7e9f868a152c89cce5e6214157aa415465e413f6eafa8",
+        "docx": "9680818d848c02663cec6ef4c5301442b732b56b88765eade2d99fd7a8a0b528",
+        "pdf": "7cc2670d9587e19f91b046bd9aecef4a9c81fbdcf685f05931614d45162d18e4"
       }
     }
   ]

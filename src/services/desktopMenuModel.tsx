@@ -94,7 +94,7 @@ export const buildDesktopMenuModel = ({
     ],
     File: [
       {
-        label: 'Resume',
+        label: 'CV',
         icon: <IoDocumentText size={16} />,
         action: () => openAppFromMenu('resume'),
       },
@@ -245,7 +245,7 @@ export const buildDesktopMenuModel = ({
         action: contactAction(profile, onOpenContact),
       },
       {
-        label: 'Open Resume',
+        label: 'Open CV',
         icon: <IoDocumentText size={16} />,
         action: () => openAppFromMenu('resume'),
       },
@@ -528,7 +528,7 @@ export const buildDesktopMenuModel = ({
           emitResumeMenuAction(window, 'jump_section', { sectionId: 'resume-downloads' }),
       },
       {
-        label: 'Resume Body',
+        label: 'CV Body',
         icon: <IoCodeSlash size={16} />,
         action: () => emitResumeMenuAction(window, 'jump_section', { sectionId: 'resume-body' }),
       },
@@ -564,7 +564,7 @@ export const buildDesktopMenuModel = ({
     projects: 'Workbench',
     notes: 'Technical Writing',
     evolution: 'Evidence & Evolution',
-    resume: 'Resume',
+    resume: 'CV',
     news: 'Technical Writing',
   };
 
@@ -680,7 +680,7 @@ export const buildDesktopMenuModel = ({
         },
       },
       {
-        label: 'Open Resume',
+        label: 'Open CV',
         icon: <IoCodeSlash size={16} />,
         action: () => openAppFromMenu('resume'),
       },
@@ -702,7 +702,7 @@ export const buildDesktopMenuModel = ({
         action: () => emitResumeMenuAction(window, 'download', { format: 'docx' }),
       },
       {
-        label: 'Close Resume',
+        label: 'Close CV',
         icon: <FaWindowRestore size={16} />,
         action: () => onCloseApp('resume'),
       },

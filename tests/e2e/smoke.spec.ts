@@ -6,7 +6,7 @@ const waitForDesktopReady = async (page: import('@playwright/test').Page) => {
 };
 
 const youtubeClaim =
-  'I built the YouTube Ad Agent to match video placements with relevant ads and demos. I am improving how it uses saved delivery reports and separately recorded viewer activity to propose a next test for buyer review.';
+  'I built the YouTube Ad Agent to rank placement and creative pairs by text relevance. Buyers can inspect campaign evidence, keep or retire a finding, or use it to prepare a new draft.';
 
 test.describe('desktop smoke', () => {
   test.beforeEach(({ isMobile }) => {
@@ -36,7 +36,8 @@ test.describe('desktop smoke', () => {
       'href',
       '/cv/Dessi_Georgieva_CV.pdf'
     );
-    await expect(page.getByText('One pattern substrate', { exact: false })).toBeVisible();
+    await expect(page.getByText('Choose a process', { exact: false })).toBeVisible();
+    await page.getByText('About me and how I think').click();
     await expect(page.getByRole('link', { name: 'Greg Egan’s Permutation City' })).toHaveAttribute(
       'href',
       'https://www.gregegan.net/PERMUTATION/Permutation.html'
@@ -46,6 +47,9 @@ test.describe('desktop smoke', () => {
     await page.getByRole('button', { name: '02 Imagine' }).click();
     await expect(page.getByText('associate --across-domains')).toBeVisible();
     await expect(page.getByText('possible worlds')).toBeVisible();
+    await expect(page.getByText(/Could the trader raise/)).toBeVisible();
+    await page.keyboard.press('3');
+    await expect(page.getByText(/exact change from £100/)).toBeVisible();
     await expect(page.getByRole('link', { name: 'Enter workspace' })).toHaveAttribute(
       'href',
       '/desktop'
@@ -67,7 +71,7 @@ test.describe('desktop smoke', () => {
     await expect(page).toHaveURL(/\/$/);
     await expect(
       page.getByRole('heading', {
-        name: 'Public profiles for work that can be inspected, not merely claimed.',
+        name: 'A professional profile you can explore.',
       })
     ).toBeVisible();
     await expect(page.getByRole('button', { name: 'Back unavailable' })).toBeDisabled();
@@ -84,7 +88,7 @@ test.describe('desktop smoke', () => {
     await expect(page.getByRole('dialog', { name: 'DG-OS Browser' })).toBeVisible();
     await expect(
       page.getByRole('heading', {
-        name: 'Public profiles for work that can be inspected, not merely claimed.',
+        name: 'A professional profile you can explore.',
       })
     ).toBeVisible();
     await expect(page.getByText('PRIVATE WORKSPACE', { exact: true })).toBeVisible();
@@ -94,7 +98,7 @@ test.describe('desktop smoke', () => {
     await expect(page.getByRole('button', { name: 'Workbench', exact: true })).toHaveCount(0);
     await expect(page.getByRole('navigation', { name: 'Start exploring' })).toHaveCount(0);
 
-    const enterProfile = page.getByRole('link', { name: "Enter Dessi's OS" });
+    const enterProfile = page.getByRole('link', { name: "View Dessi's profile" });
     await expect(enterProfile).toHaveAttribute('href', '/@dessi');
     await enterProfile.click();
 
@@ -116,8 +120,10 @@ test.describe('desktop smoke', () => {
     const start = page.getByRole('navigation', { name: 'Start exploring' });
     const work = start.getByRole('link', { name: 'Selected work' });
     const cv = start.getByRole('link', { name: 'Download CV' });
+    const contact = start.getByRole('link', { name: 'Contact Dessi' });
+    await expect(contact).toHaveAttribute('href', /^mailto:/);
     const explore = start.getByRole('button', { name: 'Explore desktop' });
-    for (const action of [work, cv, explore]) {
+    for (const action of [work, cv, contact, explore]) {
       await expect(action).toBeInViewport({ ratio: 1 });
     }
     expect(await page.locator('.creative-monitor').evaluate((el) => el.scrollTop)).toBe(0);
@@ -127,7 +133,7 @@ test.describe('desktop smoke', () => {
       await page.keyboard.press('Tab');
     }
     await expect(work).toBeFocused();
-    for (const action of [work, cv, explore]) {
+    for (const action of [work, cv, contact, explore]) {
       await expect(action).toBeFocused();
       const outline = await action.evaluate((el) => {
         const style = getComputedStyle(el);
@@ -152,8 +158,8 @@ test.describe('desktop smoke', () => {
     await expect(page.getByRole('dialog', { name: 'DG-OS Browser' })).toHaveCount(0);
     await expect(page.getByRole('menubar', { name: 'Application menu bar' })).toBeVisible();
     await page.getByRole('menuitem', { name: 'File', exact: true }).click();
-    await page.getByRole('menuitem', { name: 'Resume', exact: true }).click();
-    await expect(page.getByRole('heading', { name: 'Resume', exact: true })).toBeVisible();
+    await page.getByRole('menuitem', { name: 'CV', exact: true }).click();
+    await expect(page.getByRole('heading', { name: 'CV', exact: true })).toBeVisible();
     await expect(page.getByRole('link', { name: 'Download PDF', exact: true })).toHaveAttribute(
       'href',
       '/cv/Dessi_Georgieva_CV.pdf'
@@ -191,7 +197,7 @@ test.describe('desktop smoke', () => {
       ['writing', 'Technical Writing'],
       ['evolution', 'Evidence & Evolution'],
       ['network', 'System Map'],
-      ['resume', 'Resume'],
+      ['resume', 'CV'],
     ] as const;
 
     for (const [moduleId, heading] of modules) {
@@ -532,7 +538,7 @@ test.describe('desktop smoke', () => {
     await expect(reviewedStatement.locator('blockquote')).toHaveText(youtubeClaim);
     await expect(
       reviewedStatement.getByText(
-        'The prototype uses sample delivery, local viewer activity, and a separate paused Google Ads test-account workflow.',
+        'The prototype uses sample delivery, local viewer activity and offline simulations. It includes a paused Google Ads test-account path. No live advertising return is claimed.',
         { exact: true }
       )
     ).toBeVisible();
@@ -740,7 +746,7 @@ test.describe('mobile smoke', () => {
     });
     expect(platformHome.status()).toBe(200);
     const platformHtml = await platformHome.text();
-    expect(platformHtml).toContain('Public profiles for work that can be inspected');
+    expect(platformHtml).toContain('A professional profile you can explore');
     expect(platformHtml).toContain('href="/@dessi"');
     expect(platformHtml).toContain('https://dg-os.com/');
 
@@ -764,7 +770,7 @@ test.describe('mobile smoke', () => {
     });
     expect(projects.status()).toBe(200);
     const projectsHtml = await projects.text();
-    expect(projectsHtml).toContain('Production engineering and independent systems');
+    expect(projectsHtml).toContain('All projects, tools and technical details');
     expect(projectsHtml).toContain('Production Programmatic Agent Platform');
     expect(projectsHtml).toContain('Selected Systems and Agents');
     expect(projectsHtml).toContain('Direct Acquisition Agent');
@@ -786,7 +792,7 @@ test.describe('mobile smoke', () => {
     });
     expect(evolution.status()).toBe(200);
     const evolutionHtml = await evolution.text();
-    expect(evolutionHtml).toContain('DG-OS is a record of work in motion');
+    expect(evolutionHtml).toContain('what prompted each decision');
     expect(evolutionHtml).toContain('How the loop works');
     expect(evolutionHtml).toContain('Ideas in motion');
 
@@ -846,7 +852,7 @@ test.describe('mobile smoke', () => {
     });
     expect(profileResume.status()).toBe(200);
     const profileResumeHtml = await profileResume.text();
-    expect(profileResumeHtml).toContain('Resume');
+    expect(profileResumeHtml).toContain('>CV</h1>');
     expect(profileResumeHtml).toContain('/cv/Dessi_Georgieva_CV.pdf');
     expect(profileResumeHtml).toContain('https://dg-os.com/@dessi/resume');
 

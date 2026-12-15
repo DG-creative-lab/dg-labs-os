@@ -263,11 +263,11 @@ const networkNodes: readonly NetworkNode[] = [
     evidenceVisibility: 'public',
     provenance: 'Independent deployed beta with a public overview and private source.',
     boundary:
-      'The public overview describes the beta’s architecture. Source and provisioned access remain private.',
+      'Independent beta with private source. Full hosted validation of the optional sandbox remains open.',
     tags: ['oidc', 'entra', 'rbac', 'multi-tenant auth', 'agent execution', 'capability gating'],
     bullets: [
-      'Models tenant, organisation, workspace, role, capability, grant, and approval boundaries.',
-      'Places deterministic execution, evidence, and publication gates around model-proposed work.',
+      'Connects tenant permissions and delegated authority to an exact request.',
+      'The guided example separates approval for a fixed summariser from review and publication of its output.',
     ],
     map: { column: 2, row: 2 },
     links: { url: 'https://gateplane-beta.vercel.app/overview' },
@@ -325,39 +325,40 @@ const networkNodes: readonly NetworkNode[] = [
     id: 'system-direct-acquisition-agent',
     kind: 'System',
     title: 'Direct Acquisition Agent',
-    subtitle: 'Direct-mail acquisition and experiment learning',
-    period: '2026–Present',
-    evidence: 'Public artifact',
-    evidenceConfidence: 'verified',
-    evidenceVisibility: 'public',
-    provenance: 'Public repository for an independent prototype in active development.',
-    boundary: 'The demonstration uses synthetic businesses and responses and simulated delivery.',
-    tags: ['marketing agents', 'direct mail', 'acquisition', 'controlled experiments'],
-    bullets: [
-      'Prepares grounded copy and randomised A/B and no-mail groups for a person to approve.',
-      'Checks that synthetic response cohorts are complete and mature before comparing results.',
-    ],
-    map: { column: 2, row: 10.5 },
-    links: {
-      repo: 'https://github.com/DG-creative-lab/direct-acquisition-agent',
-    },
-  },
-  {
-    id: 'system-youtube-ad-agent',
-    kind: 'System',
-    title: 'YouTube Ad Agent',
-    subtitle: 'Contextual placement, creative, and follow-up testing',
+    subtitle: 'Email review, assisted calls and postal experiments',
     period: '2026–Present',
     evidence: 'Public artifact',
     evidenceConfidence: 'verified',
     evidenceVisibility: 'public',
     provenance: 'Public repository for an independent prototype in active development.',
     boundary:
-      'Evidence comes from sample delivery, local viewer activity, and Google Ads test-account checks.',
+      'Email export and assisted calls are rehearsed locally. Postal experiments use simulated delivery and synthetic responses.',
+    tags: ['marketing agents', 'direct mail', 'acquisition', 'controlled experiments'],
+    bullets: [
+      'Prepares email from reviewed company facts, exports an approved batch and rehearses a human call.',
+      'Checks complete, mature postal responses against a no-mail group, including after a restart.',
+    ],
+    map: { column: 2, row: 10.5 },
+    links: {
+      repo: 'https://github.com/DG-creative-lab/gtm-agent-platform',
+    },
+  },
+  {
+    id: 'system-youtube-ad-agent',
+    kind: 'System',
+    title: 'YouTube Ad Agent',
+    subtitle: 'Contextual ranking and campaign learning',
+    period: '2026–Present',
+    evidence: 'Public artifact',
+    evidenceConfidence: 'verified',
+    evidenceVisibility: 'public',
+    provenance: 'Public repository for an independent prototype in active development.',
+    boundary:
+      'The prototype uses sample delivery, local viewer activity and offline simulations. It includes a paused Google Ads test-account path. No live advertising return is claimed.',
     tags: ['marketing agents', 'YouTube', 'ad placements', 'measurement'],
     bullets: [
-      'Pairs contextual YouTube placements with ads and product demos.',
-      'Uses saved delivery and viewer evidence to recommend a next test for buyer review.',
+      'Ranks placement and creative pairs by text relevance and separates delivery from viewer observations.',
+      'Lets buyers review a saved finding, keep it, retire it or use it in a new draft.',
     ],
     map: { column: 2, row: 11.5 },
     links: {
@@ -717,7 +718,8 @@ const networkRelationships: readonly NetworkRelationship[] = [
     from: 'practice-identity-policy',
     to: 'system-youtube-ad-agent',
     relation: 'applied in',
-    evidence: 'The buyer approves a new campaign package before an experiment starts.',
+    evidence:
+      'A buyer reviews saved findings before reuse and approves a new campaign package before testing.',
     confidence: 'direct',
     evidenceVisibility: 'public',
   },
@@ -969,7 +971,7 @@ const networkPaths: readonly NetworkPath[] = [
     id: 'campaign-agents-and-evidence',
     question: 'How do Dessi’s agents learn from campaign evidence?',
     answer:
-      'The Direct Acquisition Agent compares mature synthetic responses from A/B and no-mail groups. The YouTube Ad Agent keeps ad delivery and viewer activity separate when proposing the next test. Both are independent prototypes that apply evidence and approval practices also used in Dessi’s enterprise work.',
+      'The Direct Acquisition Agent compares mature synthetic responses from A/B and no-mail groups after checking for missing reports. The YouTube Ad Agent separates delivery from viewer activity. Buyers decide whether to reuse a finding. Both are independent prototypes.',
     nodeIds: [
       'system-enterprise-automation',
       'practice-identity-policy',
@@ -1036,7 +1038,7 @@ export const dessiNetworkModule = definePublicNetworkModule({
   profileId: dessiProfileProjection.profileId,
   handle: dessiProfileProjection.handle,
   projectionVersion: dessiProfileProjection.projectionVersion,
-  networkVersion: 8,
+  networkVersion: 9,
   status: 'published',
   title: 'System Map',
   description:

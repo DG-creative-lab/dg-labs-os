@@ -64,7 +64,7 @@ I build production AI systems with scoped tools, human approvals, and evaluation
 
 **Gateplane Agent Control Plane** · Independent beta for agent identity and execution · [Product overview](https://gateplane-beta.vercel.app/overview)
 
-- I built Gateplane to bind delegated authority to task-specific approvals, isolated workspaces, and scoped tools. Its controls also govern what evidence and outputs can be published.
+- I built Gateplane to bind approval to a specific tool request and isolate each run. Its guided example separates permission to run a fixed summariser from review and publication of the output. Full hosted validation remains open.
 
 ### Codex capabilities, evaluation, and provenance
 

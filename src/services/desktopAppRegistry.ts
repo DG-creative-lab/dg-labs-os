@@ -65,10 +65,10 @@ export const DESKTOP_APPS: Record<DesktopAppId, DesktopAppDefinition> = {
   },
   resume: {
     id: 'resume',
-    label: 'Resume',
+    label: 'CV',
     route: '/apps/resume',
     aliases: [],
-    window: { title: 'Resume', width: 920, height: 660, x: 130, y: 110 },
+    window: { title: 'CV', width: 920, height: 660, x: 130, y: 110 },
   },
   news: {
     id: 'news',
