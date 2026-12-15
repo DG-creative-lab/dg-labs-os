@@ -5,7 +5,7 @@ export const dessiProfileProjection = defineProfileProjection({
   schemaVersion: PROFILE_PROJECTION_SCHEMA_VERSION,
   profileId: 'dessi_georgieva',
   handle: 'dessi',
-  projectionVersion: 6,
+  projectionVersion: 7,
   status: 'published',
   identity: {
     displayName: 'Dessi Georgieva',
@@ -25,6 +25,15 @@ export const dessiProfileProjection = defineProfileProjection({
     website: 'https://dg-os.com/',
   },
   links: [
+    {
+      id: 'portfolio',
+      label: 'Portfolio',
+      url: 'https://dg-os.com/@dessi',
+      kind: 'profile',
+      tags: ['portfolio', 'profile'],
+      trust: 'high',
+      surfaces: ['profile'],
+    },
     {
       id: 'linkedin',
       label: 'LinkedIn',

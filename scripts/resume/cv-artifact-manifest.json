@@ -6,20 +6,20 @@
       "variantId": "general",
       "publicStem": "Dessi_Georgieva_CV",
       "sourceKind": "profile-resume",
-      "sourceSha256": "87cf88a3fb7f46575c2fcd429d40e8d0fe107eaee0902bf64d707276e6efb69a",
+      "sourceSha256": "1f8183bc8ab32d3ddff8805f88ee40f2f9cd074ef796807b84c7a5c35511101f",
       "approval": {
-        "projectionVersion": 6,
-        "resumeVersion": 10,
+        "projectionVersion": 7,
+        "resumeVersion": 11,
         "approvedBy": "owner",
         "reviewedAt": "2026-11-10T00:00:00Z",
         "publishedAt": "2026-11-10T00:00:00Z",
         "privateSourcesExcluded": true,
-        "sourcePolicy": "Resume v10 includes only owner-reviewed public Profile, Workbench, and Evidence records selected in this module. Private and employer-confidential source material is excluded."
+        "sourcePolicy": "Resume v11 includes only owner-reviewed public Profile, Workbench, and Evidence records selected in this module. Private and employer-confidential source material is excluded."
       },
       "files": {
-        "markdown": "87cf88a3fb7f46575c2fcd429d40e8d0fe107eaee0902bf64d707276e6efb69a",
-        "docx": "d05c98eaa717a676212506c19d7ba6a57b8218e8518a9150008d3587c573ee5a",
-        "pdf": "8025c1080c9a34c47b0b3f678340e4f4d38e17a27dc689540a8a1ef0398f2737"
+        "markdown": "1f8183bc8ab32d3ddff8805f88ee40f2f9cd074ef796807b84c7a5c35511101f",
+        "docx": "0b21e2fb5f494d06915b6095e2d1a664c74eb0d2e25fd06a59f6812e4c783161",
+        "pdf": "1f0403a53e37e810dc1d8e11aea5edb35dd144a6704de1b0e97c8dcc98e35766"
       }
     },
     {

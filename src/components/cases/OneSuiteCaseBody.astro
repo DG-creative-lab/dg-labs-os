@@ -148,6 +148,18 @@ const { publicEmail, claims, workTitle } = Astro.props;
           display.
         </p>
       </div>
+      <div class="case-recovery">
+        <h3>When development deployments stopped</h3>
+        <p>
+          Each deployment created an immutable AgentCore runtime version. During development, we
+          reached the version limit and could no longer deploy. The team raised the limit to restore
+          delivery. That bought time, but the versions kept accumulating.
+        </p>
+        <p>
+          We added a check for how many versions remained and started rotating development runtimes.
+          The check gave us advance warning, and rotation addressed the accumulation.
+        </p>
+      </div>
     </div>
   </details>
   <details id="public-record">

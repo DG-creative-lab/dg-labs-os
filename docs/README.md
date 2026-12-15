@@ -21,6 +21,8 @@ not a current source of truth.
 
 ## Active product documents
 
+The [hiring review issue map](./HIRING_REVIEW.md) tracks the recruiter and hiring manager follow-up.
+
 The [visitor experience issue map](./VISITOR_EXPERIENCE.md) tracks navigation, reading and project evidence improvements.
 
 | Document                                                                           | Purpose                                                             | Status                  |

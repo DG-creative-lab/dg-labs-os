@@ -64,6 +64,10 @@ test('mobile monitor keeps primary destinations visible and changes its process'
     page.getByRole('heading', { name: 'I take enterprise AI systems into production.' })
   ).toBeVisible();
 
+  await expect(
+    page.getByText('three global advertiser accounts', { exact: true })
+  ).toBeInViewport();
+  await expect(page.getByText('at least three days', { exact: true })).toBeInViewport();
   const start = page.getByRole('navigation', { name: 'Start exploring' });
   for (const [name, href] of [
     ['Selected work', '/@dessi/work'],
@@ -285,7 +289,7 @@ test('profile leads to the career path, and unknown paths leave the map unfilter
   await page.getByRole('link', { name: /How did I move/ }).tap();
   const path = page.getByRole('button', { name: /How did Dessi move/ });
   await expect(path).toHaveAttribute('aria-pressed', 'true');
-  await expect(page.getByText(/Operational data work became/)).toBeVisible();
+  await expect(page.getByText(/I started by turning recurring reports/)).toBeVisible();
   await path.tap();
   await expect(path).toHaveAttribute('aria-pressed', 'false');
   await page.goto('/@dessi/network?path=unknown');
@@ -304,7 +308,7 @@ test('a slow map load keeps the career answer readable while controls wait', asy
   const path = page.getByRole('button', { name: /How did Dessi move/ });
   try {
     await page.goto('/@dessi/network?path=data-to-agents', { waitUntil: 'commit' });
-    await expect(page.getByText(/Operational data work became/)).toBeVisible();
+    await expect(page.getByText(/I started by turning recurring reports/)).toBeVisible();
     await expect(path).toBeDisabled();
     await expect(page.getByRole('textbox', { name: 'Search system map' })).toBeDisabled();
   } finally {
@@ -341,4 +345,24 @@ test('selected work provides a project index and contact without using the dock'
       /^mailto:/
     );
   }
+});
+
+test('phone visitors can read the production answer from its first line', async ({ page }) => {
+  await page.route('**/api/llm/health', (route) =>
+    route.fulfill({
+      json: {
+        ok: true,
+        providers: [{ provider: 'openrouter', configured: false, status: 'missing_key' }],
+      },
+    })
+  );
+  await page.goto('/@dessi');
+  await page.getByRole('link', { name: 'Ask Profile Agent' }).tap();
+  const input = page.getByRole('textbox', { name: "Ask Dessi's public profile" });
+  await input.fill('What experience does Dessi have with production AI agents?');
+  await input.press('Enter');
+  const answer = page.getByRole('region', { name: 'Profile search results' });
+  await expect(answer).toContainText('three days of coordination');
+  await expect(answer.getByRole('link').first()).toBeInViewport();
+  await expect(input).toBeInViewport();
 });

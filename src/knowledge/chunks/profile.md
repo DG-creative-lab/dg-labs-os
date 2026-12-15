@@ -6,17 +6,18 @@ tags: ['identity', 'overview', 'about']
 confidence: 'verified'
 sources:
   [
+    'https://dg-os.com/@dessi',
     'https://www.linkedin.com/in/dessi-georgieva/',
     'https://github.com/DG-creative-lab',
     'https://ai-knowledge-hub.org/',
   ]
-last_verified: '2026-09-21'
+last_verified: '2026-12-15'
 related: ['identity-philosophy', 'identity-education', 'identity-links']
 ---
 
 # Dessi Georgieva
 
-Dessi is an AI Systems Engineer in London. Her background spans consulting, business intelligence, and enterprise engineering. She designs agent workflows that integrate tools and data with evaluation and human approvals. Her production work has focused on multi-tenant systems for marketing and advertising. She also publishes AI Knowledge Hub, an independent publication on AI in marketing, growth, and go-to-market.
+Dessi is an AI Systems Engineer in London. She is open to applied AI, AI systems and forward-deployed engineering roles in London. Her background spans consulting, business intelligence, and enterprise engineering. She designs agent workflows that integrate tools and data with evaluation and human approvals. Her production work has focused on multi-tenant systems for marketing and advertising. She also publishes AI Knowledge Hub, an independent publication on AI in marketing, growth, and go-to-market.
 
 Dessi's systems work starts from a practical question: how can a model act and learn without becoming the authority for identity, permissions, evidence, external effects, or publication? Her enterprise work at Publicis Media applied that question to production agent, data, and multi-tenant systems. Her independent projects make the corresponding contracts, state transitions, provenance, evaluation, human approval, and recovery patterns inspectable.
 

@@ -1,3 +1,9 @@
+import {
+  profileHighlights,
+  searchWords,
+  subjectRequirements,
+  subjectTerms,
+} from '../knowledge/profileSearch';
 import type { NetworkNode } from '../profiles/network';
 import type { KnowledgeEntry } from '../knowledge';
 import type { WorkbenchItem } from '../profiles/modules';
@@ -26,6 +32,7 @@ export type KnowledgeItem = {
   source: KnowledgeSource;
   title: string;
   snippet: string;
+  searchText?: string;
   tags: readonly string[];
   url?: string;
   reviewedClaim?: NonNullable<KnowledgeEntry['reviewedClaim']> & {
@@ -56,6 +63,32 @@ const scoreByTokens = (queryTokens: readonly string[], target: string, weight: n
   return score;
 };
 
+// Skip structural Markdown and keep whole sentences in the visitor excerpt.
+const excerpt = (entry: KnowledgeEntry) => {
+  if (entry.reviewedClaim) return entry.content;
+  const paragraph = entry.content
+    .split(/\n\s*\n/)
+    .map((block) =>
+      block
+        .replace(/^(?:#{1,6}\s|\*\*[^*]+\*\*:|[|]).*$/gm, '')
+        .replace(/^[-*]\s+/gm, '')
+        .replace(/\[([^\]]+)\]\([^)]+\)/g, '$1')
+        .replace(/[*\x60]/g, '')
+        .replace(/\s+/g, ' ')
+        .trim()
+    )
+    .find((text) => text.length > 0);
+  if (!paragraph) return entry.title;
+  if (paragraph.length <= 320) return paragraph;
+  const sentences = paragraph.split(/(?<=[.!?])\s+/);
+  let result = sentences[0];
+  for (const next of sentences.slice(1)) {
+    if (result.length + next.length >= 320) break;
+    result += ' ' + next;
+  }
+  return result;
+};
+
 export const buildKnowledgeIndex = (ctx: TerminalKnowledgeContext): KnowledgeItem[] => {
   const identityAliases = [
     ctx.user.name,
@@ -67,7 +100,7 @@ export const buildKnowledgeIndex = (ctx: TerminalKnowledgeContext): KnowledgeIte
     id: 'personal-profile',
     source: 'personal',
     title: `${ctx.user.name} profile`,
-    snippet: `${ctx.user.role}. Focus: ${ctx.user.roleFocus}. Location: ${ctx.user.location}. Identity aliases: ${identityAliases.join(', ')}.`,
+    snippet: [ctx.user.role, ctx.user.location, ctx.user.roleFocus].join(' · '),
     tags: ['identity', 'profile', 'focus', 'location', ...identityAliases],
     url: ctx.user.website,
   };
@@ -77,6 +110,7 @@ export const buildKnowledgeIndex = (ctx: TerminalKnowledgeContext): KnowledgeIte
     source: 'workbench',
     title: item.title,
     snippet: `${item.subtitle}. ${item.summary}`,
+    searchText: item.highlights.join(' '),
     tags: [...item.stack, item.category],
     url: item.links.site ?? item.links.repo ?? item.links.article ?? item.links.demo,
   }));
@@ -103,7 +137,8 @@ export const buildKnowledgeIndex = (ctx: TerminalKnowledgeContext): KnowledgeIte
     id: `brain-${entry.id}`,
     source: 'brain',
     title: entry.title,
-    snippet: entry.content.replace(/\s+/g, ' ').trim().slice(0, 280),
+    snippet: excerpt(entry),
+    searchText: entry.content,
     tags: [entry.type, ...entry.tags],
     url: entry.sources[0],
     ...(entry.reviewedClaim && {
@@ -149,7 +184,36 @@ export const retrieveKnowledge = (
   query: string,
   ctx: TerminalKnowledgeContext,
   topK = 5
-): KnowledgeHit[] => rankKnowledge(uniqueTokens(query), buildKnowledgeIndex(ctx)).slice(0, topK);
+): KnowledgeHit[] => {
+  const highlights = profileHighlights(ctx.brain ?? [], query);
+  if (highlights.length) {
+    return highlights.slice(0, topK).map(({ entry, text }, index) => ({
+      id: 'brain-' + entry.id,
+      source: 'brain',
+      title: entry.title,
+      snippet: text,
+      tags: entry.tags,
+      url: entry.sources[0],
+      score: highlights.length - index,
+    }));
+  }
+
+  // Human-readable nodes already cover the graph. Relationship IDs are for traversal.
+  const tokens = subjectTerms(query, ctx.user.name);
+  const required = subjectRequirements(query, ctx.user.name);
+  const index = buildKnowledgeIndex(ctx).filter(
+    (item) =>
+      item.id !== 'brain-meta-how-to-query' && !item.id.startsWith('brain-network-relationship-')
+  );
+  const relevant = index.filter((item) => {
+    const displayed = `${item.title} ${item.tags.join(' ')} ${item.snippet}`;
+    const visibleWords = searchWords(displayed);
+    if (required.length && !required.some((term) => visibleWords.has(term))) return false;
+    const vocabulary = searchWords(`${displayed} ${item.searchText ?? ''}`);
+    return required.every((term) => vocabulary.has(term));
+  });
+  return rankKnowledge(tokens, relevant).slice(0, topK);
+};
 
 const normalizeClaim = (claim: string): string =>
   claim

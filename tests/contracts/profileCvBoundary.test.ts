@@ -249,14 +249,14 @@ describe('profile CV boundary', () => {
             publicStem: 'Dessi_Georgieva_CV',
             sourceKind: 'profile-resume',
             approval: {
-              projectionVersion: 6,
-              resumeVersion: 10,
+              projectionVersion: 7,
+              resumeVersion: 11,
               approvedBy: 'owner',
               reviewedAt: '2026-11-10T00:00:00Z',
               publishedAt: '2026-11-10T00:00:00Z',
               privateSourcesExcluded: true,
               sourcePolicy:
-                'Resume v10 includes only owner-reviewed public Profile, Workbench, and Evidence records selected in this module. Private and employer-confidential source material is excluded.',
+                'Resume v11 includes only owner-reviewed public Profile, Workbench, and Evidence records selected in this module. Private and employer-confidential source material is excluded.',
             },
           },
         ],

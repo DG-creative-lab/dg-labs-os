@@ -8,6 +8,7 @@ import {
   onesuiteProgrammaticCase as study,
   agenticCommerceCase,
   dessiSystemStudies,
+  dessiWorkGroups,
   resolveAgenticCommerceCase,
   learningFoundryCase,
   resolveLearningFoundryCase,
@@ -15,6 +16,26 @@ import {
 import { activeProfile, activeProfileModules } from '../../src/profiles';
 
 describe('OneSuite case and published profile interaction', () => {
+  it('groups all selected projects exactly once and keeps the original project anchors', () => {
+    const items = activeProfileModules.workbench.items;
+    const ids = dessiWorkGroups.flatMap((group) => group.ids);
+    expect([...ids].sort()).toEqual(
+      items
+        .filter((item) => item.category === 'Selected Systems')
+        .map((item) => item.id)
+        .sort()
+    );
+    const html = renderToStaticMarkup(
+      <WorkbenchApp profile={activeProfile} workbench={activeProfileModules.workbench} />
+    );
+    let last = -1;
+    for (const id of ['enterprise-multi-tenant-platform', ...ids]) {
+      const marker = 'id="project-' + id + '"';
+      expect(html.split(marker)).toHaveLength(2);
+      expect(html.indexOf(marker)).toBeGreaterThan(last);
+      last = html.indexOf(marker);
+    }
+  });
   it('initially renders one Browser scene without granting interactive approval', () => {
     const html = renderToStaticMarkup(<OneSuiteCase embedded />);
     expect(html).toContain('is-pending');
