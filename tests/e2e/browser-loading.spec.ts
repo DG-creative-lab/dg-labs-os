@@ -4,7 +4,7 @@ const landings = [
   {
     path: '/',
     name: 'Platform home',
-    heading: 'Public profiles for work that can be inspected, not merely claimed.',
+    heading: 'A professional profile you can explore.',
     animation: '.platform-enter',
     animationName: 'platform-enter',
   },
@@ -126,7 +126,7 @@ test('platform to Dessi to Selected work remains readable without JavaScript', a
     const page = await context.newPage();
     await page.goto('/');
     await expect(page.getByRole('dialog', { name: 'DG-OS Browser' })).toBeVisible();
-    await page.getByRole('link', { name: "Enter Dessi's OS", exact: true }).click();
+    await page.getByRole('link', { name: "View Dessi's profile", exact: true }).click();
     await expect(page).toHaveURL('/@dessi');
     await expect(page.getByRole('heading', { name: landings[1].heading })).toBeVisible();
     await expect(page.getByRole('button', { name: '02 Imagine' })).toBeDisabled();
@@ -147,4 +147,28 @@ test('platform to Dessi to Selected work remains readable without JavaScript', a
   } finally {
     await context.close();
   }
+});
+
+test('profile invitation fits the inner browser and manual selection stops the diagram', async ({
+  page,
+}) => {
+  await page.goto('/');
+  const profile = page.getByRole('link', { name: "View Dessi's profile", exact: true });
+  for (const [width, height] of [
+    [1280, 720],
+    [1366, 820],
+    [1440, 900],
+    [1536, 864],
+    [1920, 1080],
+  ]) {
+    await page.setViewportSize({ width, height });
+    await expect(profile).toBeInViewport({ ratio: 1 });
+    expect(await page.locator('.platform-home').evaluate((el) => el.scrollTop)).toBe(0);
+  }
+  const manual = page.getByRole('button', { name: /Review deliberately/ });
+  await manual.click();
+  await expect(manual).toHaveAttribute('aria-pressed', 'true');
+  await page.waitForTimeout(2650);
+  await expect(manual).toHaveAttribute('aria-pressed', 'true');
+  await expect(page.locator('.platform-home [aria-pressed=true]')).toHaveCount(1);
 });

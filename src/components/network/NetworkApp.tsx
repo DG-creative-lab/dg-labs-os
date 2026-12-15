@@ -21,6 +21,7 @@ type Props = {
   ideas?: readonly NetworkRelationship[];
   paths?: readonly NetworkPath[];
   initialView?: ViewMode;
+  initialPathId?: string | null;
   compact?: boolean;
 };
 
@@ -65,13 +66,18 @@ export default function NetworkApp({
   ideas = [],
   paths = [],
   initialView = 'MAP',
+  initialPathId,
   compact = false,
 }: Props) {
+  const [controlsReady, setControlsReady] = useState(false);
   const [query, setQuery] = useState('');
   const [filter, setFilter] = useState<CategoryFilter>('ALL');
   const [view, setView] = useState<ViewMode>(initialView);
-  const [activePathId, setActivePathId] = useState<string | null>(null);
-  const [selectedNodeId, setSelectedNodeId] = useState<string | null>(null);
+  const initialPath = paths.find((path) => path.id === initialPathId);
+  const [activePathId, setActivePathId] = useState<string | null>(initialPath?.id ?? null);
+  const [selectedNodeId, setSelectedNodeId] = useState<string | null>(
+    initialPath?.nodeIds[0] ?? null
+  );
 
   const model = useMemo(() => buildNetworkModel(nodes, ideas), [ideas, nodes]);
   const activePath = useMemo(
@@ -117,6 +123,7 @@ export default function NetworkApp({
     };
 
     window.addEventListener('dg-network-menu-action', handleMenuAction as EventListener);
+    setControlsReady(true);
     return () => {
       window.removeEventListener('dg-network-menu-action', handleMenuAction as EventListener);
     };
@@ -147,7 +154,7 @@ export default function NetworkApp({
             >
               Guided paths
             </h2>
-            <p className="mt-2 text-xs leading-5 text-white/45">
+            <p className="mt-2 text-xs leading-5 text-white/65">
               Start with a question. The map will reveal only the relationships needed to answer it.
             </p>
           </div>
@@ -158,9 +165,10 @@ export default function NetworkApp({
                 <button
                   key={path.id}
                   type="button"
+                  disabled={!controlsReady}
                   onClick={() => selectPath(path)}
-                  className={`grid w-full grid-cols-[2rem_minmax(0,1fr)_auto] items-start gap-3 border-b border-white/12 py-3 text-left transition focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-inset focus-visible:ring-sky-300 ${
-                    isActive ? 'text-sky-100' : 'text-white/75 hover:text-white'
+                  className={`grid w-full grid-cols-[2rem_minmax(0,1fr)_auto] items-start gap-3 border-b border-white/12 py-3 text-left transition disabled:cursor-wait focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-inset focus-visible:ring-sky-300 ${
+                    isActive ? 'bg-sky-300/5 text-sky-100' : 'text-white/75 hover:text-white'
                   }`}
                   aria-pressed={isActive}
                 >
@@ -170,7 +178,7 @@ export default function NetworkApp({
                   <span className="text-sm font-medium">{path.question}</span>
                   <span className="font-mono text-xs text-sky-300">{isActive ? '×' : '→'}</span>
                   {isActive ? (
-                    <span className="col-start-2 text-xs leading-5 text-white/55">
+                    <span className="col-start-2 text-sm leading-6 text-white/80">
                       {path.answer}
                     </span>
                   ) : null}
@@ -188,6 +196,7 @@ export default function NetworkApp({
             Search
           </span>
           <input
+            disabled={!controlsReady}
             value={query}
             onChange={(event) => {
               setQuery(event.target.value);
@@ -204,6 +213,7 @@ export default function NetworkApp({
             <button
               key={category}
               type="button"
+              disabled={!controlsReady}
               onClick={() => selectFilter(category)}
               className={`border-b pb-1 text-xs transition focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-sky-300 ${
                 filter === category && !activePath
@@ -224,6 +234,7 @@ export default function NetworkApp({
           <div className="flex border border-white/15">
             <button
               type="button"
+              disabled={!controlsReady}
               onClick={() => setView('MAP')}
               className={`px-2.5 py-1.5 text-[10px] uppercase tracking-[0.1em] transition focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-inset focus-visible:ring-sky-300 ${
                 view === 'MAP' ? 'bg-sky-300 text-slate-950' : 'text-white/50 hover:text-white'
@@ -234,6 +245,7 @@ export default function NetworkApp({
             </button>
             <button
               type="button"
+              disabled={!controlsReady}
               onClick={() => setView('INDEX')}
               className={`border-l border-white/15 px-2.5 py-1.5 text-[10px] uppercase tracking-[0.1em] transition focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-inset focus-visible:ring-sky-300 ${
                 view === 'INDEX' ? 'bg-sky-300 text-slate-950' : 'text-white/50 hover:text-white'
@@ -450,7 +462,7 @@ function CompactIndex({
 }) {
   return (
     <div className="py-4">
-      <p className="mb-3 text-xs leading-5 text-white/45">
+      <p className="mb-3 text-xs leading-5 text-white/65">
         The mobile index keeps every relationship readable. Choose Map when spatial exploration is
         useful.
       </p>

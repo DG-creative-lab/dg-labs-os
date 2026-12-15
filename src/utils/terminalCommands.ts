@@ -185,7 +185,7 @@ export const executeTerminalCommand = (
     const files = ctx.profile.cv.primary.files;
     return {
       lines: [
-        'Timeline module ready.',
+        'CV ready.',
         `PDF: ${files.pdf}`,
         `DOCX: ${files.docx}`,
         `Markdown: ${files.markdown}`,

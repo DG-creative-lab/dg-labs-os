@@ -692,6 +692,9 @@
 .case-footer {
   padding: 40px 0;
 }
+.case-footer > .case-text-link {
+  margin-right: 24px;
+}
 .case-footer > a:not(.case-text-link) {
   display: block;
   font-size: 30px;

@@ -14,6 +14,38 @@ export type StateMachineDefinition = {
 
 export const stateMachineCatalog = [
   {
+    id: 'visitor-navigation',
+    purpose: 'Keep profile examples, publication steps and guided map views local to the reader.',
+    maturity: 'boundary-enforced',
+    implementation: [
+      'src/components/global/PlatformHome.tsx',
+      'src/components/global/CreativeMachineMonitor.tsx',
+      'src/components/network/NetworkApp.tsx',
+    ],
+    states: [
+      'automatic or selected step',
+      'understand, imagine or build',
+      'unfiltered or selected profile path',
+    ],
+    inputs: [
+      'timer',
+      'motion preference',
+      'select step',
+      'select mode',
+      'initial path',
+      'toggle path',
+      'filter',
+    ],
+    outputs: ['highlight and description', 'visible profile nodes and relationships'],
+    invariants: [
+      'Manual selection overrides rotation until remount. Reduced motion prevents automatic step changes.',
+      'Mode selection changes the explanation only and cannot authorise an operation.',
+      'The active answer is readable before hydration. Path, search and view controls wait for their handlers.',
+      'Only paths registered for this profile can initialise a selection. Invalid values leave the view unfiltered.',
+    ],
+    nonDeterministicEffects: ['browser timer and motion preference'],
+  },
+  {
     id: 'foundry-exhibit',
     purpose:
       'Keep a fictional layout prediction, observation and reflection distinct without assessment.',

@@ -117,6 +117,9 @@ test('mobile diagrams and opening actions fit narrow screens', async ({ page }) 
   for (const width of [360, 390, 430]) {
     await page.setViewportSize({ width, height: 800 });
     await page.goto('/');
+    await expect(page.getByRole('link', { name: "View Dessi's profile" })).toBeInViewport({
+      ratio: 1,
+    });
     const diagram = page.locator('.platform-projection-graphic');
     const bounds = await diagram.boundingBox();
     expect(bounds).not.toBeNull();
@@ -205,7 +208,7 @@ test('project evidence remains accessible without JavaScript', async ({ browser,
     await campaignEntry.getByText('Inspect supporting claims', { exact: true }).click();
     await expect(
       campaignEntry.getByRole('link', { name: 'Direct Acquisition Agent repository' })
-    ).toHaveAttribute('href', 'https://github.com/DG-creative-lab/direct-acquisition-agent');
+    ).toHaveAttribute('href', 'https://github.com/DG-creative-lab/gtm-agent-platform');
     await expect(
       campaignEntry.getByRole('link', { name: 'YouTube Ad Agent repository' })
     ).toHaveAttribute('href', 'https://github.com/DG-creative-lab/youtube-ad-agent');
@@ -272,4 +275,70 @@ test('legacy entrances reach the profile and the agent composer fits the viewpor
     ratio: 1,
   });
   await expect(page.getByRole('navigation', { name: 'Mobile navigation' })).toBeInViewport();
+});
+
+test('profile leads to the career path, and unknown paths leave the map unfiltered', async ({
+  page,
+}) => {
+  await page.goto('/@dessi');
+  await page.getByText('About me and how I think').tap();
+  await page.getByRole('link', { name: /How did I move/ }).tap();
+  const path = page.getByRole('button', { name: /How did Dessi move/ });
+  await expect(path).toHaveAttribute('aria-pressed', 'true');
+  await expect(page.getByText(/Operational data work became/)).toBeVisible();
+  await path.tap();
+  await expect(path).toHaveAttribute('aria-pressed', 'false');
+  await page.goto('/@dessi/network?path=unknown');
+  await expect(path).toHaveAttribute('aria-pressed', 'false');
+});
+
+test('a slow map load keeps the career answer readable while controls wait', async ({ page }) => {
+  let resume!: () => void;
+  const gate = new Promise<void>((resolve) => {
+    resume = resolve;
+  });
+  await page.route('**/NetworkApp.*', async (route) => {
+    await gate;
+    await route.continue();
+  });
+  const path = page.getByRole('button', { name: /How did Dessi move/ });
+  try {
+    await page.goto('/@dessi/network?path=data-to-agents', { waitUntil: 'commit' });
+    await expect(page.getByText(/Operational data work became/)).toBeVisible();
+    await expect(path).toBeDisabled();
+    await expect(page.getByRole('textbox', { name: 'Search system map' })).toBeDisabled();
+  } finally {
+    resume();
+  }
+  await expect(path).toBeEnabled();
+  await path.tap();
+  await expect(path).toHaveAttribute('aria-pressed', 'false');
+});
+
+test('selected work provides a project index and contact without using the dock', async ({
+  page,
+}) => {
+  await page.goto('/@dessi/work');
+  await expect(page.getByRole('link', { name: /Contact Dessi/ })).toHaveAttribute(
+    'href',
+    /^mailto:/
+  );
+  await page.getByRole('link', { name: /Browse all projects/ }).tap();
+  await expect(page).toHaveURL(/workbench$/);
+  await page
+    .locator('#project-direct-acquisition-agent')
+    .getByRole('link', { name: /See evaluation/ })
+    .tap();
+  await expect(page.locator('#case-direct-acquisition-agent h3')).toBeInViewport();
+  await expect(page.getByRole('link', { name: /Recorded offline evaluation/ })).toHaveAttribute(
+    'href',
+    /issue-23-offline-journey.md$/
+  );
+  for (const route of ['onesuite-programmatic', 'agentic-commerce', 'learning-foundry']) {
+    await page.goto('/@dessi/' + route);
+    await expect(page.getByRole('link', { name: /Contact Dessi/ })).toHaveAttribute(
+      'href',
+      /^mailto:/
+    );
+  }
 });

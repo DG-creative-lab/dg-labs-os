@@ -41,12 +41,25 @@ describe('Profile Agent evidence registry', () => {
         hit.title.includes('Direct Acquisition Agent and YouTube Ad Agent')
       );
       expect(campaignFocus?.sources).toEqual([
-        'https://github.com/DG-creative-lab/direct-acquisition-agent',
+        'https://github.com/DG-creative-lab/gtm-agent-platform',
         'https://github.com/DG-creative-lab/youtube-ad-agent',
       ]);
       expect(campaignFocus?.content).toContain('synthetic report completeness');
       expect(campaignFocus?.content).toContain('local viewer activity');
     }
+  });
+
+  it('distinguishes prototype results from deployment in the searchable cases', () => {
+    const { brain } = findProfileAgentContext('dessi')!.evidence;
+    const study = (id: string) => brain.find((entry) => entry.id === 'module-case-study-' + id);
+    expect(study('direct-acquisition-agent')?.content).toContain('77 observations');
+    expect(study('direct-acquisition-agent')?.content).toContain('No live delivery');
+    expect(study('youtube-ad-agent')?.content).toContain('576 synthetic allocation trials');
+    expect(study('youtube-ad-agent')?.content).toContain('No live advertising return');
+    expect(study('gateplane-control-plane')?.content).toContain(
+      'Full hosted validation remains open'
+    );
+    expect(study('gateplane-control-plane')?.confidence).toBe('self-reported');
   });
 
   it('credits Dessi’s writing through her independent publication', () => {

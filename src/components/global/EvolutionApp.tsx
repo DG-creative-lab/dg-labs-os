@@ -26,6 +26,7 @@ export default function EvolutionApp({
 }: EvolutionAppProps) {
   const claimsById = new Map(evidenceEvolution.claims.map((claim) => [claim.id, claim]));
 
+  const anchors = new Set<string>();
   return (
     <section className="text-white">
       <header className="grid grid-cols-4 gap-x-4 gap-y-5 border-b border-white/12 pb-6 md:grid-cols-12">
@@ -33,7 +34,7 @@ export default function EvolutionApp({
           <p className="text-[10px] font-semibold uppercase tracking-[0.16em] text-sky-200">
             04 / Learning record
           </p>
-          <p className="mt-2 font-mono text-[10px] text-white/40">
+          <p className="mt-2 font-mono text-[10px] text-white/65">
             {evidenceEvolution.entries.length} reviewed entries
           </p>
         </div>
@@ -42,18 +43,11 @@ export default function EvolutionApp({
             Evidence &amp; Evolution
           </h1>
           <p className="mt-3 max-w-2xl text-sm leading-6 text-white/65">
-            DG-OS is a record of work in motion. This panel traces how{' '}
-            {profile.identity.possessiveName} ideas, systems, and questions change over time: what
-            prompted a revision, which evidence supports it, and what remains open.
+            What changed in {profile.identity.possessiveName} work, what prompted each decision and
+            which questions are still open.
           </p>
-          <details open={!compact} className={compact ? 'mt-3' : ''}>
-            <summary
-              className={
-                compact
-                  ? 'flex min-h-11 cursor-pointer items-center text-xs text-sky-100'
-                  : 'hidden'
-              }
-            >
+          <details className="mt-2">
+            <summary className="min-h-11 cursor-pointer py-3 text-xs text-sky-100">
               How the public record is made
             </summary>
             <p className="mt-3 max-w-3xl text-sm leading-6 text-white/65">
@@ -68,22 +62,15 @@ export default function EvolutionApp({
               Approved entries can reach DG-OS and the System Map, where they may support a new
               opportunity, collaboration, research question, or learning cycle.
             </p>
+            <p className="mt-3 text-xs leading-5 text-sky-100/80">
+              Only reviewed, public-safe entries appear here. Private sources and repository
+              activity remain private.
+            </p>
           </details>
-          <p className="mt-4 border-l border-sky-300/40 pl-3 text-xs leading-5 text-sky-100/75">
-            Only reviewed, public-safe entries appear here. Private sources and repository activity
-            remain private.
-          </p>
         </div>
       </header>
-
-      <details open={!compact} className={compact ? 'border-b border-white/12 py-2' : ''}>
-        <summary
-          className={
-            compact
-              ? 'flex min-h-11 cursor-pointer items-center justify-between text-xs font-semibold text-sky-100'
-              : 'hidden'
-          }
-        >
+      <details className={compact ? 'border-b border-white/12 py-2' : 'border-b border-white/12'}>
+        <summary className="flex min-h-11 cursor-pointer items-center justify-between text-xs font-semibold text-sky-100">
           How the loop works <span aria-hidden="true">+</span>
         </summary>
         <section
@@ -97,7 +84,7 @@ export default function EvolutionApp({
             >
               How the loop works
             </h2>
-            <p className="mt-2 font-mono text-[10px] uppercase tracking-[0.12em] text-white/35">
+            <p className="mt-2 font-mono text-[10px] uppercase tracking-[0.12em] text-white/60">
               Human Systems Platform / private observation → public projection
             </p>
           </div>
@@ -153,84 +140,91 @@ export default function EvolutionApp({
             <h2 className="text-xs font-semibold uppercase tracking-[0.14em] text-white/75">
               Ideas in motion
             </h2>
-            <span className="font-mono text-[10px] text-white/35">Newest first</span>
+            <span className="font-mono text-[10px] text-white/60">Newest first</span>
           </div>
 
           <ol className="border-t border-white/18">
-            {evidenceEvolution.entries.map((entry, index) => (
-              <li
-                key={`${entry.date}-${entry.title}`}
-                className="grid grid-cols-[2rem_minmax(0,1fr)] gap-x-3 border-b border-white/10 py-5 sm:grid-cols-[3rem_minmax(0,1fr)_7rem] sm:gap-x-4"
-              >
-                <span className="font-mono text-xs text-sky-300">
-                  {String(index + 1).padStart(2, '0')}
-                </span>
+            {evidenceEvolution.entries.map((entry, index) => {
+              const firstClaim = entry.evidenceIds[0];
+              const anchor =
+                firstClaim && !anchors.has(firstClaim) ? `change-${firstClaim}` : undefined;
+              if (firstClaim) anchors.add(firstClaim);
+              return (
+                <li
+                  id={anchor}
+                  key={`${entry.date}-${entry.title}`}
+                  className="scroll-mt-20 target:bg-sky-300/5 grid grid-cols-[2rem_minmax(0,1fr)] gap-x-3 border-b border-white/10 py-5 sm:grid-cols-[3rem_minmax(0,1fr)_7rem] sm:gap-x-4"
+                >
+                  <span className="font-mono text-xs text-sky-300">
+                    {String(index + 1).padStart(2, '0')}
+                  </span>
 
-                <article>
-                  <div className="flex flex-wrap items-center gap-x-3 gap-y-1">
-                    <p className="text-[10px] font-semibold uppercase tracking-[0.14em] text-sky-200">
-                      {entry.kind}
+                  <article>
+                    <div className="flex flex-wrap items-center gap-x-3 gap-y-1">
+                      <p className="text-[10px] font-semibold uppercase tracking-[0.14em] text-sky-200">
+                        {entry.kind}
+                      </p>
+                      <time className="font-mono text-[10px] text-white/60 sm:hidden">
+                        {entry.date}
+                      </time>
+                    </div>
+                    <h3 className="mt-2 text-lg font-semibold leading-snug">{entry.title}</h3>
+                    <p className="mt-2 text-sm leading-6 text-white/65">{entry.summary}</p>
+
+                    <details className="group mt-4 border-t border-white/10 pt-3">
+                      <summary className="flex cursor-pointer list-none items-center justify-between gap-4 text-xs text-white/70 transition hover:text-sky-100">
+                        <span>Inspect supporting claims</span>
+                        <span
+                          aria-hidden="true"
+                          className="font-mono text-sky-300 transition-transform group-open:rotate-45"
+                        >
+                          +
+                        </span>
+                      </summary>
+                      <ul className="mt-3 border-l border-sky-300/30 pl-3 text-xs leading-5 text-white/58">
+                        {entry.evidenceIds.map((id) => {
+                          const claim = claimsById.get(id);
+                          if (!claim) return null;
+                          return (
+                            <li
+                              key={id}
+                              className="grid gap-1 border-b border-white/8 py-2 last:border-b-0 sm:grid-cols-[8.5rem_minmax(0,1fr)] sm:gap-3"
+                            >
+                              <span className="font-mono text-sky-200/80">{id}</span>
+                              <div>
+                                <p className="font-medium text-sky-100/85">
+                                  {confidenceLabel[claim.confidence]}
+                                </p>
+                                <p>{claim.statement}</p>
+                                {claim.boundary && <p className="mt-1">{claim.boundary}</p>}
+                                {claim.evidence.map((link) => (
+                                  <a
+                                    key={link.url}
+                                    className="mt-1 block text-sky-200 underline underline-offset-4"
+                                    href={link.url}
+                                    target="_blank"
+                                    rel="noreferrer"
+                                  >
+                                    {link.label}
+                                  </a>
+                                ))}
+                              </div>
+                            </li>
+                          );
+                        })}
+                      </ul>
+                    </details>
+                  </article>
+
+                  <div className="hidden text-right sm:block">
+                    <time className="font-mono text-[10px] text-white/60">{entry.date}</time>
+                    <p className="mt-2 text-[10px] uppercase leading-4 tracking-[0.1em] text-white/48">
+                      {stateLabel[entry.state]}
                     </p>
-                    <time className="font-mono text-[10px] text-white/38 sm:hidden">
-                      {entry.date}
-                    </time>
                   </div>
-                  <h3 className="mt-2 text-lg font-semibold leading-snug">{entry.title}</h3>
-                  <p className="mt-2 text-sm leading-6 text-white/65">{entry.summary}</p>
-
-                  <details className="group mt-4 border-t border-white/10 pt-3">
-                    <summary className="flex cursor-pointer list-none items-center justify-between gap-4 text-xs text-white/55 transition hover:text-sky-100">
-                      <span>Inspect supporting claims</span>
-                      <span
-                        aria-hidden="true"
-                        className="font-mono text-sky-300 transition-transform group-open:rotate-45"
-                      >
-                        +
-                      </span>
-                    </summary>
-                    <ul className="mt-3 border-l border-sky-300/30 pl-3 text-xs leading-5 text-white/58">
-                      {entry.evidenceIds.map((id) => {
-                        const claim = claimsById.get(id);
-                        if (!claim) return null;
-                        return (
-                          <li
-                            key={id}
-                            className="grid gap-1 border-b border-white/8 py-2 last:border-b-0 sm:grid-cols-[8.5rem_minmax(0,1fr)] sm:gap-3"
-                          >
-                            <span className="font-mono text-sky-200/80">{id}</span>
-                            <div>
-                              <p className="font-medium text-sky-100/85">
-                                {confidenceLabel[claim.confidence]}
-                              </p>
-                              <p>{claim.statement}</p>
-                              {claim.boundary && <p className="mt-1">{claim.boundary}</p>}
-                              {claim.evidence.map((link) => (
-                                <a
-                                  key={link.url}
-                                  className="mt-1 block text-sky-200 underline underline-offset-4"
-                                  href={link.url}
-                                  target="_blank"
-                                  rel="noreferrer"
-                                >
-                                  {link.label}
-                                </a>
-                              ))}
-                            </div>
-                          </li>
-                        );
-                      })}
-                    </ul>
-                  </details>
-                </article>
-
-                <div className="hidden text-right sm:block">
-                  <time className="font-mono text-[10px] text-white/38">{entry.date}</time>
-                  <p className="mt-2 text-[10px] uppercase leading-4 tracking-[0.1em] text-white/48">
-                    {stateLabel[entry.state]}
-                  </p>
-                </div>
-              </li>
-            ))}
+                </li>
+              );
+            })}
           </ol>
         </div>
 
@@ -239,7 +233,7 @@ export default function EvolutionApp({
             <h2 className="text-xs font-semibold uppercase tracking-[0.14em] text-white/75">
               Current boundaries
             </h2>
-            <span className="font-mono text-[10px] text-white/35">
+            <span className="font-mono text-[10px] text-white/60">
               {String(evidenceEvolution.boundaries.length).padStart(2, '0')}
             </span>
           </div>

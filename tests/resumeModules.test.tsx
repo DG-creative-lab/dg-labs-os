@@ -72,7 +72,7 @@ describe('public Resume modules', () => {
     expect(markdown).toContain('I worked directly with agency, startup, and media clients');
     expect(markdown).toContain('### Direct Acquisition Agent');
     expect(markdown).toContain('mature synthetic responses');
-    expect(markdown).toContain('https://github.com/DG-creative-lab/direct-acquisition-agent');
+    expect(markdown).toContain('https://github.com/DG-creative-lab/gtm-agent-platform');
     expect(markdown).toContain('### YouTube Ad Agent');
     expect(markdown).toContain('saved delivery reports and local viewer activity');
     expect(markdown).toContain('https://github.com/DG-creative-lab/youtube-ad-agent');

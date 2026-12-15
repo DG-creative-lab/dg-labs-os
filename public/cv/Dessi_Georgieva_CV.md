@@ -56,15 +56,15 @@ I’m an AI systems engineer with a background in consulting, business intellige
 
 ### Direct Acquisition Agent
 
-_Independent prototype · Active development · [Repository](https://github.com/DG-creative-lab/direct-acquisition-agent)_
+_Independent prototype · Active development · [Repository](https://github.com/DG-creative-lab/gtm-agent-platform)_
 
-- I built a direct-mail agent that drafts source-grounded copy, assigns A/B and no-mail groups, and uses mature synthetic responses to propose the next experiment.
+- I built a workspace for reviewed email drafts, assisted-call rehearsals and direct-mail experiments using A/B and no-mail groups with mature synthetic responses.
 
 ### YouTube Ad Agent
 
 _Independent prototype · Active development · [Repository](https://github.com/DG-creative-lab/youtube-ad-agent)_
 
-- I built an agent that pairs YouTube placements with ads and product demos, then uses saved delivery reports and local viewer activity to recommend the next test.
+- I built a YouTube planner that ranks placement and creative pairs by text relevance and keeps saved delivery reports and local viewer activity separate.
 
 ### Agentic Commerce Learning Loop
 
@@ -77,8 +77,8 @@ _Collaborative public system · Active · [Repository](https://github.com/ai-kno
 
 _Independent deployed beta · Private source · [Public overview](https://gateplane-beta.vercel.app/overview)_
 
-- I developed Gateplane independently to explore how authenticated human or agent identity becomes bounded, tenant-aware authority for tools and external effects.
-- Uses isolated run workspaces, declared outputs, and deterministic gates around model-proposed work.
+- I built Gateplane to connect tenant permissions to a specific agent request. Its guided example separates approval to run a tool from the decision to publish the output.
+- The optional sandbox runs one fixed summariser in an isolated workspace. Execution is off by default.
 
 ### DG-OS
 

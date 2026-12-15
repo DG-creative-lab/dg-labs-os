@@ -36,11 +36,12 @@ const {
 const profilePath = `/@${profile.handle}`;
 const destinations = [
   ['Profile', profilePath],
+  ...(profile.handle === 'dessi' ? [['Selected work', `${profilePath}/work`]] : []),
   ['Workbench', `${profilePath}/workbench`],
   ['Evidence & Evolution', `${profilePath}/evolution`],
   ['Writing', `${profilePath}/writing`],
   ['System Map', `${profilePath}/network`],
-  ['Resume', `${profilePath}/resume`],
+  ['CV', `${profilePath}/resume`],
   ...(profile.handle === 'dessi' ? [['Profile Agent', '/mobile/apps/terminal']] : []),
 ];
 ---

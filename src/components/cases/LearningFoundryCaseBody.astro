@@ -1,10 +1,11 @@
 ---
 interface Props {
+  publicEmail: string;
   repository: string;
   contribution: string;
   backHref: string;
 }
-const { repository, contribution, backHref } = Astro.props;
+const { publicEmail, repository, contribution, backHref } = Astro.props;
 ---
 
 <section class="foundry-story">
@@ -203,5 +204,9 @@ const { repository, contribution, backHref } = Astro.props;
 <footer class="foundry-footer">
   <p class="foundry-kicker">Dessi Georgieva / AI Systems Engineer</p><a href={backHref}
     >Back to Selected work <span aria-hidden="true">→</span></a
+  >
+  <a
+    class="case-text-link inline-flex min-h-11 items-center underline underline-offset-4"
+    href={`mailto:${publicEmail}`}>Contact Dessi ↗</a
   >
 </footer>

@@ -21,9 +21,17 @@ const { profile, work, claims } = resolveDessiPortfolio();
   shellClass="case-desktop-shell"
 >
   <OneSuiteCaseDesktop slot="desktop" client:load profile={profile}>
-    <OneSuiteCaseBody claims={claims} workTitle={work.title} />
+    <OneSuiteCaseBody
+      publicEmail={profile.contact.publicEmail}
+      claims={claims}
+      workTitle={work.title}
+    />
   </OneSuiteCaseDesktop>
   <OneSuiteCase slot="reading" client:load>
-    <OneSuiteCaseBody claims={claims} workTitle={work.title} />
+    <OneSuiteCaseBody
+      publicEmail={profile.contact.publicEmail}
+      claims={claims}
+      workTitle={work.title}
+    />
   </OneSuiteCase>
 </BrowserReadingLayout>

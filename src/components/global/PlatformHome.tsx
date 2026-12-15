@@ -5,17 +5,17 @@ const PROJECTION_STEPS = [
   {
     index: '01',
     label: 'Observe privately',
-    description: 'Learning, work, questions, and experiments remain inside the owner workspace.',
+    description: 'Keep notes, experiments and unfinished work in your private workspace.',
   },
   {
     index: '02',
     label: 'Review deliberately',
-    description: 'The owner checks evidence, boundaries, interpretation, and publication scope.',
+    description: 'Check what the evidence supports and decide what to keep private.',
   },
   {
     index: '03',
-    label: 'Project publicly',
-    description: 'Only approved claims and artifacts enter a navigable public profile.',
+    label: 'Share publicly',
+    description: 'Visitors can explore only the work and evidence you approve.',
   },
 ] as const;
 
@@ -34,19 +34,34 @@ const formatReviewDate = (value: string) =>
 
 export default function PlatformHome({ profiles, embedded = false }: PlatformHomeProps) {
   const [activeStep, setActiveStep] = useState(0);
+  const [manual, setManual] = useState(false);
   const [controlsReady, setControlsReady] = useState(false);
   const pilotProfile = profiles[0];
 
   useEffect(() => {
     setControlsReady(true);
-    const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-    if (prefersReducedMotion) return;
-    const timer = window.setInterval(
-      () => setActiveStep((current) => (current + 1) % PROJECTION_STEPS.length),
-      1800
-    );
-    return () => window.clearInterval(timer);
   }, []);
+
+  useEffect(() => {
+    if (manual) return;
+    const motion = window.matchMedia('(prefers-reduced-motion: reduce)');
+    let timer: number | undefined;
+    const sync = () => {
+      window.clearInterval(timer);
+      if (!motion.matches) {
+        timer = window.setInterval(
+          () => setActiveStep((current) => (current + 1) % PROJECTION_STEPS.length),
+          2400
+        );
+      }
+    };
+    sync();
+    motion.addEventListener('change', sync);
+    return () => {
+      window.clearInterval(timer);
+      motion.removeEventListener('change', sync);
+    };
+  }, [manual]);
 
   return (
     <section
@@ -62,7 +77,7 @@ export default function PlatformHome({ profiles, embedded = false }: PlatformHom
               DG-OS / Public profile registry
             </p>
           </div>
-          <div className="flex gap-5 font-mono text-[8px] uppercase tracking-[0.12em] text-white/35 sm:text-[9px]">
+          <div className="flex gap-5 font-mono text-[10px] uppercase tracking-[0.12em] text-white/60 sm:text-[9px]">
             <span>{String(profiles.length).padStart(2, '0')} live</span>
             <span className="hidden sm:inline">Owner reviewed</span>
           </div>
@@ -70,45 +85,47 @@ export default function PlatformHome({ profiles, embedded = false }: PlatformHom
 
         <section className="platform-hero grid min-h-[31rem] items-center gap-10 border-b border-white/14 py-10 lg:grid-cols-[minmax(0,0.88fr)_minmax(30rem,1.12fr)] lg:gap-16">
           <div className="platform-enter platform-enter-copy relative z-10 max-w-2xl">
-            <p className="font-mono text-[9px] uppercase tracking-[0.18em] text-white/40">
-              Public identity infrastructure / pilot 01
+            <p className="font-mono text-[9px] uppercase tracking-[0.18em] text-white/60">
+              Work, learning and evidence
             </p>
             <p className="platform-wordmark mt-5 text-[clamp(3.8rem,9vw,8.5rem)] font-semibold leading-[0.78] tracking-[-0.075em]">
               DG-OS
             </p>
             <h1 className="mt-8 max-w-[15ch] text-[clamp(2rem,3.6vw,4.15rem)] font-semibold leading-[0.98] tracking-[-0.045em]">
-              Public profiles for work that can be inspected, not merely claimed.
+              A professional profile you can explore.
             </h1>
             <p className="mt-6 max-w-xl text-sm leading-6 text-white/62 sm:text-base sm:leading-7">
-              DG-OS turns owner-reviewed learning and work into a navigable public profile. Private
-              activity stays private.
+              See what someone built, how their thinking changed and what supports each claim.
             </p>
             <div className="mt-8 flex flex-wrap items-center gap-x-6 gap-y-3 text-xs">
               {pilotProfile ? (
                 <a
-                  className="platform-primary-link inline-flex items-center gap-3 border-b border-sky-300/60 pb-2 font-semibold text-sky-100"
+                  className="platform-primary-link inline-flex items-center gap-3 min-h-11 bg-sky-100 px-4 font-semibold text-[#070b12]"
                   href={`/@${pilotProfile.handle}`}
                 >
-                  Enter {pilotProfile.identity.possessiveName} OS
+                  View {pilotProfile.identity.possessiveName} profile
                   <span aria-hidden="true">→</span>
                 </a>
               ) : null}
-              <a className="text-white/50 transition hover:text-white" href="#projection-method">
-                How public projection works
+              <a
+                className="inline-flex items-center min-h-11 text-white/75 transition hover:text-white"
+                href="#projection-method"
+              >
+                How sharing works
               </a>
             </div>
           </div>
 
           <figure className="platform-enter platform-enter-visual mx-auto w-full max-w-[760px]">
-            <div className="flex items-center justify-between border-b border-white/12 pb-2 font-mono text-[8px] uppercase tracking-[0.15em]">
-              <span className="text-white/35">Projection boundary / live trace</span>
-              <span className="text-sky-200">Human control present</span>
+            <div className="flex items-center justify-between border-b border-white/12 pb-2 font-mono text-[10px] uppercase tracking-[0.15em]">
+              <span className="text-white/60">From private work to public profile</span>
+              <span className="hidden text-sky-200 sm:inline">Owner reviewed</span>
             </div>
-            <div className="platform-projection-graphic relative aspect-[1.35/1] min-h-[320px] overflow-hidden">
+            <div className="platform-projection-graphic relative aspect-[1.65/1] min-h-[320px] overflow-hidden">
               <div className="platform-field-glow pointer-events-none absolute inset-0" />
               <svg
                 className="absolute inset-0 h-full w-full"
-                viewBox="0 0 680 500"
+                viewBox="0 68 680 364"
                 role="img"
                 aria-labelledby="projection-title projection-description"
               >
@@ -121,7 +138,7 @@ export default function PlatformHome({ profiles, embedded = false }: PlatformHom
                   className="platform-orbit"
                   d="M92 250 C210 72 470 72 588 250 C470 428 210 428 92 250Z"
                 />
-                <path className="platform-boundary" d="M338 50 V450" />
+                <path className="platform-boundary" d="M338 80 V420" />
                 <path
                   className="platform-flow"
                   d="M94 250 C190 250 235 250 304 250 S430 250 580 250"
@@ -171,18 +188,22 @@ export default function PlatformHome({ profiles, embedded = false }: PlatformHom
                 />
               </svg>
             </div>
-            <figcaption className="grid grid-cols-3 border-t border-white/12 font-mono text-[8px] uppercase">
+            <figcaption className="grid grid-cols-3 border-t border-white/12 font-mono text-[10px] uppercase">
               {PROJECTION_STEPS.map((step, index) => (
                 <button
                   key={step.index}
                   type="button"
                   disabled={!controlsReady}
-                  onClick={() => setActiveStep(index)}
+                  aria-pressed={activeStep === index}
+                  onClick={() => {
+                    setManual(true);
+                    setActiveStep(index);
+                  }}
                   className={`border-r border-white/10 px-3 py-3 text-left transition last:border-r-0 disabled:cursor-wait disabled:opacity-50 ${
                     activeStep === index ? 'bg-sky-300/[0.07]' : 'hover:bg-white/[0.025]'
                   }`}
                 >
-                  <span className={activeStep === index ? 'text-sky-300' : 'text-white/28'}>
+                  <span className={activeStep === index ? 'text-sky-300' : 'text-white/55'}>
                     {step.index}
                   </span>
                   <span className="mt-1 block text-white/60">{step.label}</span>
@@ -193,32 +214,6 @@ export default function PlatformHome({ profiles, embedded = false }: PlatformHom
         </section>
 
         <section
-          id="projection-method"
-          className="grid gap-8 border-b border-white/14 py-10 lg:grid-cols-12"
-        >
-          <div className="platform-reveal lg:col-span-4">
-            <p className="font-mono text-[9px] uppercase tracking-[0.17em] text-sky-200">
-              01 / Publication method
-            </p>
-            <h2 className="mt-4 max-w-[12ch] text-3xl font-semibold leading-tight tracking-[-0.035em] sm:text-4xl">
-              The public layer is earned.
-            </h2>
-          </div>
-          <ol className="platform-reveal grid gap-0 lg:col-span-8 lg:grid-cols-3">
-            {PROJECTION_STEPS.map((step) => (
-              <li
-                key={step.index}
-                className="border-t border-white/12 py-5 lg:border-l lg:border-t-0 lg:px-5"
-              >
-                <span className="font-mono text-[10px] text-sky-300">{step.index}</span>
-                <h3 className="mt-4 text-sm font-semibold">{step.label}</h3>
-                <p className="mt-2 text-xs leading-5 text-white/50">{step.description}</p>
-              </li>
-            ))}
-          </ol>
-        </section>
-
-        <section
           id="live-profiles"
           className="border-b border-white/14 py-10"
           aria-labelledby="live-profiles-title"
@@ -226,16 +221,16 @@ export default function PlatformHome({ profiles, embedded = false }: PlatformHom
           <div className="platform-reveal flex items-end justify-between gap-5 pb-4">
             <div>
               <p className="font-mono text-[9px] uppercase tracking-[0.17em] text-sky-200">
-                02 / Live registry
+                01 / Live profile
               </p>
               <h2
                 id="live-profiles-title"
                 className="mt-3 text-2xl font-semibold tracking-[-0.025em] sm:text-3xl"
               >
-                One real profile before a network.
+                Meet the creator.
               </h2>
             </div>
-            <span className="hidden font-mono text-[9px] uppercase text-white/35 sm:block">
+            <span className="hidden font-mono text-[9px] uppercase text-white/60 sm:block">
               No ranking · No inferred score
             </span>
           </div>
@@ -257,7 +252,7 @@ export default function PlatformHome({ profiles, embedded = false }: PlatformHom
                   <span className="mt-1 block text-xs text-white/45">
                     @{profile.handle} · {profile.identity.location}
                   </span>
-                  <span className="mt-1 block font-mono text-[9px] uppercase tracking-[0.1em] text-white/28">
+                  <span className="mt-1 block font-mono text-[9px] uppercase tracking-[0.1em] text-white/55">
                     Owner reviewed {formatReviewDate(profile.publication.reviewedAt)}
                   </span>
                 </span>
@@ -272,17 +267,43 @@ export default function PlatformHome({ profiles, embedded = false }: PlatformHom
           </div>
         </section>
 
+        <section
+          id="projection-method"
+          className="grid gap-8 border-b border-white/14 py-10 lg:grid-cols-12"
+        >
+          <div className="platform-reveal lg:col-span-4">
+            <p className="font-mono text-[9px] uppercase tracking-[0.17em] text-sky-200">
+              02 / How sharing works
+            </p>
+            <h2 className="mt-4 max-w-[12ch] text-3xl font-semibold leading-tight tracking-[-0.035em] sm:text-4xl">
+              You choose what to share.
+            </h2>
+          </div>
+          <ol className="platform-reveal grid gap-0 lg:col-span-8 lg:grid-cols-3">
+            {PROJECTION_STEPS.map((step) => (
+              <li
+                key={step.index}
+                className="border-t border-white/12 py-5 lg:border-l lg:border-t-0 lg:px-5"
+              >
+                <span className="font-mono text-[10px] text-sky-300">{step.index}</span>
+                <h3 className="mt-4 text-sm font-semibold">{step.label}</h3>
+                <p className="mt-2 text-xs leading-5 text-white/50">{step.description}</p>
+              </li>
+            ))}
+          </ol>
+        </section>
+
         <footer className="platform-reveal grid gap-7 py-10 lg:grid-cols-[minmax(0,1fr)_auto] lg:items-end">
           <div>
             <p className="font-mono text-[9px] uppercase tracking-[0.17em] text-sky-200">
-              03 / Pilot boundary
+              03 / Future pilots
             </p>
             <h2 className="mt-4 max-w-[18ch] text-2xl font-semibold leading-tight tracking-[-0.03em] sm:text-3xl">
-              The system is being proved in public with its creator first.
+              Interested in a profile of your own?
             </h2>
             <p className="mt-3 max-w-2xl text-sm leading-6 text-white/52">
-              A second participant enters only when the profile modules and privacy boundary can
-              survive a second real person. Not before.
+              Dessi is testing DG-OS with her own work first. Get in touch to discuss a future
+              pilot.
             </p>
           </div>
           {pilotProfile ? (
@@ -356,11 +377,12 @@ export default function PlatformHome({ profiles, embedded = false }: PlatformHom
         }
         .platform-node text,
         .platform-output text {
-          fill: rgba(226, 232, 240, 0.48);
+          fill: rgba(226, 232, 240, 0.72);
           font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
-          font-size: 8px;
-          letter-spacing: 0.12em;
+          font-size: 13px;
+          letter-spacing: 0.04em;
         }
+        .platform-node .platform-public-label { transform: translateY(-60px); }
         .platform-node.is-active circle {
           fill: #7dd3fc;
           transform: scale(1.25);
@@ -380,6 +402,7 @@ export default function PlatformHome({ profiles, embedded = false }: PlatformHom
           fill: none;
           stroke: rgba(125, 211, 252, 0.45);
           transition: cx 520ms cubic-bezier(0.16, 1, 0.3, 1);
+          transform-box: fill-box;
           animation: platform-pulse 1.8s ease-out infinite;
         }
         .platform-primary-link,
@@ -389,9 +412,9 @@ export default function PlatformHome({ profiles, embedded = false }: PlatformHom
         }
         .platform-primary-link:hover,
         .platform-primary-link:focus-visible {
-          border-color: #bae6fd;
-          color: #e0f2fe;
-          outline: none;
+          background: #fff;
+          outline: 2px solid #7dd3fc;
+          outline-offset: 3px;
         }
         .platform-profile-row:hover,
         .platform-profile-row:focus-visible {
@@ -431,12 +454,10 @@ export default function PlatformHome({ profiles, embedded = false }: PlatformHom
           }
           .platform-node text,
           .platform-output text {
-            font-size: 15px;
+            font-size: 16px;
             letter-spacing: 0;
           }
-          .platform-node .platform-public-label {
-            transform: translateY(-60px);
-          }
+
           .platform-home figure figcaption {
             font-size: 10px;
           }
@@ -454,7 +475,7 @@ export default function PlatformHome({ profiles, embedded = false }: PlatformHom
             grid-column: 2 / -1;
           }
         }
-        @media (max-height: 800px) and (min-width: 900px) {
+        @media (max-height: 950px) and (min-width: 900px) {
           .platform-home.is-embedded > div {
             padding-top: 1rem;
           }
@@ -479,8 +500,8 @@ export default function PlatformHome({ profiles, embedded = false }: PlatformHom
           }
           .platform-home.is-embedded .platform-projection-graphic {
             aspect-ratio: auto;
-            height: 270px;
-            min-height: 270px;
+            height: clamp(240px, 36vh, 355px);
+            min-height: 0;
           }
         }
         @media (prefers-reduced-motion: reduce) {
@@ -488,7 +509,8 @@ export default function PlatformHome({ profiles, embedded = false }: PlatformHom
           .platform-reveal,
           .platform-signal,
           .platform-orbit,
-          .platform-traveller {
+          .platform-traveller, .platform-node circle, .platform-profile-arrow {
+            transition: none !important;
             animation: none !important;
           }
         }
