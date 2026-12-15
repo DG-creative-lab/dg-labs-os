@@ -634,6 +634,10 @@
   gap: 26px 44px;
   padding: 10px 0 30px;
 }
+.case-how .case-recovery {
+  grid-column: 1 / -1;
+  max-width: 76ch;
+}
 .case-how h3 {
   font-weight: 600;
   font-size: 14px;

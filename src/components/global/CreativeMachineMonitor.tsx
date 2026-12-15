@@ -229,10 +229,24 @@ export default function CreativeMachineMonitor({
     </nav>
   ) : null;
 
+  const opening =
+    profile.handle === 'dessi' ? (
+      <>
+        At Publicis Media, I built OneSuite’s Programmatic agent for teams supporting{' '}
+        <strong className="font-medium text-white">three global advertiser accounts</strong>. I
+        automated onboarding, saving{' '}
+        <strong className="font-medium text-white">at least three days</strong> of coordination per
+        cycle.
+      </>
+    ) : (
+      profile.identity.introduction
+    );
+
   const personalNote =
     profile.handle === 'dessi' ? (
       <div className="mt-4 max-w-xl text-sm leading-6 text-white/75">
-        <p>
+        <p>Open to applied AI, AI systems and forward-deployed engineering roles in London.</p>
+        <p className="mt-3">
           I’m curious about how people and machines learn together. When should an agent stop and
           ask a person?
         </p>
@@ -240,6 +254,7 @@ export default function CreativeMachineMonitor({
           <summary className="cursor-pointer py-2 text-xs font-semibold text-sky-200">
             About me and how I think
           </summary>
+          <p className="mt-2">{profile.identity.introduction}</p>
           <p className="mt-2">
             I studied philosophy and human rights before working in data and AI. I keep coming back
             to two questions. How do we know something is true? Who gets to decide what happens
@@ -739,9 +754,7 @@ export default function CreativeMachineMonitor({
           {profile.identity.headline}
         </h2>
         {landingActions}
-        <p className="mt-4 max-w-lg text-sm leading-6 text-white/65">
-          {profile.identity.introduction}
-        </p>
+        <p className="mt-4 max-w-lg text-sm leading-6 text-white/75">{opening}</p>
         {!showLandingActions ? (
           <nav
             aria-label="Start exploring"
@@ -825,8 +838,8 @@ export default function CreativeMachineMonitor({
               {profile.identity.headline}
             </h1>
             {landingActions}
-            <p className="mt-6 max-w-xl text-sm leading-6 text-white/62 sm:text-base sm:leading-7">
-              {profile.identity.introduction}
+            <p className="mt-4 max-w-xl text-sm leading-6 text-white/75 sm:text-base sm:leading-6">
+              {opening}
             </p>
             {!showLandingActions ? (
               <a

@@ -30,14 +30,19 @@ test.describe('desktop smoke', () => {
     ).toBeVisible();
 
     await expect(
-      page.getByText('I’m an AI systems engineer with a background in consulting', { exact: false })
-    ).toBeVisible();
+      page.getByText('three global advertiser accounts', { exact: true })
+    ).toBeInViewport();
+    await expect(page.getByText('at least three days', { exact: true })).toBeInViewport();
     await expect(page.getByRole('link', { name: 'Download CV' })).toHaveAttribute(
       'href',
       '/cv/Dessi_Georgieva_CV.pdf'
     );
     await expect(page.getByText('Choose a process', { exact: false })).toBeVisible();
     await page.getByText('About me and how I think').click();
+    await expect(
+      page.getByText('I’m an AI systems engineer with a background in consulting', { exact: false })
+    ).toBeVisible();
+
     await expect(page.getByRole('link', { name: 'Greg Egan’s Permutation City' })).toHaveAttribute(
       'href',
       'https://www.gregegan.net/PERMUTATION/Permutation.html'
@@ -126,6 +131,9 @@ test.describe('desktop smoke', () => {
     for (const action of [work, cv, contact, explore]) {
       await expect(action).toBeInViewport({ ratio: 1 });
     }
+    await expect(page.getByText('at least three days', { exact: true })).toBeInViewport({
+      ratio: 1,
+    });
     expect(await page.locator('.creative-monitor').evaluate((el) => el.scrollTop)).toBe(0);
 
     // Reach the actions from a fresh visit using the keyboard, then activate the download.
@@ -183,6 +191,8 @@ test.describe('desktop smoke', () => {
       'https://dg-os.com/@dessi'
     );
     await expect(page.getByRole('dialog', { name: 'DG-OS Browser' })).toBeVisible();
+    await expect(page.getByText(/At Publicis Media, I built OneSuite/)).toBeVisible();
+    await page.getByText('About me and how I think').click();
     await expect(
       page.getByText(
         'My production work has focused on multi-tenant systems for marketing and advertising.',
@@ -406,6 +416,7 @@ test.describe('desktop smoke', () => {
     await expect(page.getByRole('dialog', { name: 'Profile Agent' })).toBeVisible();
 
     const input = page.getByRole('textbox', { name: "Ask Dessi's public profile" });
+    await expect(page.getByText('AI answers available', { exact: true })).toBeVisible();
     await input.fill('Who wrote The Geometry of Intention?');
     await input.press('Enter');
     await requestIntercepted;
@@ -694,7 +705,7 @@ test.describe('desktop smoke', () => {
     await evolutionPath.click();
     await expect(
       page.getByText(
-        'Operational data work became analytics platforms, then multi-tenant AI systems where evaluation and policy are first-class concerns.',
+        'I started by turning recurring reports into reusable datasets. At Publicis Media, I built the tools that let an agent use that data. The next question was who should approve a change to a campaign.',
         { exact: true }
       )
     ).toBeVisible();
@@ -887,4 +898,156 @@ test.describe('mobile smoke', () => {
     expect(networkHtml).toContain('The mobile index keeps every relationship readable.');
     expect(networkHtml).toContain('component-url="/src/components/network/NetworkApp.tsx"');
   });
+});
+
+test('a hiring visitor gets linked public answers without provider access', async ({ page }) => {
+  let chatRequests = 0;
+  await page.route('**/api/llm/health', (route) =>
+    route.fulfill({
+      json: {
+        ok: true,
+        providers: [{ provider: 'openrouter', configured: false, status: 'missing_key' }],
+      },
+    })
+  );
+  await page.route('**/api/chat/stream', (route) => {
+    chatRequests++;
+    return route.abort();
+  });
+  await page.goto('/apps/terminal');
+  await expect(page.getByText('Profile search available', { exact: true })).toBeVisible();
+  const results = page.getByRole('region', { name: 'Profile search results' });
+  for (const [label, answer] of [
+    ['What has Dessi built?', 'three global advertiser accounts'],
+    ['Which work demonstrates agent reliability?', 'tool selection'],
+    ['What kind of problems is Dessi best suited to solve?', 'turning an AI prototype'],
+  ]) {
+    await page.getByRole('button', { name: label + ' →' }).click();
+    await expect(results).toContainText(answer);
+    await expect(results.getByRole('link').first()).toHaveAttribute(
+      'href',
+      'https://dg-os.com/@dessi/onesuite-programmatic'
+    );
+    await expect(results).not.toContainText('Identity aliases');
+    await page.getByRole('button', { name: 'Start over' }).click();
+    await expect(results).toHaveCount(0);
+  }
+  const input = page.getByRole('textbox', { name: "Ask Dessi's public profile" });
+  await input.fill('What did Dessi personally build at Publicis Media?');
+  await input.press('Enter');
+  await expect(results).toContainText('DV360');
+  await input.fill('What is zxyzzq?');
+  await input.press('Enter');
+  await expect(page.getByText(/couldn’t find a matching profile record/)).toBeVisible();
+  await expect(page.getByText(/1 reviewed record/)).toHaveCount(0);
+  expect(chatRequests).toBe(0);
+  expect(
+    await page.evaluate(() => sessionStorage.getItem('dg_labs_terminal_llm_count'))
+  ).toBeNull();
+});
+
+test('cancelling delayed profile search cannot restore an old result', async ({ page }) => {
+  await page.route('**/api/llm/health', (route) =>
+    route.fulfill({
+      json: {
+        ok: true,
+        providers: [{ provider: 'openrouter', configured: false, status: 'timeout' }],
+      },
+    })
+  );
+  let release!: () => void;
+  const hold = new Promise<void>((resolve) => {
+    release = resolve;
+  });
+  await page.route('**/api/tools', async (route) => {
+    await hold;
+    await route.continue();
+  });
+  await page.goto('/apps/terminal');
+  await expect(page.getByText('Profile search available', { exact: true })).toBeVisible();
+  const pending = page.waitForRequest('**/api/tools');
+  await page.getByRole('button', { name: 'What has Dessi built? →' }).click();
+  await pending;
+  try {
+    await page
+      .getByRole('button', { name: /stop|cancel/i })
+      .first()
+      .click({ timeout: 4000 });
+  } finally {
+    release();
+  }
+  await page.getByRole('button', { name: 'Start over' }).click();
+  await page.getByRole('button', { name: 'Which work demonstrates agent reliability? →' }).click();
+  const results = page.getByRole('region', { name: 'Profile search results' });
+  await expect(results).toHaveCount(1);
+  await expect(results).toContainText('independent beta');
+  await expect(results).not.toContainText('Learning Foundry');
+});
+
+test('the web CV links directly to the selected profile', async ({ page }) => {
+  await page.goto('/@dessi/resume');
+  await expect(page.getByRole('link', { name: 'Portfolio', exact: true })).toHaveAttribute(
+    'href',
+    'https://dg-os.com/@dessi'
+  );
+});
+
+test('recruiters can follow related evidence without losing project context', async ({ page }) => {
+  await page.goto('/@dessi');
+  await expect(
+    page.getByText(
+      /Open to applied AI, AI systems and forward-deployed engineering roles in London/
+    )
+  ).toBeVisible();
+  await page.goto('/@dessi/workbench');
+  const infra = page.getByRole('link', { name: 'Agent infrastructure and reliability' });
+  await infra.focus();
+  await page.keyboard.press('Enter');
+  await expect(
+    page.getByRole('heading', { name: 'Gateplane Agent Control Plane' })
+  ).toBeInViewport();
+  await expect(
+    page.locator('#project-gateplane-enterprise-auth').getByRole('link', { name: /See evaluation/ })
+  ).toHaveAttribute('href', '/systems#case-gateplane-control-plane');
+  await page.goto('/@dessi/onesuite-programmatic');
+  await page.getByText('How it worked', { exact: true }).click();
+  await expect(
+    page.getByRole('heading', { name: 'When development deployments stopped' })
+  ).toBeVisible();
+  await page.goto('/@dessi/agentic-commerce');
+  await expect(page.getByText(/I designed the workspace, the experiments/)).toBeVisible();
+  await expect(page.getByText(/Our team gave ChatGPT/)).toBeVisible();
+  await page.getByRole('link', { name: /What changed in this project/ }).click();
+  const limits = page.getByText('No public coding-task solve-rate benchmark yet.', { exact: true });
+  await expect(limits).toBeHidden();
+  await page.locator('summary').filter({ hasText: 'Current boundaries' }).click();
+  await expect(limits).toBeVisible();
+});
+
+test('a failed provider can still show the retrieved case with an explicit search label', async ({
+  page,
+}) => {
+  await page.route('**/api/llm/health', (route) =>
+    route.fulfill({
+      json: {
+        ok: true,
+        providers: [{ provider: 'openrouter', configured: true, status: 'healthy' }],
+      },
+    })
+  );
+  let calls = 0;
+  await page.route('**/api/chat/stream', (route) => {
+    calls++;
+    return route.fulfill({
+      status: 503,
+      json: { code: 'PROVIDER_ERROR', message: 'Service unavailable' },
+    });
+  });
+  await page.goto('/apps/terminal');
+  await expect(page.getByText('AI answers available', { exact: true })).toBeVisible();
+  await page.getByRole('button', { name: 'Which work demonstrates agent reliability? →' }).click();
+  const results = page.getByRole('region', { name: 'Profile search results' });
+  await expect(results).toContainText('No AI generation');
+  await expect(results).toContainText('tool selection');
+  expect(calls).toBe(1);
 });

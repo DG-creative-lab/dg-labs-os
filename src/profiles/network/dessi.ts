@@ -952,7 +952,7 @@ const networkPaths: readonly NetworkPath[] = [
     id: 'data-to-agents',
     question: 'How did Dessi move from data work to agent systems?',
     answer:
-      'Operational data work became analytics platforms, then multi-tenant AI systems where evaluation and policy are first-class concerns.',
+      'I started by turning recurring reports into reusable datasets. At Publicis Media, I built the tools that let an agent use that data. The next question was who should approve a change to a campaign.',
     nodeIds: [
       'career-data-operations',
       'career-analytics-platforms',
@@ -1038,7 +1038,7 @@ export const dessiNetworkModule = definePublicNetworkModule({
   profileId: dessiProfileProjection.profileId,
   handle: dessiProfileProjection.handle,
   projectionVersion: dessiProfileProjection.projectionVersion,
-  networkVersion: 9,
+  networkVersion: 10,
   status: 'published',
   title: 'System Map',
   description:

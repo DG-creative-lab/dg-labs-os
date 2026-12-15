@@ -2,7 +2,7 @@
 
 **AI Systems Engineer · Enterprise Agents and Applied AI**
 
-London, UK · [dessi.georgieva8@gmail.com](mailto:dessi.georgieva8@gmail.com) · [LinkedIn](https://www.linkedin.com/in/dessi-georgieva/) · [GitHub](https://github.com/DG-creative-lab) · [Portfolio](https://dg-os.com/) · [AI Knowledge Hub](https://ai-knowledge-hub.org/)
+London, UK · [dessi.georgieva8@gmail.com](mailto:dessi.georgieva8@gmail.com) · [LinkedIn](https://www.linkedin.com/in/dessi-georgieva/) · [GitHub](https://github.com/DG-creative-lab) · [Portfolio](https://dg-os.com/@dessi) · [AI Knowledge Hub](https://ai-knowledge-hub.org/)
 
 ---
 

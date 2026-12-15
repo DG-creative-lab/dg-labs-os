@@ -14,6 +14,13 @@ export type KnowledgeEntry = {
   title: string;
   tags: string[];
   confidence: ConfidenceLevel;
+  // Optional display excerpts in the in-memory search index, never verified claims.
+  highlights?: Partial<
+    Record<
+      'identity' | 'availability' | 'production' | 'publicis' | 'reliability' | 'portfolio' | 'fit',
+      string
+    >
+  >;
   reviewedClaim?: { questions: readonly string[]; boundary?: string };
   sources: string[];
   lastVerified: string;

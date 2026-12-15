@@ -7,7 +7,7 @@ export const dessiResumeModule = definePublicResumeModule({
   profileId: dessiProfileProjection.profileId,
   handle: dessiProfileProjection.handle,
   projectionVersion: dessiProfileProjection.projectionVersion,
-  resumeVersion: 10,
+  resumeVersion: 11,
   status: 'published',
   roleTitle: 'AI Systems Engineer · Enterprise Agents and Applied AI',
   summary: dessiProfileProjection.identity.introduction,
@@ -15,7 +15,7 @@ export const dessiResumeModule = definePublicResumeModule({
     { kind: 'public-email' },
     { kind: 'profile-link', linkId: 'linkedin' },
     { kind: 'profile-link', linkId: 'github-personal' },
-    { kind: 'website', label: 'Portfolio' },
+    { kind: 'profile-link', linkId: 'portfolio' },
     { kind: 'profile-link', linkId: 'news-hub' },
   ],
   focusAreas: [
@@ -168,6 +168,6 @@ export const dessiResumeModule = definePublicResumeModule({
     publishedAt: '2026-11-10T00:00:00Z',
     privateSourcesExcluded: true,
     sourcePolicy:
-      'Resume v10 includes only owner-reviewed public Profile, Workbench, and Evidence records selected in this module. Private and employer-confidential source material is excluded.',
+      'Resume v11 includes only owner-reviewed public Profile, Workbench, and Evidence records selected in this module. Private and employer-confidential source material is excluded.',
   },
 } as const);

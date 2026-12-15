@@ -6,6 +6,7 @@ export type TerminalEntry = {
   text: string;
 } & (
   | { kind: 'command' | 'output' | 'system' }
+  | { kind: 'profile-results'; context: EvidenceState }
   | { kind: 'narrative-reply'; context: EvidenceState }
   | { kind: 'reviewed-claim'; owner: string; boundary?: string }
 );

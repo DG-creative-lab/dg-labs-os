@@ -26,7 +26,7 @@ describe('public Resume modules', () => {
       publishedAt: '2026-11-10T00:00:00Z',
       privateSourcesExcluded: true,
       sourcePolicy:
-        'Resume v10 includes only owner-reviewed public Profile, Workbench, and Evidence records selected in this module. Private and employer-confidential source material is excluded.',
+        'Resume v11 includes only owner-reviewed public Profile, Workbench, and Evidence records selected in this module. Private and employer-confidential source material is excluded.',
     });
   });
 
@@ -47,6 +47,7 @@ describe('public Resume modules', () => {
     expect(markdown).toContain('Nov 2023 - Nov 2026');
     expect(markdown).toContain('three major global advertiser accounts');
     expect(markdown).toContain('AWS Bedrock AgentCore');
+    expect(markdown).toContain('[Portfolio](https://dg-os.com/@dessi)');
     expect(markdown).toContain('[AI Knowledge Hub](https://ai-knowledge-hub.org/)');
     expect(markdown.indexOf('three major global advertiser accounts')).toBeLessThan(
       markdown.indexOf('at least three days of cross-team coordination')

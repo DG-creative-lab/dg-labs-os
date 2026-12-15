@@ -94,6 +94,7 @@ export default function AgentsTerminal({ profile }: { profile: ActiveProfileRunt
   const [lastAnswerMeta, setLastAnswerMeta] = useState<LastAnswerMeta | null>(null);
   const [streamingAnswer, setStreamingAnswer] = useState('');
   const [streamingStatus, setStreamingStatus] = useState('');
+  const [controlsReady, setControlsReady] = useState(false);
   const [history, setHistory] = useState<TerminalEntry[]>([]);
   const nextIdRef = useRef(1);
   const toolAbortRef = useRef<AbortController | null>(null);
@@ -108,17 +109,28 @@ export default function AgentsTerminal({ profile }: { profile: ActiveProfileRunt
   useEffect(() => {
     if (!outputRef.current) return;
     if (history.length === 0 && !streamingAnswer && !streamingStatus) return;
-    outputRef.current.scrollTo({
-      top: outputRef.current.scrollHeight,
-      behavior: 'smooth',
-    });
+    const latest = history.at(-1);
+    const answer =
+      latest?.kind === 'profile-results'
+        ? outputRef.current.querySelector('[data-result-id="' + latest.id + '"]')
+        : null;
+    if (answer) {
+      answer.scrollIntoView({ block: 'nearest' });
+      if (answer.clientHeight > outputRef.current.clientHeight)
+        answer.scrollIntoView({ block: 'start' });
+    } else {
+      outputRef.current.scrollTo({ top: outputRef.current.scrollHeight, behavior: 'smooth' });
+    }
     // Keep terminal input alive after output updates.
     inputRef.current?.focus();
   }, [history, streamingAnswer, streamingStatus]);
 
   useEffect(() => {
-    inputRef.current?.focus();
+    setControlsReady(true);
   }, []);
+  useEffect(() => {
+    if (controlsReady) inputRef.current?.focus();
+  }, [controlsReady]);
 
   const pushLine = (kind: 'command' | 'output' | 'system', text: string): TerminalEntry => ({
     id: nextIdRef.current++,
@@ -202,40 +214,36 @@ export default function AgentsTerminal({ profile }: { profile: ActiveProfileRunt
     `- cite: used ${toolUsage.cite} time(s)`,
   ];
 
-  const answerFromProfileIndex = async (query: string) => {
-    const result = await runRetrieveTool(query, undefined, 5);
-    if (!result || result.hits.length === 0) {
+  const showProfileResults = (result: RetrieveResult | null) => {
+    if (!result?.hits.length) {
       setHistory((previous) => [
         ...previous,
         pushLine(
           'output',
-          'The reviewed profile index does not contain enough material to answer that question yet.'
+          result
+            ? 'I couldn’t find a matching profile record. Try a project name or a specific skill.'
+            : 'Profile search is temporarily unavailable. Please try again.'
         ),
       ]);
       return;
     }
-
-    setLastEvidence({
-      query: result.query,
-      classification: result.classification,
-      verdict: 'profile-match',
-      hits: result.hits,
-      fromCache: result.fromCache,
+    const titles = new Set<string>();
+    const hits = result.hits.filter((hit) => {
+      const title = hit.title.toLowerCase();
+      if (titles.has(title)) return false;
+      titles.add(title);
+      return true;
     });
-    const chips = buildCitationChips(result.hits, []);
-    setLastAnswerMeta({
-      confidence: 'local-only',
-      chips,
-    });
-    setHistory((previous) => [
-      ...previous,
-      pushLine(
-        'output',
-        'Generative synthesis is not connected, so I found the closest reviewed profile records instead.'
-      ),
-      ...result.hits.slice(0, 3).map((hit) => pushLine('output', `${hit.title}: ${hit.snippet}`)),
-      pushLine('system', 'Connect an AI provider if you want these records synthesized.'),
-    ]);
+    const context: EvidenceState = { ...result, hits, verdict: 'profile-match' };
+    setLastEvidence(context);
+    setLastAnswerMeta({ confidence: 'local-only', chips: buildCitationChips(hits, []) });
+    const entry: TerminalEntry = {
+      id: nextIdRef.current++,
+      kind: 'profile-results',
+      text: result.query,
+      context,
+    };
+    setHistory((previous) => [...previous, entry]);
   };
 
   const askLlm = async (rawQuery: string) => {
@@ -250,7 +258,11 @@ export default function AgentsTerminal({ profile }: { profile: ActiveProfileRunt
     }
 
     const strictEvidenceMode = settings.strictEvidenceMode;
-    if (!strictEvidenceMode) {
+    const useProfileSearch =
+      !strictEvidenceMode &&
+      !byokApiKey.trim() &&
+      (!providerHealth.configured || providerHealth.status !== 'healthy');
+    if (!strictEvidenceMode && !useProfileSearch) {
       const sessionCount = getAndIncrementLlmCount();
       if (sessionCount > settings.llmSessionCap) {
         setHistory((prev) => [
@@ -262,11 +274,6 @@ export default function AgentsTerminal({ profile }: { profile: ActiveProfileRunt
         ]);
         return;
       }
-
-      if (!byokApiKey.trim() && providerHealth.status === 'missing_key') {
-        await answerFromProfileIndex(query);
-        return;
-      }
     }
 
     const controller = new AbortController();
@@ -275,9 +282,16 @@ export default function AgentsTerminal({ profile }: { profile: ActiveProfileRunt
 
     setIsLlmBusy(true);
     setStreamingAnswer('');
-    setStreamingStatus(strictEvidenceMode ? 'Checking reviewed claims…' : 'Preparing answer…');
+    setStreamingStatus(
+      strictEvidenceMode
+        ? 'Checking reviewed claims…'
+        : useProfileSearch
+          ? 'Searching public work…'
+          : 'Preparing answer…'
+    );
     setLastEvidence(null);
     setLastAnswerMeta(null);
+    let retrieveResult: RetrieveResult | null = null;
     try {
       if (strictEvidenceMode) {
         const result = await runCiteTool(query, controller.signal);
@@ -311,7 +325,12 @@ export default function AgentsTerminal({ profile }: { profile: ActiveProfileRunt
 
       let retrievalLines: string[] = [];
 
-      const retrieveResult = await runRetrieveTool(query, controller.signal, 6);
+      retrieveResult = await runRetrieveTool(query, controller.signal, 6);
+      if (llmAbortRef.current !== controller) return;
+      if (useProfileSearch) {
+        showProfileResults(retrieveResult);
+        return;
+      }
       if (retrieveResult) {
         const hits = retrieveResult.hits;
         const classification = retrieveResult.classification;
@@ -404,6 +423,11 @@ export default function AgentsTerminal({ profile }: { profile: ActiveProfileRunt
       if (!response.ok || streamErrorPayload || !message) {
         setStreamingAnswer('');
         setStreamingStatus('');
+        if (llmAbortRef.current !== controller) return;
+        if (retrieveResult?.hits.length) {
+          showProfileResults(retrieveResult);
+          return;
+        }
         const errorRecord =
           resolvedPayload && typeof resolvedPayload === 'object'
             ? (resolvedPayload as Record<string, unknown>)
@@ -486,7 +510,15 @@ export default function AgentsTerminal({ profile }: { profile: ActiveProfileRunt
       if (llmAbortRef.current !== controller) return;
       setStreamingAnswer('');
       setStreamingStatus('');
-      const requestLabel = strictEvidenceMode ? 'Evidence check' : 'LLM';
+      if (retrieveResult?.hits.length) {
+        showProfileResults(retrieveResult);
+        return;
+      }
+      const requestLabel = strictEvidenceMode
+        ? 'Evidence check'
+        : useProfileSearch
+          ? 'Profile search'
+          : 'LLM';
       const timeoutMessage =
         error instanceof DOMException && error.name === 'AbortError'
           ? `${requestLabel} timed out after ${Math.round(settings.llmTimeoutMs / 1000)}s.`
@@ -999,6 +1031,7 @@ export default function AgentsTerminal({ profile }: { profile: ActiveProfileRunt
         }`}
       >
         <TerminalTranscript
+          controlsReady={controlsReady}
           outputRef={outputRef}
           inputRef={inputRef}
           history={history}
