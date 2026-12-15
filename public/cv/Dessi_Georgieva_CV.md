@@ -70,8 +70,8 @@ _Independent prototype · Active development · [Repository](https://github.com/
 
 _Collaborative public system · Active · [Repository](https://github.com/ai-knowledge-hub/deep-dive-analysis-agentic-commerce-augmentation)_
 
-- I built Agentic Commerce to check product readiness, compare descriptions against shopper needs, and carry evidence into the next recommendation. Teams review proposed actions while simulated comparisons and external observations remain distinct.
-- I designed a learning loop that uses previous results to inform later descriptions and shopping questions. It recommends whether to move a candidate forward, revise it, or reject the idea, with scoped tools, human approval and recovery controls.
+- I built a supervised commerce workspace that compares product descriptions against buyer questions and flags missing evidence about stock, delivery and returns.
+- I designed a learning loop that uses earlier results to propose the next test. Teams approve each action separately and can distinguish simulations from recorded assistant responses.
 
 ### Gateplane Agent Control Plane
 

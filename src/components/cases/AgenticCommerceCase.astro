@@ -4,7 +4,11 @@ interface Props {
   selectedWorkPath: string;
   contribution: string;
   limitation: string;
-  sources: { repository: string; article: string };
+  sources: {
+    repository: string;
+    article: string;
+    records: readonly { label: string; url: string }[];
+  };
   embedded?: boolean;
 }
 const {
@@ -15,7 +19,7 @@ const {
   sources,
   embedded = false,
 } = Astro.props;
-const { repository, article } = sources;
+const { repository, article, records } = sources;
 const Surface = embedded ? 'article' : 'main';
 const prefix = embedded ? 'browser-commerce' : 'commerce';
 ---
@@ -33,7 +37,7 @@ const prefix = embedded ? 'browser-commerce' : 'commerce';
       <p class="commerce-subtitle">{subtitle}</p>
       <p class="commerce-role">
         <span>Dessi’s contribution</span>
-        Product design, experiments, evidence learning and the supervised agent runtime.
+        Product design, experiments, the learning loop and the supervised agent runtime.
       </p>
     </div>
     <figure class="commerce-loop">
@@ -102,7 +106,7 @@ const prefix = embedded ? 'browser-commerce' : 'commerce';
 
   <div class="commerce-context">
     <p><span>Project</span>Collaborative public system · Active development</p>
-    <p><span>Focus</span>Product readiness, discovery and consideration</p>
+    <p><span>Focus</span>Product discovery and buyer decisions</p>
     <a href={`#${prefix}-learning-flow`}
       >Follow the learning flow <span aria-hidden="true">↓</span></a
     >
@@ -111,17 +115,16 @@ const prefix = embedded ? 'browser-commerce' : 'commerce';
   <section class="commerce-story">
     <p class="commerce-kicker">The problem</p>
     <div>
-      <h2>The shopping question<br />has a new reader.</h2>
+      <h2>What can the assistant verify?</h2>
       <p>
-        A shopper asks an AI assistant for a product that fits a particular need, budget and set of
-        constraints. For a brand, that creates practical questions: can the agent access the product
-        information? Does that information explain why the product fits? What should the team
-        improve first?
+        A shopper needs a TV for a bright room and wants it delivered by Friday. The manufacturer
+        can explain how the screen handles glare. A delivery promise depends on a particular seller,
+        the stock they hold and the buyer’s postcode.
       </p>
       <p>
-        I designed a commerce workspace that turns those questions into a repeatable process. A team
-        sets a product objective, reviews a proposed experiment and follows the work through
-        recommendations, evidence and approval.
+        I designed a workspace where a team can investigate each question. Scout, the commerce
+        assistant, proposes a plan for an existing experiment. The team chooses which descriptions
+        to compare, reviews the plan and approves each action separately.
       </p>
     </div>
   </section>
@@ -146,9 +149,9 @@ const prefix = embedded ? 'browser-commerce' : 'commerce';
         <div>
           <h3>Check the facts agents can reach.</h3>
           <p>
-            The workflow checks product information and discovery readiness, including gaps in
-            price, availability, product links and supported protocol information. Configured
-            connections can read UCP catalogs and ACP product feeds; results identify their source.
+            The team checks price, availability and product links, then looks at where the records
+            came from. A local record can pass every readiness check while the team still has no
+            evidence that a shopping assistant reached the live catalogue.
           </p>
         </div>
       </li>
@@ -157,9 +160,9 @@ const prefix = embedded ? 'browser-commerce' : 'commerce';
         <div>
           <h3>Compare a proposed improvement.</h3>
           <p>
-            Alternative descriptions are assessed against the current version using a shared set of
-            questions. Simulated comparisons help screen possibilities. Recorded observations from
-            external shopping surfaces remain a separate kind of evidence.
+            The team tests two descriptions against the same questions. Simulations help narrow the
+            options. For an observed comparison, the reviewer saves each prompt, response and set of
+            conditions, then checks which claims the sources support.
           </p>
         </div>
       </li>
@@ -168,10 +171,9 @@ const prefix = embedded ? 'browser-commerce' : 'commerce';
         <div>
           <h3>Give the next experiment a starting point.</h3>
           <p>
-            The system records what was tested, which evidence supported it and what remains
-            uncertain. Previous results inform new descriptions, while reusable patterns help shape
-            later shopping questions. The recommendation can move a candidate forward, suggest
-            another revision or reject the underlying idea.
+            Earlier results inform new descriptions and shopping questions. The team can advance a
+            candidate, revise it or reject the idea. When a decision depends on a missing fact, the
+            next step is to collect evidence.
           </p>
         </div>
       </li>
@@ -179,34 +181,41 @@ const prefix = embedded ? 'browser-commerce' : 'commerce';
   </section>
 
   <section class="commerce-story commerce-example">
-    <p class="commerce-kicker">An illustrative example</p>
+    <p class="commerce-kicker">TV comparison / 4 December 2026</p>
     <div>
-      <h2>“Running shoes for wet roads,<br />under £120.”</h2>
+      <h2>“Can it arrive by Friday?”</h2>
       <p>
-        A generic description may leave that question unanswered, even when the product’s
-        specifications contain relevant details. The team can test a description that makes those
-        details clearer, using the same shopping questions as the original.
+        We gave ChatGPT two versions of the same information about a 55-inch Samsung TV. Using the
+        same source notes in fresh conversations, we asked about daytime glare, delivery to London
+        by Friday and free collection if the buyer changed their mind.
       </p>
       <p>
-        A stronger simulated result gives the team a candidate for further validation. When external
-        observations are recorded, they add another source of evidence to the next decision. The
-        useful learning is the link between the need, the change and the evidence.
+        We recorded six responses, one pair per question. Both answers about glare kept the
+        manufacturer’s qualifications. Neither delivery answer identified a seller with stock who
+        could meet the deadline. Samsung’s returns policy couldn’t tell us what another retailer
+        would charge for collection.
+      </p>
+      <p>
+        None of the three pairs had evidence for all five stages. We couldn’t tell whether the
+        rewrite helped. Before testing another version, we needed a specific seller’s offer,
+        delivery commitment and return terms.
       </p>
     </div>
   </section>
 
   <section class="commerce-story">
-    <p class="commerce-kicker">Why this approach is useful</p>
+    <p class="commerce-kicker">How we assessed the answers</p>
     <div>
-      <h2>The next recommendation<br />has a history.</h2>
+      <h2>Where did the evidence run out?</h2>
       <p>
-        The design connects shopper needs, accessible product facts and repeatable experiments.
-        Teams can inspect the reason for a recommendation and the evidence behind it, then decide
-        what happens next. Each cycle retains useful context for the next one.
+        Could the assistant reach the source? Did it describe the right product? Did the product
+        meet the buyer’s constraints? Could the assistant verify an offer? Could the buyer take the
+        next step?
       </p>
       <p>
-        The result is a workspace for investigating agentic commerce through practical experiments
-        and retaining what those experiments teach.
+        We supplied the notes and asked the assistant to avoid browsing or buying. That left page
+        access unknown and the next step unobserved. The report keeps those gaps visible so a
+        reviewer can see why the comparison was inconclusive.
       </p>
     </div>
   </section>
@@ -224,16 +233,23 @@ const prefix = embedded ? 'browser-commerce' : 'commerce';
         </p>
         <h3>Evidence that informs later work</h3>
         <p>
-          The application maintains evidence updates scoped to a client, brand and product.
-          Evidence-informed generation uses previous variants, results and validations; relevant
-          stored patterns can also feed later question generation. Learning scores are heuristic,
-          not calibrated probabilities of commercial success.
+          The application keeps results scoped to the client, brand and product. Saving a buyer
+          assessment alone cannot update beliefs, approve an action or publish a change. Learning
+          scores are heuristic. They do not estimate the probability of commercial success.
         </p>
         <h3>Supervised execution</h3>
         <p>
           The current runtime runs reviewed steps sequentially. Creating a run does not approve its
-          actions. Software checks scope, permissions and approval, and retains execution records
-          for inspection and recovery.
+          actions. If a charge check pauses a supported step, the operator can resume it after
+          reconciliation and reuse the response saved at the checkpoint. Expired approvals require a
+          fresh decision.
+        </p>
+        <h3>Checking a saved experiment</h3>
+        <p>
+          On 13 December we reopened a copy of a separate simulation using a test identity. The
+          system verified receipts for all nine actions and showed reported charges for ten requests
+          without repeating paid work. That confirmed execution. The simulation measured neither
+          buyer behaviour nor sales.
         </p>
         <h3>Read-only discovery connections</h3>
         <p>
@@ -249,11 +265,16 @@ const prefix = embedded ? 'browser-commerce' : 'commerce';
       <div class="commerce-detail-copy commerce-sources">
         <p>{contribution}</p>
         <p>
-          The public repository documents the current implementation. Dessi’s build account
-          describes the earlier prototype and the distinction between simulated fit, observed
-          visibility and commercial outcomes. The fictional example above reports no measured
-          result.
+          The first record covers the six TV responses and their limitations. The second covers a
+          separate review of saved work. Dessi’s build account describes the earlier prototype.
         </p>
+        {
+          records.map(({ label, url }) => (
+            <a href={url}>
+              {label} <span aria-hidden="true">↗</span>
+            </a>
+          ))
+        }
         <a href={repository}>Explore the public repository <span aria-hidden="true">↗</span></a>
         <a href={article}>Read Dessi’s build account <span aria-hidden="true">↗</span></a>
         <a href={`${repository}/blob/main/docs/architecture-learning-loop.md`}
