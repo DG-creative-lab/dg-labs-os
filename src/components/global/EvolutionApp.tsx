@@ -229,25 +229,30 @@ export default function EvolutionApp({
         </div>
 
         <aside className="border-t border-white/12 pt-5 lg:col-span-4 lg:border-l lg:border-t-0 lg:pl-6 lg:pt-0">
-          <div className="flex items-end justify-between gap-4 pb-3">
-            <h2 className="text-xs font-semibold uppercase tracking-[0.14em] text-white/75">
-              Current boundaries
-            </h2>
-            <span className="font-mono text-[10px] text-white/60">
-              {String(evidenceEvolution.boundaries.length).padStart(2, '0')}
-            </span>
-          </div>
-          <ol className="border-t border-white/18">
-            {evidenceEvolution.boundaries.map((boundary, index) => (
-              <li
-                key={boundary}
-                className="grid grid-cols-[2rem_minmax(0,1fr)] gap-3 border-b border-white/10 py-4 text-xs leading-5"
+          <details className="group border-b border-white/15">
+            <summary className="flex min-h-11 cursor-pointer list-none items-center justify-between gap-3 pb-2 text-sm font-medium text-white/80">
+              Current boundaries ({evidenceEvolution.boundaries.length})
+              <span
+                aria-hidden="true"
+                className="text-sky-200 motion-safe:transition-transform group-open:rotate-45"
               >
-                <span className="font-mono text-sky-300">{String(index + 1).padStart(2, '0')}</span>
-                <span className="text-white/62">{boundary}</span>
-              </li>
-            ))}
-          </ol>
+                +
+              </span>
+            </summary>
+            <ol className="border-t border-white/18">
+              {evidenceEvolution.boundaries.map((boundary, index) => (
+                <li
+                  key={boundary}
+                  className="grid grid-cols-[2rem_minmax(0,1fr)] gap-3 border-b border-white/10 py-4 text-xs leading-5"
+                >
+                  <span className="font-mono text-sky-300">
+                    {String(index + 1).padStart(2, '0')}
+                  </span>
+                  <span className="text-white/62">{boundary}</span>
+                </li>
+              ))}
+            </ol>
+          </details>
           <a
             href="/systems"
             className="mt-6 inline-flex rounded-sm border border-sky-300/35 bg-sky-400/10 px-3 py-2 text-xs font-semibold text-sky-100 transition hover:bg-sky-400/20"

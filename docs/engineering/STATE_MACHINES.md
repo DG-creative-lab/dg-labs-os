@@ -155,3 +155,29 @@ A map link may name an initial path. Match it against the current profile’s pu
 selecting its first node. The server renders the answer. Path, search, filter and view controls
 stay disabled until the browser attaches their handlers. Missing or unknown paths select nothing. Activating the same path again
 clears it, as do search and category changes. Reloading the link restores its initial view.
+
+## Profile Agent search
+
+Starter buttons and text input wait for hydration so early typing cannot be lost.
+When AI is unavailable or its status is pending and the visitor has no personal key, use the
+profile search path. It shares the request controller, cancellation, timeout and reset guards
+with streamed answers. It does not consume the model allowance. Strict evidence always takes
+precedence and still needs one verified claim. A provider failure after retrieval may display the
+same selected records as search results. A cancelled request cannot publish results.
+
+Hiring questions can prioritise complete excerpts attached to the selected profile’s records.
+Each link comes from the matching record. Excerpts do not establish verification or change a
+source’s confidence. A missing source cannot supply a featured answer. Specialist questions use
+ordinary retrieval. Presentation can group duplicate titles without discarding searchable records.
+Fallback ranking retains all subject terms after removing question words and the selected
+identity. Unfamiliar wording cannot discard recognised skills or production terms. Location
+alone cannot select the availability excerpt, which requires an explicit availability cue.
+Fallback candidates must match a specific subject before generic hiring terms contribute to
+ranking. All named subjects must occur in the candidate’s indexed text regardless of preposition
+or word order. At least one must occur in its displayed excerpt, title or tags. Public record text
+can establish the remaining subjects without cutting the display excerpt mid-sentence.
+An absent technology therefore yields no records, including in a mixed known/unknown query.
+Query and candidate tokenization both preserve symbolic names such as C++ and C# as distinct terms.
+Question actions and their inflections, such as “done”, “doing”, “used”, “bring” and “improve”,
+remain ranking terms without becoming subject gates. Auxiliary forms such as “been” are question
+words. A named project or technology remains mandatory in these paraphrases.

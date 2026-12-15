@@ -63,7 +63,7 @@ function SystemMapNode({ data }: NodeProps<MapNode>) {
         event.stopPropagation();
         onSelect(item.id);
       }}
-      className={`nodrag nopan w-[172px] border bg-[#171719] px-3 py-2.5 text-left transition duration-200 ${
+      className={`nodrag nopan w-[172px] border bg-[#171719] px-3 py-2.5 text-left motion-safe:transition-colors motion-safe:duration-200 ${
         emphasized
           ? 'border-sky-300/80 text-white'
           : muted

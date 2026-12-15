@@ -232,7 +232,7 @@ function EvidencePanel({
                 </span>
                 <div className="min-w-0 flex-1">
                   <p className="text-sm leading-5 text-white/82">{hit.title}</p>
-                  <p className="mt-1 line-clamp-3 text-xs leading-5 text-white/42">{hit.snippet}</p>
+                  <p className="mt-1 text-xs leading-5 text-white/70">{hit.snippet}</p>
                   {hit.url ? (
                     <a
                       href={hit.url}

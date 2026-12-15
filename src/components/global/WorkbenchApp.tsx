@@ -1,5 +1,9 @@
 import { useEffect } from 'react';
-import { dessiPortfolioCases, dessiSystemStudies } from '../../data/portfolioCases';
+import {
+  dessiPortfolioCases,
+  dessiSystemStudies,
+  dessiWorkGroups,
+} from '../../data/portfolioCases';
 import type { ActiveProfileRuntime, PublicProfileModules } from '../../profiles';
 import {
   handleWorkbenchMenuAction,
@@ -49,16 +53,52 @@ export default function WorkbenchApp({
     };
   }, []);
 
+  const groups =
+    profile.handle === 'dessi'
+      ? dessiWorkGroups.flatMap((group) => {
+          const ids = group.ids.filter((id) =>
+            workbench.items.some((item) => item.category === 'Selected Systems' && item.id === id)
+          );
+          return ids.length ? [{ label: group.label, ids }] : [];
+        })
+      : [];
+  const order = groups.flatMap((group) => group.ids);
+  const rank = (id: string) => (order.includes(id) ? order.indexOf(id) : order.length);
+
   return (
     <section className="text-white">
       <h1 className="text-2xl font-semibold">Workbench</h1>
       <p className="mt-2 text-white/70">
         All projects, tools and technical details from {profile.identity.possessiveName} practice.
       </p>
-      <div className="mt-8 space-y-10">
+      {groups.length > 0 && (
+        <nav
+          aria-label="Browse work by interest"
+          className="mt-3 flex flex-wrap gap-x-5 text-sm text-sky-200"
+        >
+          {groups.map((group) => (
+            <a
+              key={group.label}
+              href={'#group-' + group.ids[0]}
+              className="inline-flex min-h-11 items-center gap-1 group hover:text-white focus-visible:outline-sky-200"
+            >
+              {group.label}{' '}
+              <span
+                aria-hidden="true"
+                className="motion-safe:transition-transform motion-safe:group-hover:translate-y-1 motion-safe:group-focus-visible:translate-y-1"
+              >
+                ↓
+              </span>
+            </a>
+          ))}
+        </nav>
+      )}
+      <div className="mt-6 space-y-10">
         {workbench.categories.map((category) => {
           const items = workbench.items.filter((item) => item.category === category);
           if (items.length === 0) return null;
+          if (category === 'Selected Systems' && groups.length)
+            items.sort((a, b) => rank(a.id) - rank(b.id));
           return (
             <section key={category} id={toWorkbenchSectionId(category)}>
               <div className="flex items-end justify-between gap-6 border-b border-white/15 pb-3">
@@ -76,6 +116,7 @@ export default function WorkbenchApp({
               </div>
               <div className="divide-y divide-white/10">
                 {items.map((item) => {
+                  const group = groups.find((section) => section.ids[0] === item.id);
                   const caseStudy = dessiPortfolioCases.find(
                     (study) => profile.handle === study.handle && item.id === study.workbenchItemId
                   );
@@ -123,8 +164,16 @@ export default function WorkbenchApp({
                     <article
                       key={item.id}
                       id={`project-${item.id}`}
-                      className="scroll-mt-20 target:bg-sky-300/5 grid gap-5 py-6 md:grid-cols-[minmax(0,0.9fr)_minmax(0,1.1fr)]"
+                      className="scroll-mt-20 target:bg-sky-300/5 grid gap-5 py-6 md:grid-cols-[minmax(0,0.9fr)_minmax(0,1.1fr)] motion-safe:transition-colors focus-within:bg-sky-300/[0.03]"
                     >
+                      {group && (
+                        <p
+                          id={'group-' + item.id}
+                          className="scroll-mt-20 md:col-span-2 text-sm font-medium text-sky-200"
+                        >
+                          {group.label}
+                        </p>
+                      )}
                       <div>
                         <p className="text-[10px] uppercase tracking-[0.16em] text-white/65">
                           {item.classification}
@@ -161,7 +210,7 @@ export default function WorkbenchApp({
                           <summary className="flex min-h-11 cursor-pointer list-none items-center justify-between text-xs text-sky-100">
                             Inspect evidence & links{' '}
                             <span
-                              className="font-mono text-sky-300 group-open:rotate-45"
+                              className="font-mono text-sky-300 motion-safe:transition-transform group-open:rotate-45"
                               aria-hidden="true"
                             >
                               +

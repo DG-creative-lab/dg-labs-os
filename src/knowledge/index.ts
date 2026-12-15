@@ -1,3 +1,4 @@
+import { profileHighlights } from './profileSearch';
 import { parse as parseYaml } from 'yaml';
 import type {
   ConfidenceLevel,
@@ -138,12 +139,20 @@ export const searchKnowledgeEntries = (
   const queryTokens = uniqueTokens(query);
   if (queryTokens.length === 0) return [];
 
+  const featured = profileHighlights(entries, query);
   const hits: KnowledgeHit[] = [];
   for (const entry of entries) {
     const title = entry.title.toLowerCase();
     const tags = entry.tags.join(' ').toLowerCase();
     const body = entry.content.toLowerCase();
 
+    // A relevant profile excerpt ranks above all lexical matches. Keep the full
+    // record and its original confidence for the provider context.
+    const position = featured.findIndex((hit) => hit.entry === entry);
+    if (position >= 0) {
+      hits.push({ ...entry, score: 10 * queryTokens.length + featured.length - position });
+      continue;
+    }
     let score = 0;
     for (const token of queryTokens) {
       if (title.includes(token)) score += 5;

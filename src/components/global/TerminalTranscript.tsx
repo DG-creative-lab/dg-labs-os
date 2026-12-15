@@ -5,6 +5,7 @@ import { confidenceBadgeText, normalizeTerminalNarrativeAnswer } from '../../uti
 import type { EvidenceState, LastAnswerMeta, TerminalEntry } from '../../services/terminalTypes';
 
 type TerminalTranscriptProps = {
+  controlsReady: boolean;
   outputRef: RefObject<HTMLDivElement | null>;
   inputRef: RefObject<HTMLTextAreaElement | null>;
   history: TerminalEntry[];
@@ -28,7 +29,7 @@ type TerminalTranscriptProps = {
 
 type TranscriptGroup =
   | { id: number; kind: 'command' | 'output' | 'system'; lines: string[] }
-  | Extract<TerminalEntry, { kind: 'reviewed-claim' | 'narrative-reply' }>;
+  | Extract<TerminalEntry, { kind: 'reviewed-claim' | 'narrative-reply' | 'profile-results' }>;
 
 const STARTER_QUESTIONS = [
   'What has Dessi built?',
@@ -36,12 +37,19 @@ const STARTER_QUESTIONS = [
   'What kind of problems is Dessi best suited to solve?',
 ] as const;
 
-function StarterQuestionList({ onSelect }: { onSelect: (question: string) => Promise<void> }) {
+function StarterQuestionList({
+  onSelect,
+  disabled,
+}: {
+  disabled: boolean;
+  onSelect: (question: string) => Promise<void>;
+}) {
   return (
     <div className="divide-y divide-white/10 border-y border-white/10">
       {STARTER_QUESTIONS.map((question, index) => (
         <button
           key={question}
+          disabled={disabled}
           type="button"
           onClick={() => void onSelect(question)}
           className="group grid w-full grid-cols-[2rem_1fr_auto] items-center gap-3 py-2.5 text-left text-sm text-white/72 transition hover:text-white"
@@ -63,7 +71,11 @@ const groupEntries = (history: readonly TerminalEntry[]): TranscriptGroup[] => {
   const groups: TranscriptGroup[] = [];
 
   for (const entry of history) {
-    if (entry.kind === 'reviewed-claim' || entry.kind === 'narrative-reply') {
+    if (
+      entry.kind === 'profile-results' ||
+      entry.kind === 'reviewed-claim' ||
+      entry.kind === 'narrative-reply'
+    ) {
       groups.push(entry);
       continue;
     }
@@ -84,6 +96,7 @@ const cleanQuestion = (line: string): string => {
 };
 
 export function TerminalTranscript({
+  controlsReady,
   outputRef,
   inputRef,
   history,
@@ -167,7 +180,10 @@ export function TerminalTranscript({
               cannot speak on {profileName}&apos;s behalf.
             </p>
             <div className="mt-5">
-              <StarterQuestionList onSelect={handleStarterQuestion} />
+              <StarterQuestionList
+                disabled={!controlsReady || isLlmBusy}
+                onSelect={handleStarterQuestion}
+              />
             </div>
           </div>
         ) : (
@@ -193,6 +209,44 @@ export function TerminalTranscript({
                       <p key={line}>{line}</p>
                     ))}
                   </div>
+                );
+              }
+
+              if (group.kind === 'profile-results') {
+                return (
+                  <section
+                    key={group.id}
+                    data-result-id={group.id}
+                    aria-label="Profile search results"
+                    className="max-w-2xl space-y-4 text-sm leading-6"
+                  >
+                    <p className="text-xs text-white/65">
+                      From {profileName}’s public profile · No AI generation
+                    </p>
+                    {group.context.hits.slice(0, 3).map((hit) => (
+                      <article key={hit.id} className="border-l border-sky-300/40 pl-3">
+                        {hit.url && /^https?:\/\//i.test(hit.url) ? (
+                          <a
+                            href={hit.url}
+                            target="_blank"
+                            rel="noreferrer"
+                            className="font-semibold text-sky-200 underline underline-offset-4 hover:text-white"
+                          >
+                            {hit.title} <span aria-hidden="true">↗</span>
+                          </a>
+                        ) : (
+                          <h3 className="font-semibold text-white">{hit.title}</h3>
+                        )}
+                        {hit.snippet !== hit.title && (
+                          <p className="mt-1 text-white/85">
+                            {hit.snippet.startsWith(hit.title)
+                              ? hit.snippet.slice(hit.title.length).trim()
+                              : hit.snippet}
+                          </p>
+                        )}
+                      </article>
+                    ))}
+                  </section>
                 );
               }
 
@@ -267,7 +321,10 @@ export function TerminalTranscript({
             </div>
             {showStarterQuestions ? (
               <div className="mt-3">
-                <StarterQuestionList onSelect={handleStarterQuestion} />
+                <StarterQuestionList
+                  disabled={!controlsReady || isLlmBusy}
+                  onSelect={handleStarterQuestion}
+                />
               </div>
             ) : null}
           </div>
@@ -276,9 +333,11 @@ export function TerminalTranscript({
         {lastAnswerMeta && hasConversation ? (
           <div className="mx-auto mb-2 flex max-w-3xl flex-wrap items-center gap-x-4 gap-y-1 text-[11px] text-white/45">
             <span>
-              {lastAnswerMeta.confidence
-                ? `${confidenceBadgeText(lastAnswerMeta.confidence)} evidence`
-                : 'Question context'}
+              {lastAnswerMeta.confidence === 'local-only'
+                ? 'Profile sources'
+                : lastAnswerMeta.confidence
+                  ? `${confidenceBadgeText(lastAnswerMeta.confidence)} evidence`
+                  : 'Question context'}
             </span>
             <button
               type="button"
@@ -298,6 +357,7 @@ export function TerminalTranscript({
           <div className="min-w-0 flex-1 border-b border-white/18 pb-1 focus-within:border-sky-300/65">
             <textarea
               ref={inputRef}
+              disabled={!controlsReady}
               value={input}
               onChange={(event) => setInput(event.target.value)}
               onKeyDown={handleKeyDown}

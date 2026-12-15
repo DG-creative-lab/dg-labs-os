@@ -239,6 +239,46 @@ export type ProfileAgentContext = {
   evidence: ProfileAgentEvidence;
 };
 
+// Attach each excerpt to its source in this profile only. Missing records cannot
+// contribute a summary, a link or an extra citation to another profile.
+const dessiHighlights: Readonly<Record<string, KnowledgeEntry['highlights']>> = {
+  'identity-profile': {
+    identity:
+      'Dessi Georgieva is an AI systems engineer in London. She built the production Programmatic agent at Publicis Media and publishes AI Knowledge Hub.',
+    availability:
+      'Dessi is open to applied AI, AI systems and forward-deployed engineering roles in London.',
+  },
+  'project-onesuite-programmatic': {
+    portfolio:
+      'At Publicis Media, Dessi built the production Programmatic agent for OneSuite. Agency teams used it across three global advertiser accounts.',
+    publicis:
+      'Dessi built OneSuite’s production Programmatic agent at Publicis Media. She connected campaign data to DV360 and The Trade Desk, built the approval workflow and automated advertiser onboarding. She reports saving at least three days of coordination per onboarding cycle.',
+    production:
+      'Dessi took OneSuite’s Programmatic agent into production at Publicis Media for teams supporting three global advertiser accounts. She built the data pipelines, live advertising integrations and approval workflow. She reports that automated onboarding saved at least three days of coordination per cycle.',
+    reliability:
+      'Dessi designed checks for tool selection and answer quality in OneSuite at Publicis Media. The agent distinguishes partial reports from complete ones. A trader approves the exact change, and the backend independently checks access before execution.',
+    fit: 'Dessi’s work is a strong match for teams turning an AI prototype into a service people can use safely. At Publicis Media, she connected live advertising data to OneSuite and gave traders control over campaign changes.',
+  },
+  'project-agentic-commerce': {
+    portfolio:
+      'Dessi designed a supervised shopping assistant with her team. Their TV experiment showed why a delivery promise needs evidence from a seller.',
+    fit: 'Her commerce work shows how she designs experiments to separate a writing problem from a missing fact, such as whether a seller can deliver on time.',
+  },
+  'project-learning-foundry': {
+    portfolio:
+      'In this hackathon prototype, Dessi designed an exercise where learners predict what will happen, test it and revise their explanation.',
+  },
+  'module-case-study-gateplane-control-plane': {
+    reliability:
+      'In this independent beta, Dessi separated permission to run a tool from the decision to publish its output. Full hosted validation remains open.',
+  },
+};
+
+function withDessiHighlights(entry: KnowledgeEntry): KnowledgeEntry {
+  const highlights = dessiHighlights[entry.id];
+  return highlights ? { ...entry, highlights } : entry;
+}
+
 /*
  * Evidence is registered explicitly per published profile. A profile that has
  * no entry here has no Profile Agent, which prevents it from inheriting
@@ -262,7 +302,7 @@ const evidenceByProfileHandle = new Map<string, ProfileAgentEvidence>([
         ...buildWritingModuleKnowledgeEntries(dessiWritingModule),
         ...buildNetworkModuleKnowledgeEntries(dessiNetworkModule),
         ...getKnowledgeEntries(),
-      ],
+      ].map(withDessiHighlights),
       currentFocus: dessiProfileModules.evidenceEvolution.entries
         .filter((entry) => entry.state === 'active')
         .map((entry) => entry.title),

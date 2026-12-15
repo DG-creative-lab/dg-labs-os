@@ -167,7 +167,7 @@ export default function NetworkApp({
                   type="button"
                   disabled={!controlsReady}
                   onClick={() => selectPath(path)}
-                  className={`grid w-full grid-cols-[2rem_minmax(0,1fr)_auto] items-start gap-3 border-b border-white/12 py-3 text-left transition disabled:cursor-wait focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-inset focus-visible:ring-sky-300 ${
+                  className={`grid w-full grid-cols-[2rem_minmax(0,1fr)_auto] items-start gap-3 border-b border-white/12 py-3 text-left motion-safe:transition-colors disabled:cursor-wait focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-inset focus-visible:ring-sky-300 ${
                     isActive ? 'bg-sky-300/5 text-sky-100' : 'text-white/75 hover:text-white'
                   }`}
                   aria-pressed={isActive}
@@ -176,7 +176,16 @@ export default function NetworkApp({
                     {String(index + 1).padStart(2, '0')}
                   </span>
                   <span className="text-sm font-medium">{path.question}</span>
-                  <span className="font-mono text-xs text-sky-300">{isActive ? '×' : '→'}</span>
+                  <span
+                    className={
+                      isActive
+                        ? 'font-mono text-xs text-sky-300 motion-safe:transition-transform rotate-45'
+                        : 'font-mono text-xs text-sky-300 motion-safe:transition-transform'
+                    }
+                    aria-hidden="true"
+                  >
+                    +
+                  </span>
                   {isActive ? (
                     <span className="col-start-2 text-sm leading-6 text-white/80">
                       {path.answer}
