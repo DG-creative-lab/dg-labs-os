@@ -1,4 +1,4 @@
-import { useEffect, useMemo, useRef, useState } from 'react';
+import { useEffect, useReducer, useRef, useState } from 'react';
 import type { ActiveProfileRuntime } from '../../profiles';
 import {
   executeTerminalCommand,
@@ -41,6 +41,7 @@ import {
   type ToolName,
   type ToolUsage,
 } from '../../services/terminalTypes';
+import { initialPrompt, reducePrompt } from '../../services/terminalPrompt';
 import { useTerminalSessionSettings } from '../../services/useTerminalSessionSettings';
 import { TerminalControlPanels } from './TerminalControlPanels';
 import { TerminalTranscript } from './TerminalTranscript';
@@ -80,7 +81,10 @@ const runAction = (action: TerminalAction) => {
 };
 
 export default function AgentsTerminal({ profile }: { profile: ActiveProfileRuntime }) {
-  const [input, setInput] = useState('');
+  const [prompt, dispatchPrompt] = useReducer(reducePrompt, initialPrompt);
+  const input = prompt.index === null ? prompt.draft : prompt.commands[prompt.index];
+  const [showWelcome, setShowWelcome] = useState(true);
+  const [isToolBusy, setIsToolBusy] = useState(false);
   const [isLlmBusy, setIsLlmBusy] = useState(false);
   const { byokApiKey, setByokApiKey, settings, setSettings, providerHealth } =
     useTerminalSessionSettings();
@@ -101,35 +105,20 @@ export default function AgentsTerminal({ profile }: { profile: ActiveProfileRunt
   const llmAbortRef = useRef<AbortController | null>(null);
   const retrieveCacheRef = useRef<Map<string, Omit<RetrieveResult, 'fromCache'>>>(new Map());
   const citeCacheRef = useRef<Map<string, Omit<CiteResult, 'fromCache'>>>(new Map());
-  const outputRef = useRef<HTMLDivElement | null>(null);
   const inputRef = useRef<HTMLTextAreaElement | null>(null);
   const activePanelTab = panel?.tab ?? null;
 
-  const prompt = useMemo(() => `${profile.identity.preferredName}:~$`, [profile]);
-  useEffect(() => {
-    if (!outputRef.current) return;
-    if (history.length === 0 && !streamingAnswer && !streamingStatus) return;
-    const latest = history.at(-1);
-    const answer =
-      latest?.kind === 'profile-results'
-        ? outputRef.current.querySelector('[data-result-id="' + latest.id + '"]')
-        : null;
-    if (answer) {
-      answer.scrollIntoView({ block: 'nearest' });
-      if (answer.clientHeight > outputRef.current.clientHeight)
-        answer.scrollIntoView({ block: 'start' });
-    } else {
-      outputRef.current.scrollTo({ top: outputRef.current.scrollHeight, behavior: 'smooth' });
-    }
-    // Keep terminal input alive after output updates.
-    inputRef.current?.focus();
-  }, [history, streamingAnswer, streamingStatus]);
-
   useEffect(() => {
     setControlsReady(true);
+    return () => {
+      llmAbortRef.current?.abort();
+      toolAbortRef.current?.abort();
+      llmAbortRef.current = null;
+      toolAbortRef.current = null;
+    };
   }, []);
   useEffect(() => {
-    if (controlsReady) inputRef.current?.focus();
+    if (controlsReady) focusPrompt();
   }, [controlsReady]);
 
   const pushLine = (kind: 'command' | 'output' | 'system', text: string): TerminalEntry => ({
@@ -138,9 +127,17 @@ export default function AgentsTerminal({ profile }: { profile: ActiveProfileRunt
     text,
   });
 
+  const focusPrompt = () => {
+    if (window.matchMedia('(pointer: fine)').matches) inputRef.current?.focus();
+  };
+
   const clearTranscript = () => {
     setHistory([]);
-    setPanel((current) => (current?.replyContext ? null : current));
+    setShowWelcome(false);
+    setPanel(null);
+    setLastAnswerMeta(null);
+    setLastEvidence(null);
+    focusPrompt();
   };
 
   const getAndIncrementLlmCount = () => {
@@ -375,6 +372,7 @@ export default function AgentsTerminal({ profile }: { profile: ActiveProfileRunt
 
       if (response.ok && contentType.includes('text/event-stream')) {
         await consumeJsonSseStream(response, async ({ event, payload: eventPayload }) => {
+          if (llmAbortRef.current !== controller) return;
           if (event === 'status') {
             const statusMessage =
               eventPayload &&
@@ -415,6 +413,7 @@ export default function AgentsTerminal({ profile }: { profile: ActiveProfileRunt
         payload = (await response.json().catch(() => ({}))) as unknown;
       }
 
+      if (llmAbortRef.current !== controller) return;
       const resolvedPayload = streamErrorPayload ?? payload;
       const message = readChatMessage(resolvedPayload);
       const chatMeta = readChatMeta(resolvedPayload);
@@ -423,7 +422,6 @@ export default function AgentsTerminal({ profile }: { profile: ActiveProfileRunt
       if (!response.ok || streamErrorPayload || !message) {
         setStreamingAnswer('');
         setStreamingStatus('');
-        if (llmAbortRef.current !== controller) return;
         if (retrieveResult?.hits.length) {
           showProfileResults(retrieveResult);
           return;
@@ -559,6 +557,7 @@ export default function AgentsTerminal({ profile }: { profile: ActiveProfileRunt
     }
     const controller = new AbortController();
     toolAbortRef.current = controller;
+    setIsToolBusy(true);
 
     if (!suppressRunningBanner) {
       const banner =
@@ -572,6 +571,7 @@ export default function AgentsTerminal({ profile }: { profile: ActiveProfileRunt
           typeof input?.query === 'string' && input.query.trim().length > 0 ? input.query : 'query';
         const limit = typeof input?.limit === 'number' ? input.limit : 6;
         const result = await runRetrieveTool(query, controller.signal, limit);
+        if (toolAbortRef.current !== controller) return;
         if (!result) {
           setHistory((prev) => [...prev, pushLine('output', 'Tool retrieve failed.')]);
           return;
@@ -603,6 +603,7 @@ export default function AgentsTerminal({ profile }: { profile: ActiveProfileRunt
         const claim =
           typeof input?.claim === 'string' && input.claim.trim().length > 0 ? input.claim : 'claim';
         const result = await runCiteTool(claim, controller.signal);
+        if (toolAbortRef.current !== controller) return;
         if (!result) {
           setHistory((prev) => [...prev, pushLine('output', 'Tool cite failed.')]);
           return;
@@ -636,6 +637,7 @@ export default function AgentsTerminal({ profile }: { profile: ActiveProfileRunt
         controller.signal
       );
 
+      if (toolAbortRef.current !== controller) return;
       if (!response.ok || !payload?.ok || payload.tool !== tool || !payload.result) {
         const message =
           typeof payload?.message === 'string' ? payload.message : `Tool ${tool} failed.`;
@@ -757,13 +759,17 @@ export default function AgentsTerminal({ profile }: { profile: ActiveProfileRunt
       }
       setHistory((prev) => [...prev, ...lines.map((line) => pushLine('output', line))]);
     } catch (error) {
-      if (error instanceof DOMException && error.name === 'AbortError') {
+      if (
+        toolAbortRef.current !== controller ||
+        (error instanceof DOMException && error.name === 'AbortError')
+      ) {
         return;
       }
       setHistory((prev) => [...prev, pushLine('output', `Tool ${tool} failed unexpectedly.`)]);
     } finally {
       if (toolAbortRef.current === controller) {
         toolAbortRef.current = null;
+        setIsToolBusy(false);
       }
     }
   };
@@ -823,38 +829,44 @@ export default function AgentsTerminal({ profile }: { profile: ActiveProfileRunt
     };
   }, []);
 
+  const interrupt = () => {
+    llmAbortRef.current?.abort();
+    toolAbortRef.current?.abort();
+    llmAbortRef.current = null;
+    toolAbortRef.current = null;
+    setIsLlmBusy(false);
+    setIsToolBusy(false);
+    setStreamingAnswer('');
+    setStreamingStatus('');
+  };
+
+  const cancelResponse = () => {
+    interrupt();
+    dispatchPrompt({ type: 'edit', value: '' });
+    setHistory((previous) => [...previous, pushLine('output', '^C')]);
+    focusPrompt();
+  };
+
   const submitCommand = async (rawCommand: string) => {
     const command = rawCommand.trim();
     if (!command) return;
-
-    if (isLlmBusy && /^cancel$/i.test(command)) {
-      llmAbortRef.current?.abort();
-      llmAbortRef.current = null;
-      setIsLlmBusy(false);
-      setStreamingAnswer('');
-      setStreamingStatus('');
-      setInput('');
-      setHistory((prev) => [
-        ...prev,
-        pushLine('command', `${prompt} ${command}`),
-        pushLine('system', 'Canceled in-flight LLM request.'),
-      ]);
-      inputRef.current?.focus();
+    if (llmAbortRef.current || toolAbortRef.current) {
+      if (/^cancel$/i.test(command)) cancelResponse();
+      else
+        setHistory((previous) => [
+          ...previous,
+          pushLine(
+            'output',
+            'Still running. Press Ctrl+C to interrupt or wait and press Enter again.'
+          ),
+        ]);
       return;
     }
 
-    if (isLlmBusy) {
-      setHistory((prev) => [
-        ...prev,
-        pushLine('system', 'LLM is still running. Type "cancel" to abort current request.'),
-      ]);
-      inputRef.current?.focus();
-      return;
-    }
-
-    setHistory((prev) => [...prev, pushLine('command', `${prompt} ${command}`)]);
-    setInput('');
-    inputRef.current?.focus();
+    dispatchPrompt({ type: 'submit', command });
+    setHistory((prev) => [...prev, pushLine('command', command)]);
+    if (window.matchMedia('(pointer: fine)').matches) inputRef.current?.focus();
+    else inputRef.current?.blur();
 
     let commandToRun = command;
     const isDeterministic = isDeterministicTerminalCommand(commandToRun);
@@ -884,6 +896,7 @@ export default function AgentsTerminal({ profile }: { profile: ActiveProfileRunt
       return;
     }
 
+    setLastAnswerMeta(null);
     const response = executeTerminalCommand(commandToRun, { profile });
 
     if (response.action.type === 'clear') {
@@ -921,36 +934,16 @@ export default function AgentsTerminal({ profile }: { profile: ActiveProfileRunt
     runAction(response.action);
   };
 
-  const handleSubmit = async (event: React.FormEvent<HTMLFormElement>) => {
-    event.preventDefault();
-    await submitCommand(input);
-  };
-
-  const cancelResponse = () => {
-    if (!isLlmBusy) return;
-    llmAbortRef.current?.abort();
-    llmAbortRef.current = null;
-    setIsLlmBusy(false);
-    setStreamingAnswer('');
-    setStreamingStatus('');
-    setHistory((previous) => [...previous, pushLine('system', 'Response stopped.')]);
-  };
-
   const startOver = () => {
-    llmAbortRef.current?.abort();
-    toolAbortRef.current?.abort();
-    llmAbortRef.current = null;
-    toolAbortRef.current = null;
-    setIsLlmBusy(false);
-    setStreamingAnswer('');
-    setStreamingStatus('');
-    setInput('');
+    interrupt();
+    dispatchPrompt({ type: 'reset' });
+    setShowWelcome(true);
     setHistory([]);
     setLlmHistory([]);
     setLastEvidence(null);
     setLastAnswerMeta(null);
     setPanel(null);
-    window.requestAnimationFrame(() => inputRef.current?.focus());
+    window.requestAnimationFrame(focusPrompt);
   };
 
   const openPanel = (tab: NonNullable<TerminalPanelTab>) => {
@@ -969,92 +962,40 @@ export default function AgentsTerminal({ profile }: { profile: ActiveProfileRunt
         : 'Profile search available';
 
   return (
-    <section className="flex h-full min-h-0 flex-col overflow-hidden border border-white/10 bg-[#080c12] text-white shadow-[0_18px_55px_rgba(0,0,0,0.34)]">
-      <header className="flex flex-col gap-3 border-b border-white/10 bg-[#0b0f15] px-5 py-4 sm:flex-row sm:items-center sm:justify-between sm:px-6">
-        <div className="min-w-0">
-          <div className="flex items-center gap-2">
-            <h1 className="text-sm font-semibold tracking-[-0.01em] text-white">Profile Agent</h1>
-            <span className="font-mono text-[9px] uppercase tracking-[0.16em] text-white/28">
-              @{profile.handle}
-            </span>
-          </div>
-          <div className="mt-1.5 flex items-center gap-2 text-[11px] text-white/42">
-            <span
-              className={`h-1.5 w-1.5 rounded-full ${
-                providerHealth.status === 'checking'
-                  ? 'animate-pulse bg-sky-300'
-                  : aiAvailable
-                    ? 'bg-emerald-300'
-                    : 'bg-amber-300'
-              }`}
-            />
-            <span>{statusLabel}</span>
-            <span className="text-white/18">·</span>
-            <span>Reviewed public evidence only</span>
-          </div>
-        </div>
-
-        <nav aria-label="Profile Agent controls" className="flex items-center gap-4 text-[11px]">
-          <button
-            type="button"
-            onClick={() => openPanel('evidence')}
-            className={`transition ${
-              activePanelTab === 'evidence' ? 'text-sky-300' : 'text-white/45 hover:text-white/75'
-            }`}
-          >
-            Evidence{lastEvidence ? ` ${lastEvidence.hits.length}` : ''}
-          </button>
-          <button
-            type="button"
-            onClick={() => openPanel('connection')}
-            className={`transition ${
-              activePanelTab === 'connection' ? 'text-sky-300' : 'text-white/45 hover:text-white/75'
-            }`}
-          >
-            AI connection
-          </button>
-          <button
-            type="button"
-            onClick={() => openPanel('advanced')}
-            className={`transition ${
-              activePanelTab === 'advanced' ? 'text-sky-300' : 'text-white/45 hover:text-white/75'
-            }`}
-          >
-            Advanced
-          </button>
-        </nav>
-      </header>
-
+    <section className="@container flex h-full min-h-0 flex-col overflow-hidden bg-[#161719] font-mono text-[#ededef] [color-scheme:dark]">
       <div
-        className={`grid min-h-0 flex-1 ${
-          activePanelTab ? 'md:grid-cols-[minmax(0,1fr)_20rem]' : 'grid-cols-1'
-        }`}
+        className={`grid min-h-0 flex-1 grid-cols-[minmax(0,1fr)] ${activePanelTab ? 'grid-rows-2 @3xl:grid-cols-[minmax(0,1fr)_20rem] @3xl:grid-rows-1' : ''}`}
       >
         <TerminalTranscript
           controlsReady={controlsReady}
-          outputRef={outputRef}
           inputRef={inputRef}
           history={history}
-          isLlmBusy={isLlmBusy}
+          busy={isLlmBusy || isToolBusy}
+          recalling={prompt.index !== null}
+          showWelcome={showWelcome}
+          onShowWelcome={() => setShowWelcome(true)}
+          handle={profile.handle}
+          onClear={clearTranscript}
           streamingAnswer={streamingAnswer}
           streamingStatus={streamingStatus}
           lastAnswerMeta={lastAnswerMeta}
           evidenceCount={lastEvidence?.hits.length ?? 0}
           profileName={profile.identity.preferredName}
           input={input}
-          setInput={setInput}
-          advancedMode={activePanelTab === 'advanced'}
-          onSubmit={handleSubmit}
-          onStarterQuestion={submitCommand}
+          dispatchPrompt={dispatchPrompt}
+          advancedMode={activePanelTab === 'advanced' || settings.routerDebug}
+          onSubmit={submitCommand}
           onOpenEvidence={() => openPanel('evidence')}
           onOpenReplyContext={(replyContext) => setPanel({ tab: 'evidence', replyContext })}
-          onOpenConnection={() => openPanel('connection')}
           onStartOver={startOver}
           onCancel={cancelResponse}
         />
         <TerminalControlPanels
           activePanelTab={activePanelTab}
-          onClose={() => setPanel(null)}
+          onClose={() => {
+            setPanel(null);
+            focusPrompt();
+          }}
           settings={settings}
           setSettings={setSettings}
           byokApiKey={byokApiKey}
@@ -1068,6 +1009,33 @@ export default function AgentsTerminal({ profile }: { profile: ActiveProfileRunt
           onRunToolCall={runToolCall}
         />
       </div>
+      <footer className="flex shrink-0 flex-wrap items-center justify-between gap-x-4 border-t border-white/10 bg-[#202124] px-4 pb-1 text-xs text-white/70 @xl:px-6">
+        <span className="flex items-center gap-2 pt-2 @xl:pt-0">
+          <span
+            className={`size-1.5 rounded-full ${providerHealth.status === 'checking' ? 'bg-white/60' : 'bg-emerald-300'}`}
+            aria-hidden="true"
+          />
+          {settings.strictEvidenceMode ? 'Direct evidence only' : statusLabel}
+        </span>
+        <nav aria-label="Profile Agent controls" className="flex flex-wrap items-center gap-x-5">
+          {(['evidence', 'connection', 'advanced'] as const).map((tab) => (
+            <button
+              key={tab}
+              type="button"
+              disabled={!controlsReady}
+              aria-expanded={activePanelTab === tab}
+              onClick={() => openPanel(tab)}
+              className="min-h-10 cursor-pointer hover:text-white aria-expanded:text-emerald-200 @xl:min-h-9"
+            >
+              {tab === 'evidence'
+                ? `Evidence${lastEvidence ? ' ' + lastEvidence.hits.length : ''}`
+                : tab === 'connection'
+                  ? 'AI connection'
+                  : 'Advanced'}
+            </button>
+          ))}
+        </nav>
+      </footer>
     </section>
   );
 }

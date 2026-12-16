@@ -18,6 +18,7 @@ The executable catalogue is `architecture/state-machines/catalog.ts`.
 | Profile activation          | Boundary-enforced | Published projection, handle-preserving route, or rejection         |
 | Profile module registration | Boundary-enforced | Matching profile, Network, Writing, and Resume modules or rejection |
 | Profile CV resolution       | Boundary-enforced | Approved Resume view, matching CV variant, or rejection             |
+| Terminal prompt             | Explicit reducer  | Local draft and bounded command recall                              |
 | Profile Agent request       | Implicit          | Validation, evidence scope, provider and SSE sequencing             |
 
 `implicit` means behaviour is tested across services but is not yet represented by one transition
@@ -155,6 +156,22 @@ A map link may name an initial path. Match it against the current profile’s pu
 selecting its first node. The server renders the answer. Path, search, filter and view controls
 stay disabled until the browser attaches their handlers. Missing or unknown paths select nothing. Activating the same path again
 clears it, as do search and category changes. Reloading the link restores its initial view.
+
+## Terminal prompt
+
+The line editor starts in editing mode with a blank draft. Submitting a non-empty question
+or command records it once and clears the draft. The latest 100 entries stay in memory only.
+Previous and next move through those entries, stopping at the oldest and returning to the
+draft after the newest. Editing a recalled line creates a new draft without changing history.
+Recall and unique prefix completion never submit text. Normal selection, composition,
+multi-line editing and Tab navigation remain available.
+
+The clear command, Ctrl+L, ⌘K and the menu clear the display and latest evidence controls
+while preserving command recall and conversation context. Start over also discards the draft,
+recall and conversation context. Closing the terminal drops this local state. Ctrl+C without
+a selection interrupts pending requests or discards a draft. A cancelled tool or response
+cannot add output later. The terminal accepts only the existing profile commands and questions.
+No operating system command execution is involved.
 
 ## Profile Agent search
 

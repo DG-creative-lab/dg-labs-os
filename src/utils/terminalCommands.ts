@@ -72,6 +72,15 @@ const DETERMINISTIC_COMMANDS = new Set([
   'tool',
 ]);
 
+// Complete only unambiguous prefixes. Leave Tab available for normal focus navigation.
+export function completeTerminalCommand(input: string): string | undefined {
+  if (!/^[a-z]+$/i.test(input)) return;
+  const matches = [...DETERMINISTIC_COMMANDS, 'ask', 'brief', 'cv'].filter((word) =>
+    word.startsWith(input.toLowerCase())
+  );
+  if (matches.length === 1 && matches[0] !== input) return matches[0];
+}
+
 export const isDeterministicTerminalCommand = (rawInput: string): boolean => {
   const input = rawInput.trim().toLowerCase();
   if (!input) return false;
@@ -80,7 +89,10 @@ export const isDeterministicTerminalCommand = (rawInput: string): boolean => {
 };
 
 const HELP_TEXT = [
-  'Talk naturally by default. Use commands when you want something exact.',
+  'Ask a question in plain English or run a profile command.',
+  'The agent uses public records and cannot speak on behalf of the profile owner.',
+  '↑/↓ history · Tab complete · Shift+Enter new line · Ctrl+C interrupt · ⌘K or Ctrl+L clear',
+  '',
   'Available commands:',
   '  help                         Show this list',
   '  whoami                       Public profile summary',

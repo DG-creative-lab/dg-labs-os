@@ -195,7 +195,7 @@ export default function DesktopWorkspace({
           initialSize={{ width: terminalWindow.width, height: terminalWindow.height }}
           initialPosition={{ x: terminalWindow.x, y: terminalWindow.y }}
           isFocused={focusedAppId === 'terminal'}
-          viewportFit={{ widthRatio: 0.84, heightRatio: 0.94 }}
+          viewportFit={{ widthRatio: 0.74, heightRatio: 0.86 }}
           contentClassName="h-full min-h-0 flex flex-col overflow-hidden text-white"
         >
           <AgentsTerminal profile={profile} />

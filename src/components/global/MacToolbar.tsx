@@ -32,7 +32,8 @@ export default function MacToolbar({
   onOpenContact,
   activeAppId = 'home',
 }: MacToolbarProps) {
-  const [currentDateTime, setCurrentDateTime] = useState(new Date());
+  // The server and the visitor can have different local times at hydration.
+  const [currentDateTime, setCurrentDateTime] = useState<Date | null>(null);
   const [activeMenu, setActiveMenu] = useState<string | null>(null);
   const [showAbout, setShowAbout] = useState(false);
   const [helpTopic, setHelpTopic] = useState<HelpTopic | null>(null);
@@ -45,9 +46,9 @@ export default function MacToolbar({
   }, []);
 
   useEffect(() => {
-    const timer = window.setInterval(() => {
-      setCurrentDateTime(new Date());
-    }, 60000);
+    const updateClock = () => setCurrentDateTime(new Date());
+    updateClock();
+    const timer = window.setInterval(updateClock, 60000);
 
     return () => clearInterval(timer);
   }, []);
@@ -207,7 +208,9 @@ export default function MacToolbar({
   return (
     <>
       <div className="sticky top-0 z-50 md:hidden bg-transparent text-white h-12 px-8 flex items-center justify-between text-base font-medium">
-        <span className="font-semibold">{formatIPhoneTime(currentDateTime)}</span>
+        <span className="font-semibold">
+          {currentDateTime && formatIPhoneTime(currentDateTime)}
+        </span>
         <div className="flex items-center gap-1.5">
           <IoCellular size={20} />
           <MdWifi size={20} />
@@ -280,7 +283,9 @@ export default function MacToolbar({
             title="Open in VSCode"
           />
           <MdWifi size={16} />
-          <span className="cursor-default">{formatMacDate(currentDateTime)}</span>
+          <span className="cursor-default">
+            {currentDateTime && formatMacDate(currentDateTime)}
+          </span>
         </div>
       </div>
       <AboutDGWindow

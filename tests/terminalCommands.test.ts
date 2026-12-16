@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import { activeProfile } from '../src/profiles';
-import { executeTerminalCommand } from '../src/utils/terminalCommands';
+import { completeTerminalCommand, executeTerminalCommand } from '../src/utils/terminalCommands';
 
 const ctx = {
   profile: activeProfile,
@@ -132,5 +132,15 @@ describe('executeTerminalCommand', () => {
   it('returns clear action', () => {
     const result = executeTerminalCommand('clear', ctx);
     expect(result.action.type).toBe('clear');
+  });
+});
+
+describe('terminal completion', () => {
+  it('offers unique command names without completing arguments or ambiguous prefixes', () => {
+    expect(completeTerminalCommand('wh')).toBe('whoami');
+    expect(completeTerminalCommand('bri')).toBe('brief');
+    for (const input of ['project', 's', 'whoami', 'what', 'open re', '']) {
+      expect(completeTerminalCommand(input)).toBeUndefined();
+    }
   });
 });
