@@ -68,7 +68,7 @@ export function TerminalControlPanels({
         : 'Advanced terminal';
 
   return (
-    <aside className="flex min-h-0 flex-col border-t border-white/10 bg-[#0c1118] md:border-l md:border-t-0">
+    <aside className="flex min-h-0 flex-col border-t border-white/10 bg-[#1e1f22] @3xl:border-l @3xl:border-t-0">
       <div className="flex items-center justify-between border-b border-white/10 px-5 py-4">
         <div>
           <p className="font-mono text-[9px] uppercase tracking-[0.18em] text-sky-300/60">
@@ -80,7 +80,7 @@ export function TerminalControlPanels({
           type="button"
           onClick={onClose}
           aria-label={`Close ${title}`}
-          className="grid h-8 w-8 place-items-center rounded-full text-white/45 transition hover:bg-white/5 hover:text-white"
+          className="grid h-8 w-8 place-items-center rounded-full text-white/65 transition hover:bg-white/5 hover:text-white"
         >
           <FiX aria-hidden="true" />
         </button>
@@ -138,11 +138,11 @@ function ConnectionPanel({
             {isAvailable ? 'Generative answers available' : 'Profile search remains available'}
           </p>
         </div>
-        <p className="mt-2 text-xs leading-5 text-white/42">{providerHealth.message}</p>
+        <p className="mt-2 text-xs leading-5 text-white/65">{providerHealth.message}</p>
       </div>
 
       <label className="block">
-        <span className="font-mono text-[9px] uppercase tracking-[0.16em] text-white/40">
+        <span className="font-mono text-[9px] uppercase tracking-[0.16em] text-white/65">
           Provider
         </span>
         <select
@@ -163,7 +163,7 @@ function ConnectionPanel({
       </label>
 
       <label className="block">
-        <span className="font-mono text-[9px] uppercase tracking-[0.16em] text-white/40">
+        <span className="font-mono text-[9px] uppercase tracking-[0.16em] text-white/65">
           API key
         </span>
         <input
@@ -184,7 +184,7 @@ function ConnectionPanel({
       <details className="border-t border-white/10 pt-4">
         <summary className="cursor-pointer text-xs text-white/48">Model override</summary>
         <label className="mt-4 block">
-          <span className="font-mono text-[9px] uppercase tracking-[0.16em] text-white/40">
+          <span className="font-mono text-[9px] uppercase tracking-[0.16em] text-white/65">
             Model
           </span>
           <input
@@ -208,7 +208,7 @@ function EvidencePanel({
 }: Pick<TerminalControlPanelsProps, 'evidence' | 'profileName' | 'reviewedAt'>) {
   return (
     <div>
-      <p className="text-xs leading-5 text-white/45">
+      <p className="text-xs leading-5 text-white/65">
         Answers use {profileName}&apos;s reviewed public projection. Last profile review:{' '}
         {formatReviewDate(reviewedAt)}.
       </p>
@@ -243,7 +243,7 @@ function EvidencePanel({
                       Open public source <FiExternalLink size={11} aria-hidden="true" />
                     </a>
                   ) : (
-                    <p className="mt-2 text-[10px] text-white/28">Reviewed profile record</p>
+                    <p className="mt-2 text-[10px] text-white/60">Reviewed profile record</p>
                   )}
                 </div>
               </div>
@@ -251,7 +251,7 @@ function EvidencePanel({
           ))}
         </div>
       ) : (
-        <p className="mt-6 border-l border-white/15 pl-3 text-xs leading-5 text-white/38">
+        <p className="mt-6 border-l border-white/15 pl-3 text-xs leading-5 text-white/65">
           Ask a question first. Supporting records will appear here when the profile index finds a
           match.
         </p>
@@ -272,13 +272,13 @@ function AdvancedPanel({
 >) {
   return (
     <div className="space-y-6">
-      <p className="text-xs leading-5 text-white/42">
+      <p className="text-xs leading-5 text-white/65">
         Commands and runtime controls remain available for technical inspection. Normal visitors do
         not need them.
       </p>
 
       <label className="block">
-        <span className="font-mono text-[9px] uppercase tracking-[0.16em] text-white/40">
+        <span className="font-mono text-[9px] uppercase tracking-[0.16em] text-white/65">
           Answer depth
         </span>
         <select
@@ -320,14 +320,14 @@ function AdvancedPanel({
       </div>
 
       <div>
-        <p className="font-mono text-[9px] uppercase tracking-[0.16em] text-white/40">Commands</p>
-        <p className="mt-2 font-mono text-[10px] leading-5 text-white/45">
+        <p className="font-mono text-[9px] uppercase tracking-[0.16em] text-white/65">Commands</p>
+        <p className="mt-2 font-mono text-[10px] leading-5 text-white/65">
           help · projects · resume · search &lt;query&gt; · verify &lt;query&gt; · open &lt;app&gt;
         </p>
       </div>
 
       <div>
-        <p className="font-mono text-[9px] uppercase tracking-[0.16em] text-white/40">Tools</p>
+        <p className="font-mono text-[9px] uppercase tracking-[0.16em] text-white/65">Tools</p>
         <div className="mt-3 grid grid-cols-2 gap-2">
           <ActionButton onClick={() => onRunToolCall('list_projects')}>List projects</ActionButton>
           <ActionButton
@@ -336,7 +336,7 @@ function AdvancedPanel({
             Retrieve evidence
           </ActionButton>
         </div>
-        <p className="mt-3 font-mono text-[9px] leading-4 text-white/28">
+        <p className="mt-3 font-mono text-[9px] leading-4 text-white/60">
           retrieve {toolUsage.retrieve} · cite {toolUsage.cite} · verify {toolUsage.web_verify}
         </p>
       </div>

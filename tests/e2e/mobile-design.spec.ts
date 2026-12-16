@@ -366,3 +366,26 @@ test('phone visitors can read the production answer from its first line', async 
   await expect(answer.getByRole('link').first()).toBeInViewport();
   await expect(input).toBeInViewport();
 });
+
+test('terminal accepts touch commands and keeps the prompt in view on a narrow phone', async ({
+  page,
+}) => {
+  await page.setViewportSize({ width: 320, height: 568 });
+  await page.goto('/apps/terminal');
+  const input = page.getByRole('textbox', { name: "Ask Dessi's public profile" });
+  await expect(input).toBeEnabled();
+  await expect(input).not.toBeFocused();
+  await expect(input).toBeInViewport({ ratio: 1 });
+  for (const prefix of await page.getByText('ask', { exact: true }).all()) {
+    expect((await prefix.boundingBox())?.height).toBeLessThanOrEqual(24);
+  }
+  await input.fill('whoami');
+  await page.getByRole('button', { name: 'Send question' }).tap();
+  const output = page.getByRole('log', { name: 'Terminal output' });
+  await expect(output).toContainText('Dessi Georgieva');
+  await expect(input).toBeInViewport({ ratio: 1 });
+  await page.getByRole('button', { name: 'Advanced', exact: true }).tap();
+  await expect(page.getByRole('heading', { name: 'Advanced terminal' })).toBeInViewport();
+  await page.getByRole('button', { name: 'Close Advanced terminal' }).tap();
+  await expect(input).toBeInViewport({ ratio: 1 });
+});

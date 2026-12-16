@@ -33,7 +33,7 @@ const TOPICS: Record<
         bullets: [
           'Workbench lists enterprise work, independent systems, and agents in active development.',
           'System Map: curated relationships between career experience, engineering practices, systems, and public evidence.',
-          'Profile Agent: ask questions about the public profile, inspect supporting evidence, or open the advanced terminal.',
+          'Profile Agent: ask questions about the public profile, inspect supporting evidence, or run commands at the prompt.',
           'CV with work history and downloadable formats.',
           'Technical Writing features research and analysis from the independent AI Knowledge Hub, including revised editions of Dessi’s earlier articles.',
         ],
@@ -62,6 +62,14 @@ const TOPICS: Record<
     subtitle: 'Advanced terminal command reference',
     icon: 'terminal',
     sections: [
+      {
+        heading: 'Using the prompt',
+        bullets: [
+          'Type a question or choose an example. Enter runs it and Shift+Enter adds a line.',
+          'Use ↑ and ↓ to recall commands. Tab completes a unique command prefix.',
+          'Ctrl+C interrupts a request. Use ⌘K, Ctrl+L or clear to clear the screen. Start over also forgets previous commands and conversation context.',
+        ],
+      },
       {
         heading: 'Answer Modes',
         bullets: [

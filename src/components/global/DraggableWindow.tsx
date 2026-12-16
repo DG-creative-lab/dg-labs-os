@@ -144,6 +144,7 @@ export default function DraggableWindow({
   ssrViewportFit = false,
 }: DraggableWindowProps) {
   const titleId = useId();
+  const terminal = appId === 'terminal';
   // Keep the server and first client render identical. Viewport-aware centring is
   // applied in the layout effect below, before the browser paints.
   const [position, setPosition] = useState(initialPosition);
@@ -434,8 +435,12 @@ export default function DraggableWindow({
     >
       {!hideHeader && (
         <div
-          className={`window-header h-6 flex items-center space-x-2 px-4 rounded-t-xl sticky top-0 left-0 right-0 z-10 ${
-            isFocused ? 'bg-slate-800 text-gray-300' : 'bg-slate-900/90 text-gray-400'
+          className={`window-header flex items-center space-x-2 px-4 rounded-t-xl sticky top-0 left-0 right-0 z-10 ${
+            terminal
+              ? 'h-8 bg-[#333436] text-gray-200'
+              : isFocused
+                ? 'h-6 bg-slate-800 text-gray-300'
+                : 'h-6 bg-slate-900/90 text-gray-400'
           }`}
         >
           <button
@@ -453,12 +458,24 @@ export default function DraggableWindow({
                 isFocused ? 'text-gray-300' : 'text-gray-400'
               }`}
             >
+              {terminal && (
+                <span
+                  aria-hidden="true"
+                  className="mr-2 inline-block h-2.5 w-3.5 rounded-[2px] bg-sky-300 align-baseline before:block before:h-0.5 before:w-1.5 before:-translate-y-px before:rounded-t-sm before:bg-sky-300"
+                />
+              )}
               {title}
+              {terminal && (
+                <span aria-hidden="true" className="mr-14">
+                  {' '}
+                  — dg-os
+                </span>
+              )}
             </span>
           )}
         </div>
       )}
-      <div className="relative h-[calc(100%-1.5rem)]">
+      <div className={terminal ? 'relative h-[calc(100%-2rem)]' : 'relative h-[calc(100%-1.5rem)]'}>
         {children}
         {!isMobile && (
           <>
