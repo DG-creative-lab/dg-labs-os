@@ -178,6 +178,24 @@ export const stateMachineCatalog = [
     nonDeterministicEffects: ['Document renderer availability'],
   },
   {
+    id: 'terminal-prompt',
+    purpose: 'Recall submitted profile commands locally without executing them.',
+    maturity: 'explicit-reducer',
+    implementation: [
+      'src/services/terminalPrompt.ts',
+      'src/components/global/TerminalTranscript.tsx',
+    ],
+    states: ['editing', 'recalling'],
+    inputs: ['edit', 'submit', 'previous', 'next', 'reset'],
+    outputs: ['prompt text', 'recall position', 'local command history'],
+    invariants: [
+      'Only submissions enter the bounded history. Recall and completion never run commands.',
+      'The recall position is either a valid history index or the unsent draft.',
+      'Clearing the screen preserves recall. Starting over forgets the draft and history.',
+    ],
+    nonDeterministicEffects: [],
+  },
+  {
     id: 'profile-agent-request',
     purpose: 'Keep request validation, evidence scope, provider execution, and streaming ordered.',
     maturity: 'implicit',

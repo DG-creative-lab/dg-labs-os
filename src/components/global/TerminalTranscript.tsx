@@ -1,28 +1,38 @@
-import { useState } from 'react';
-import type { Dispatch, FormEvent, KeyboardEvent, RefObject, SetStateAction } from 'react';
-import { FiArrowUp, FiPaperclip, FiSquare } from 'react-icons/fi';
+import {
+  useEffect,
+  useLayoutEffect,
+  useRef,
+  type Dispatch,
+  type KeyboardEvent,
+  type RefObject,
+} from 'react';
+import type { PromptAction } from '../../services/terminalPrompt';
+import { completeTerminalCommand } from '../../utils/terminalCommands';
+import '../../styles/terminal.css';
 import { confidenceBadgeText, normalizeTerminalNarrativeAnswer } from '../../utils/terminalLlm';
 import type { EvidenceState, LastAnswerMeta, TerminalEntry } from '../../services/terminalTypes';
 
 type TerminalTranscriptProps = {
   controlsReady: boolean;
-  outputRef: RefObject<HTMLDivElement | null>;
   inputRef: RefObject<HTMLTextAreaElement | null>;
   history: TerminalEntry[];
-  isLlmBusy: boolean;
+  busy: boolean;
+  recalling: boolean;
+  showWelcome: boolean;
+  onShowWelcome: () => void;
+  handle: string;
+  onClear: () => void;
   streamingAnswer: string;
   streamingStatus: string;
   lastAnswerMeta: LastAnswerMeta | null;
   evidenceCount: number;
   profileName: string;
   input: string;
-  setInput: Dispatch<SetStateAction<string>>;
+  dispatchPrompt: Dispatch<PromptAction>;
   advancedMode: boolean;
-  onSubmit: (event: FormEvent<HTMLFormElement>) => Promise<void>;
-  onStarterQuestion: (question: string) => Promise<void>;
+  onSubmit: (question: string) => Promise<void>;
   onOpenEvidence: () => void;
   onOpenReplyContext: (context: EvidenceState) => void;
-  onOpenConnection: () => void;
   onStartOver: () => void;
   onCancel: () => void;
 };
@@ -31,39 +41,12 @@ type TranscriptGroup =
   | { id: number; kind: 'command' | 'output' | 'system'; lines: string[] }
   | Extract<TerminalEntry, { kind: 'reviewed-claim' | 'narrative-reply' | 'profile-results' }>;
 
-const STARTER_QUESTIONS = [
-  'What has Dessi built?',
-  'Which work demonstrates agent reliability?',
-  'What kind of problems is Dessi best suited to solve?',
-] as const;
-
-function StarterQuestionList({
-  onSelect,
-  disabled,
-}: {
-  disabled: boolean;
-  onSelect: (question: string) => Promise<void>;
-}) {
+function Prompt({ handle }: { handle: string }) {
   return (
-    <div className="divide-y divide-white/10 border-y border-white/10">
-      {STARTER_QUESTIONS.map((question, index) => (
-        <button
-          key={question}
-          disabled={disabled}
-          type="button"
-          onClick={() => void onSelect(question)}
-          className="group grid w-full grid-cols-[2rem_1fr_auto] items-center gap-3 py-2.5 text-left text-sm text-white/72 transition hover:text-white"
-        >
-          <span className="font-mono text-[10px] text-sky-300/55">
-            {String(index + 1).padStart(2, '0')}
-          </span>
-          <span>{question}</span>
-          <span className="translate-x-0 text-white/25 transition group-hover:translate-x-1 group-hover:text-sky-300">
-            →
-          </span>
-        </button>
-      ))}
-    </div>
+    <span aria-hidden="true" className="whitespace-nowrap font-bold text-emerald-300">
+      <span className="hidden @lg/console:inline">guest@dg-os </span>
+      <span className="text-sky-200">~/{handle}</span> %
+    </span>
   );
 }
 
@@ -90,39 +73,41 @@ const groupEntries = (history: readonly TerminalEntry[]): TranscriptGroup[] => {
   return groups;
 };
 
-const cleanQuestion = (line: string): string => {
-  const separator = line.indexOf('$ ');
-  return separator >= 0 ? line.slice(separator + 2) : line;
-};
-
 export function TerminalTranscript({
   controlsReady,
-  outputRef,
   inputRef,
   history,
-  isLlmBusy,
+  busy,
+  recalling,
+  showWelcome,
+  onShowWelcome,
+  handle,
+  onClear,
   streamingAnswer,
   streamingStatus,
   lastAnswerMeta,
   evidenceCount,
   profileName,
   input,
-  setInput,
+  dispatchPrompt,
   advancedMode,
   onSubmit,
-  onStarterQuestion,
   onOpenEvidence,
   onOpenReplyContext,
-  onOpenConnection,
   onStartOver,
   onCancel,
 }: TerminalTranscriptProps) {
-  const [showStarterQuestions, setShowStarterQuestions] = useState(false);
+  const outputRef = useRef<HTMLDivElement>(null);
+  const starters = useRef<HTMLDivElement>(null);
   const visibleHistory = advancedMode
     ? history
     : history.filter((entry) => entry.kind !== 'system');
   const groups = groupEntries(visibleHistory);
-  const hasConversation = groups.some((group) => group.kind !== 'system');
+  const questions = [
+    `What has ${profileName} built?`,
+    'Which work demonstrates agent reliability?',
+    `What kind of problems is ${profileName} best suited to solve?`,
+  ];
   const citationCount = lastAnswerMeta?.chips.length ?? 0;
 
   const renderAnswerText = (line: string, context?: EvidenceState) =>
@@ -135,203 +120,270 @@ export function TerminalTranscript({
           type="button"
           onClick={() => onOpenReplyContext(context)}
           title="Open question context"
-          className="ml-1 align-baseline font-mono text-[9px] uppercase tracking-[0.1em] text-sky-300/72 hover:text-sky-200"
+          className="ml-1 cursor-pointer text-sky-200 hover:underline"
         >
           [context]
         </button>
       );
     });
 
+  useLayoutEffect(() => {
+    const field = inputRef.current;
+    if (!field) return;
+    const fit = () => {
+      field.style.height = 'auto';
+      field.style.height = field.scrollHeight + 'px';
+    };
+    fit();
+    // Reflow the draft when resizing the window or opening a side panel.
+    let width = field.clientWidth;
+    const observer = new ResizeObserver(() => {
+      if (field.clientWidth === width) return;
+      width = field.clientWidth;
+      fit();
+    });
+    observer.observe(field);
+    return () => observer.disconnect();
+  }, [input, inputRef]);
+
+  useEffect(() => {
+    const output = outputRef.current;
+    if (!output) return;
+    if (!history.length) {
+      output.scrollTop = 0;
+      return;
+    }
+    // Keep the beginning of a long answer readable, with a prompt always in reach.
+    const commands = output.querySelectorAll<HTMLElement>('[data-command]');
+    output.scrollTop = output.scrollHeight;
+    if (busy) return;
+    const start = commands[commands.length - 1];
+    if (start)
+      output.scrollTop = Math.min(
+        output.scrollTop,
+        start.offsetTop + Math.max(0, start.offsetHeight - output.clientHeight / 3)
+      );
+  }, [history, busy, streamingAnswer, streamingStatus]);
+
   const handleKeyDown = (event: KeyboardEvent<HTMLTextAreaElement>) => {
-    if (event.key === 'Enter' && !event.shiftKey) {
+    if (event.nativeEvent.isComposing) return;
+    const field = event.currentTarget;
+    const { key, ctrlKey, metaKey, shiftKey, altKey } = event;
+    if (shiftKey || altKey) return;
+    if ((metaKey && key === 'k') || (ctrlKey && key === 'l')) {
       event.preventDefault();
-      event.currentTarget.form?.requestSubmit();
+      onClear();
+      return;
+    }
+    if (
+      field.selectionStart === field.selectionEnd &&
+      ctrlKey &&
+      key === 'c' &&
+      !window.getSelection()?.toString()
+    ) {
+      event.preventDefault();
+      onCancel();
+      return;
+    }
+    if (ctrlKey || metaKey) return;
+    if (key === 'Enter') {
+      event.preventDefault();
+      field.form?.requestSubmit();
+      return;
+    }
+    if (field.selectionStart !== field.selectionEnd) return;
+    if (key === 'Tab' && field.selectionEnd === input.length) {
+      const completion = completeTerminalCommand(input);
+      if (completion) {
+        event.preventDefault();
+        dispatchPrompt({ type: 'edit', value: completion });
+      }
+    }
+    if (key === 'ArrowUp' || key === 'ArrowDown') {
+      // Leave vertical navigation inside multi-line edits to the native textarea.
+      if (
+        !recalling &&
+        (field.scrollHeight > field.clientHeight ||
+          field.clientHeight > parseFloat(getComputedStyle(field).lineHeight)) &&
+        field.selectionStart !== (key === 'ArrowUp' ? 0 : input.length)
+      )
+        return;
+      event.preventDefault();
+      dispatchPrompt({ type: key === 'ArrowUp' ? 'previous' : 'next' });
     }
   };
 
-  const handleStarterQuestion = async (question: string) => {
-    setShowStarterQuestions(false);
-    await onStarterQuestion(question);
-  };
-
-  const handleStartOver = () => {
-    setShowStarterQuestions(false);
-    onStartOver();
-  };
+  const suggestions = (
+    <div ref={starters} className="my-4 flex flex-col items-start">
+      {questions.map((question) => (
+        <button
+          key={question}
+          disabled={!controlsReady || busy}
+          type="button"
+          onClick={() => void onSubmit(question)}
+          className="group flex min-h-11 cursor-pointer items-baseline gap-[1ch] py-1 text-left hover:text-white @lg/console:min-h-8"
+        >
+          <span aria-hidden="true" className="shrink-0 text-emerald-300">
+            ask
+          </span>
+          <span className="group-hover:underline underline-offset-4">
+            {question} <span className="text-white/50 group-hover:text-emerald-300">→</span>
+          </span>
+        </button>
+      ))}
+    </div>
+  );
 
   return (
-    <div className="flex min-h-0 flex-1 flex-col bg-[#080c12]">
+    <div
+      className="@container/console flex min-h-0 min-w-0 cursor-text flex-col px-4 py-4 text-sm leading-6 [overflow-wrap:anywhere] @xl:px-6 @xl:py-5"
+      onClick={(event) => {
+        if (
+          (event.target as Element).closest('a,button,textarea') ||
+          window.getSelection()?.toString()
+        )
+          return;
+        inputRef.current?.focus();
+      }}
+    >
       <div
         ref={outputRef}
-        className="min-h-0 flex-1 overflow-y-auto px-5 py-6 sm:px-7 sm:py-7 [&::-webkit-scrollbar]:hidden"
-        style={{ scrollbarWidth: 'none', msOverflowStyle: 'none' }}
-        aria-live="polite"
+        className="relative min-h-0 overflow-y-auto overscroll-contain [scrollbar-width:thin]"
       >
-        {!hasConversation ? (
-          <div className="mx-auto flex min-h-full max-w-3xl flex-col [justify-content:safe_center]">
-            <p className="font-mono text-[10px] uppercase tracking-[0.2em] text-sky-300/75">
-              Reviewed public profile
-            </p>
-            <h2 className="mt-3 max-w-2xl text-2xl font-semibold tracking-[-0.025em] text-white sm:text-3xl">
-              Ask what {profileName} has built, learned, or can support with evidence.
-            </h2>
-            <p className="mt-3 max-w-2xl text-sm leading-6 text-white/56">
-              Profile Agent answers from reviewed public material. It can identify patterns, but it
-              cannot speak on {profileName}&apos;s behalf.
-            </p>
-            <div className="mt-5">
-              <StarterQuestionList
-                disabled={!controlsReady || isLlmBusy}
-                onSelect={handleStarterQuestion}
-              />
-            </div>
-          </div>
-        ) : (
-          <div className="mx-auto max-w-3xl space-y-6">
-            {groups.map((group) => {
-              if (group.kind === 'command') {
-                return (
-                  <div key={group.id} className="flex justify-end">
-                    <div className="max-w-[85%] rounded-[1.15rem_1.15rem_0.3rem_1.15rem] bg-white px-4 py-3 text-sm leading-6 text-[#101318]">
-                      {cleanQuestion(group.lines[0])}
-                    </div>
-                  </div>
-                );
-              }
-
-              if (group.kind === 'system') {
-                return (
-                  <div
-                    key={group.id}
-                    className="border-l border-sky-300/25 pl-3 font-mono text-[10px] leading-5 text-white/38"
-                  >
-                    {group.lines.map((line) => (
-                      <p key={line}>{line}</p>
-                    ))}
-                  </div>
-                );
-              }
-
-              if (group.kind === 'profile-results') {
-                return (
-                  <section
-                    key={group.id}
-                    data-result-id={group.id}
-                    aria-label="Profile search results"
-                    className="max-w-2xl space-y-4 text-sm leading-6"
-                  >
-                    <p className="text-xs text-white/65">
-                      From {profileName}’s public profile · No AI generation
-                    </p>
-                    {group.context.hits.slice(0, 3).map((hit) => (
-                      <article key={hit.id} className="border-l border-sky-300/40 pl-3">
-                        {hit.url && /^https?:\/\//i.test(hit.url) ? (
-                          <a
-                            href={hit.url}
-                            target="_blank"
-                            rel="noreferrer"
-                            className="font-semibold text-sky-200 underline underline-offset-4 hover:text-white"
-                          >
-                            {hit.title} <span aria-hidden="true">↗</span>
-                          </a>
-                        ) : (
-                          <h3 className="font-semibold text-white">{hit.title}</h3>
-                        )}
-                        {hit.snippet !== hit.title && (
-                          <p className="mt-1 text-white/85">
-                            {hit.snippet.startsWith(hit.title)
-                              ? hit.snippet.slice(hit.title.length).trim()
-                              : hit.snippet}
-                          </p>
-                        )}
-                      </article>
-                    ))}
-                  </section>
-                );
-              }
-
-              if (group.kind === 'reviewed-claim') {
-                return (
-                  <figure key={group.id} className="max-w-[92%] text-sm leading-6 text-white/78">
-                    <figcaption className="mb-2 font-mono text-[10px] uppercase tracking-[0.16em] text-sky-300/68">
-                      {group.owner} · Reviewed statement
-                    </figcaption>
-                    <blockquote className="border-l border-sky-300/25 pl-3">
-                      <p>{group.text}</p>
-                    </blockquote>
-                    {group.boundary ? <p className="mt-2 text-white/55">{group.boundary}</p> : null}
-                  </figure>
-                );
-              }
-
-              return (
-                <div key={group.id} className="max-w-[92%] text-sm leading-6 text-white/78">
-                  <p className="mb-2 font-mono text-[10px] uppercase tracking-[0.16em] text-sky-300/68">
-                    Profile Agent
-                  </p>
-                  <div className="space-y-1 whitespace-pre-wrap">
-                    {group.kind === 'narrative-reply' ? (
-                      <p>{renderAnswerText(group.text, group.context)}</p>
-                    ) : (
-                      group.lines.map((line, index) => <p key={`${group.id}-${index}`}>{line}</p>)
-                    )}
-                  </div>
+        {showWelcome && (
+          <div className="pb-4">
+            <div className="mb-5 flex items-center gap-4">
+              <svg
+                aria-hidden="true"
+                viewBox="0 0 15 7"
+                className="w-[75px] shrink-0 fill-emerald-300"
+                shapeRendering="crispEdges"
+              >
+                <path fillRule="evenodd" d="M0 0H5V1H6V2H7V5H6V6H5V7H0ZM2 1V6H4V5H5V2H4V1Z" />
+                <path d="M9 0H15V1H10V6H13V4H12V3H15V7H9V6H8V1H9Z" />
+              </svg>
+              <div>
+                <div className="flex flex-wrap gap-x-[1ch] font-bold">
+                  <h1>Profile Agent</h1>
+                  <span className="text-emerald-300">@{handle}</span>
                 </div>
-              );
-            })}
-
-            {isLlmBusy ? (
-              <div className="max-w-[92%] text-sm leading-6 text-white/78">
-                <p className="mb-2 flex items-center gap-2 font-mono text-[10px] uppercase tracking-[0.16em] text-sky-300/68">
-                  <span className="h-1.5 w-1.5 animate-pulse rounded-full bg-sky-300" />
-                  {streamingStatus || 'Reading the profile evidence'}
-                </p>
-                {streamingAnswer ? (
-                  <p className="whitespace-pre-wrap">
-                    {renderAnswerText(normalizeTerminalNarrativeAnswer(streamingAnswer))}
-                  </p>
-                ) : (
-                  <p className="text-white/35">Preparing a reply…</p>
-                )}
+                <p className="text-white/65">Reviewed public profile</p>
               </div>
-            ) : null}
+            </div>
+            <h2>Ask what {profileName} has built, learned, or can support with evidence.</h2>
+            <p className="text-white/65">Type a question or choose one below.</p>
+            {suggestions}
+            <p className="text-white/65">
+              Type{' '}
+              <button
+                disabled={!controlsReady || busy}
+                type="button"
+                onClick={() => void onSubmit('help')}
+                className="cursor-pointer font-bold text-emerald-300 hover:underline"
+              >
+                help
+              </button>{' '}
+              for commands.
+              <span className="hidden @lg/console:inline"> ↑ ↓ history · Tab complete</span>
+            </p>
           </div>
         )}
-      </div>
+        <div role="log" aria-label="Terminal output" className="max-w-[92ch]">
+          {groups.map((group) => {
+            if (group.kind === 'command') {
+              return (
+                <p
+                  data-command=""
+                  key={group.id}
+                  className="whitespace-pre-wrap text-white [&:not(:first-child)]:mt-4"
+                >
+                  <Prompt handle={handle} /> {group.lines[0]}
+                </p>
+              );
+            }
+            if (group.kind === 'system') {
+              return (
+                <div key={group.id} className="text-xs leading-5 text-white/65">
+                  {group.lines.map((line, index) => (
+                    <p key={index}>{line}</p>
+                  ))}
+                </div>
+              );
+            }
+            if (group.kind === 'profile-results') {
+              return (
+                <section
+                  key={group.id}
+                  aria-label="Profile search results"
+                  className="mt-2 mb-1 space-y-2.5"
+                >
+                  <p className="text-xs text-white/65">
+                    From {profileName}’s public profile · No AI generation
+                  </p>
+                  {group.context.hits.slice(0, 3).map((hit) => (
+                    <article key={hit.id} className="text-white/90">
+                      {hit.url && /^https?:\/\//i.test(hit.url) ? (
+                        <a
+                          href={hit.url}
+                          target="_blank"
+                          rel="noreferrer"
+                          className="font-semibold text-sky-200 underline underline-offset-4 hover:text-white"
+                        >
+                          {hit.title} <span aria-hidden="true">↗</span>
+                        </a>
+                      ) : (
+                        <h3 className="font-semibold text-white">{hit.title}</h3>
+                      )}
+                      {hit.snippet !== hit.title && (
+                        <p className="mt-1 text-white/85">
+                          {hit.snippet.startsWith(hit.title)
+                            ? hit.snippet.slice(hit.title.length).trim()
+                            : hit.snippet}
+                        </p>
+                      )}
+                    </article>
+                  ))}
+                </section>
+              );
+            }
 
-      <div className="border-t border-white/10 bg-[#0b0f15] px-4 py-3 sm:px-6">
-        {hasConversation && !isLlmBusy ? (
-          <div className="mx-auto mb-3 max-w-3xl">
-            <div className="flex items-center gap-4 text-[11px]">
-              <button
-                type="button"
-                onClick={() => setShowStarterQuestions((visible) => !visible)}
-                aria-expanded={showStarterQuestions}
-                className="text-sky-300/80 transition hover:text-sky-200"
-              >
-                {showStarterQuestions ? 'Hide suggested questions' : 'Ask another question'}
-              </button>
-              <button
-                type="button"
-                onClick={handleStartOver}
-                className="text-white/38 transition hover:text-white/65"
-              >
-                Start over
-              </button>
-            </div>
-            {showStarterQuestions ? (
-              <div className="mt-3">
-                <StarterQuestionList
-                  disabled={!controlsReady || isLlmBusy}
-                  onSelect={handleStarterQuestion}
-                />
+            if (group.kind === 'reviewed-claim') {
+              return (
+                <figure key={group.id} className="my-2">
+                  <figcaption className="text-sm text-sky-200">
+                    {group.owner} · Reviewed statement
+                  </figcaption>
+                  <blockquote className="border-l border-sky-300/25 pl-3">
+                    <p>{group.text}</p>
+                  </blockquote>
+                  {group.boundary ? <p className="mt-2 text-white/55">{group.boundary}</p> : null}
+                </figure>
+              );
+            }
+
+            return (
+              <div key={group.id} className="whitespace-pre-wrap text-white/90">
+                {group.kind === 'narrative-reply' ? (
+                  <p>{renderAnswerText(group.text, group.context)}</p>
+                ) : (
+                  group.lines.map((line, index) => <p key={index}>{line}</p>)
+                )}
               </div>
-            ) : null}
-          </div>
-        ) : null}
-
-        {lastAnswerMeta && hasConversation ? (
-          <div className="mx-auto mb-2 flex max-w-3xl flex-wrap items-center gap-x-4 gap-y-1 text-[11px] text-white/45">
+            );
+          })}
+          {busy && (
+            <div>
+              <p className="text-emerald-200">{streamingStatus || 'Running command…'}</p>
+              {streamingAnswer && (
+                <p className="whitespace-pre-wrap">
+                  {renderAnswerText(normalizeTerminalNarrativeAnswer(streamingAnswer))}
+                </p>
+              )}
+            </div>
+          )}
+        </div>
+        {lastAnswerMeta && (
+          <div className="flex flex-wrap gap-x-3 py-1 text-xs leading-6 text-white/65">
             <span>
               {lastAnswerMeta.confidence === 'local-only'
                 ? 'Profile sources'
@@ -342,60 +394,93 @@ export function TerminalTranscript({
             <button
               type="button"
               onClick={onOpenEvidence}
-              className="inline-flex items-center gap-1.5 text-sky-300/80 transition hover:text-sky-200"
+              className="cursor-pointer text-sky-200 hover:underline"
             >
-              <FiPaperclip aria-hidden="true" />
               {evidenceCount} reviewed record{evidenceCount === 1 ? '' : 's'}
               {citationCount > 0
                 ? ` · ${citationCount} public link${citationCount === 1 ? '' : 's'}`
                 : ''}
             </button>
           </div>
-        ) : null}
-
-        <form onSubmit={onSubmit} className="mx-auto flex max-w-3xl items-end gap-3">
-          <div className="min-w-0 flex-1 border-b border-white/18 pb-1 focus-within:border-sky-300/65">
-            <textarea
-              ref={inputRef}
-              disabled={!controlsReady}
-              value={input}
-              onChange={(event) => setInput(event.target.value)}
-              onKeyDown={handleKeyDown}
-              rows={1}
-              className="max-h-28 min-h-16 w-full resize-none bg-transparent py-2 text-base leading-6 text-white outline-none placeholder:text-white/28 sm:min-h-10 sm:text-sm sm:leading-5"
-              placeholder={`Ask about ${profileName}'s work, evidence, or experience`}
-              autoComplete="off"
-              spellCheck="true"
-              aria-label={`Ask ${profileName}'s public profile`}
+        )}
+      </div>
+      <form
+        onSubmit={(event) => {
+          event.preventDefault();
+          void onSubmit(input);
+        }}
+        className="flex shrink-0 items-start gap-[1ch] pt-1"
+      >
+        <Prompt handle={handle} />
+        <div className="relative min-w-0 flex-1">
+          <textarea
+            ref={inputRef}
+            disabled={!controlsReady}
+            value={input}
+            onChange={(event) => dispatchPrompt({ type: 'edit', value: event.target.value })}
+            onKeyDown={handleKeyDown}
+            rows={1}
+            className="peer block max-h-24 w-full resize-none bg-transparent p-0 text-base leading-6 text-white outline-none @lg/console:text-sm @lg/console:leading-6"
+            style={{ caretColor: input ? 'auto' : 'transparent' }}
+            autoComplete="off"
+            autoCapitalize="off"
+            autoCorrect="off"
+            spellCheck={false}
+            enterKeyHint="send"
+            aria-label={`Ask ${profileName}'s public profile`}
+            aria-description="Enter runs a question or command. Shift+Enter adds a line. Use the arrow keys for history or type help."
+          />
+          {!input && (
+            <span
+              aria-hidden="true"
+              className="terminal-cursor pointer-events-none absolute left-0 top-0.5 h-5 w-[1ch] border border-emerald-200 peer-focus:bg-emerald-200"
             />
-          </div>
-          {isLlmBusy ? (
-            <button
-              type="button"
-              onClick={onCancel}
-              aria-label="Stop response"
-              className="mb-1 grid h-9 w-9 place-items-center rounded-full border border-white/15 text-white/65 transition hover:border-white/30 hover:text-white"
-            >
-              <FiSquare size={13} aria-hidden="true" />
-            </button>
-          ) : (
-            <button
-              type="submit"
-              disabled={!input.trim()}
-              aria-label="Send question"
-              className="mb-1 grid h-9 w-9 place-items-center rounded-full bg-sky-300 text-[#071019] transition hover:bg-sky-200 disabled:cursor-not-allowed disabled:bg-white/10 disabled:text-white/25"
-            >
-              <FiArrowUp size={16} aria-hidden="true" />
-            </button>
           )}
-        </form>
-        <div className="mx-auto mt-2 flex max-w-3xl items-center justify-between gap-4 text-[10px] text-white/30">
-          <span>Enter to send · Shift + Enter for a new line</span>
-          <button type="button" onClick={onOpenConnection} className="hover:text-white/60">
-            AI connection
+        </div>
+        {busy ? (
+          <button
+            type="button"
+            onClick={onCancel}
+            aria-label="Stop response"
+            className="cursor-pointer text-sky-200 hover:underline"
+          >
+            ^C Stop
+          </button>
+        ) : (
+          <button
+            type="submit"
+            disabled={!controlsReady || !input.trim()}
+            aria-label="Send question"
+            title="Run (Enter)"
+            className="-mt-2 min-h-10 min-w-10 cursor-pointer text-xl leading-6 text-emerald-200 disabled:text-white/50 @lg/console:disabled:hidden"
+          >
+            ↵
+          </button>
+        )}
+      </form>
+      {!busy && (!showWelcome || history.length > 0) && (
+        <div className="mt-2 flex shrink-0 flex-wrap gap-x-5 text-xs text-white/65">
+          <button
+            type="button"
+            onClick={() => {
+              onShowWelcome();
+              window.requestAnimationFrame(() =>
+                starters.current?.querySelector('button')?.focus()
+              );
+            }}
+            className="min-h-8 cursor-pointer hover:text-emerald-200"
+          >
+            Ask another question
+          </button>
+          <button
+            type="button"
+            onClick={onStartOver}
+            className="min-h-8 cursor-pointer hover:text-emerald-200"
+          >
+            Start over
           </button>
         </div>
-      </div>
+      )}
     </div>
   );
 }

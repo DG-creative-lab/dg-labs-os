@@ -1051,3 +1051,95 @@ test('a failed provider can still show the retrieved case with an explicit searc
   await expect(results).toContainText('tool selection');
   expect(calls).toBe(1);
 });
+
+test('terminal prompt recalls drafts, completes commands and clears without running recalled text', async ({
+  page,
+}) => {
+  await page.emulateMedia({ reducedMotion: 'reduce' });
+  await page.goto('/apps/terminal');
+  const input = page.getByRole('textbox', { name: "Ask Dessi's public profile" });
+  const output = page.getByRole('log', { name: 'Terminal output' });
+  await expect(input).toBeFocused();
+  await expect(page.locator('.terminal-cursor')).toHaveCSS('animation-name', 'none');
+  await input.fill('who');
+  await input.press('Tab');
+  await expect(input).toHaveValue('whoami');
+  await expect(output).toBeEmpty();
+  await input.press('Enter');
+  await expect(output).toContainText('guest@dg-os ~/dessi % whoami');
+  await expect(output).toContainText('Dessi Georgieva');
+  await input.fill('draft');
+  await input.press('ArrowUp');
+  await expect(input).toHaveValue('whoami');
+  await input.press('ArrowDown');
+  await expect(input).toHaveValue('draft');
+  await input.press('Shift+Enter');
+  await input.press('a');
+  await input.press('ArrowUp');
+  await expect(input).toHaveValue('draft\na');
+  await input.press('Control+l');
+  await expect(output).toBeEmpty();
+  await expect(input).toHaveValue('draft\na');
+  await input.fill('clear');
+  await input.press('Enter');
+  await expect(page.getByRole('heading', { name: 'Profile Agent', exact: true })).toHaveCount(0);
+  await input.press('ArrowUp');
+  await input.press('ArrowUp');
+  await expect(input).toHaveValue('whoami');
+  await expect(output).toBeEmpty();
+  await input.press('Enter');
+  await input.press('Meta+k');
+  await expect(output).toBeEmpty();
+  await page.getByRole('button', { name: 'Start over' }).click();
+  await input.press('ArrowUp');
+  await expect(input).toHaveValue('');
+  await expect(page.getByRole('button', { name: 'What has Dessi built? →' })).toBeInViewport();
+});
+
+test('Ctrl+C interrupts a terminal tool and leaves the prompt ready', async ({ page }) => {
+  let release!: () => void;
+  const gate = new Promise<void>((resolve) => {
+    release = resolve;
+  });
+  await page.route('**/api/tools', async (route) => {
+    await gate;
+    await route.fulfill({
+      json: { ok: true, tool: 'profile_context', result: { lines: ['Late reply'] } },
+    });
+  });
+  await page.goto('/apps/terminal');
+  const input = page.getByRole('textbox', { name: "Ask Dessi's public profile" });
+  const output = page.getByRole('log', { name: 'Terminal output' });
+  await input.fill('projects');
+  const requested = page.waitForRequest('**/api/tools');
+  const aborted = page.waitForEvent('requestfailed', (request) =>
+    request.url().endsWith('/api/tools')
+  );
+  await input.press('Enter');
+  await requested;
+  try {
+    await expect(page.getByRole('button', { name: 'Stop response' })).toBeVisible();
+    await input.press('Control+c');
+    await aborted;
+    await expect(output).toContainText('^C');
+  } finally {
+    release();
+  }
+  await input.fill('whoami');
+  await input.press('Enter');
+  await expect(output).toContainText('Dessi Georgieva');
+  await expect(output).not.toContainText('Late reply');
+});
+
+test('terminal toolbar hydrates with the visitor’s local clock', async ({ page }) => {
+  const errors: string[] = [];
+  page.on('pageerror', (error) => errors.push(error.message));
+  page.on('console', (message) => {
+    if (message.type() === 'error' && /hydrat/i.test(message.text())) errors.push(message.text());
+  });
+  await page.clock.setFixedTime(new Date('2032-05-14T11:23:00Z'));
+  await page.goto('/apps/terminal');
+  await expect(page.getByRole('menubar')).toContainText('May');
+  await expect(page.getByRole('textbox', { name: "Ask Dessi's public profile" })).toBeFocused();
+  expect(errors).toEqual([]);
+});

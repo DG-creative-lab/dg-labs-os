@@ -1,0 +1,11 @@
+@keyframes terminal-blink {
+  50% {
+    opacity: 0;
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  textarea:focus + .terminal-cursor {
+    animation: terminal-blink 1.2s steps(1) infinite;
+  }
+}

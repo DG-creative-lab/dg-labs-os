@@ -283,6 +283,13 @@ Suggested sequence in this repo:
 
 ---
 
+## Desktop clock
+
+The menu bar renders an empty clock on the server and during the first client render.
+After mounting, it reads the visitor’s clock, refreshes every minute and releases its timer on
+unmount. A time zone difference or a change of minute during loading must never cause React
+to replace the toolbar.
+
 ## Profile opening navigation invariants
 
 - Browser portfolio pages share BrowserReadingLayout for metadata, mobile reading and the
